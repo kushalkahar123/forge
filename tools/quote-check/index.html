@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quote Check</title>
+<meta name="claude:search" content="Quote Check tells you whether a car dealer's on-road price quote in India is fair. Enter each line of the quote: ex-showroom price, TCS, road tax and registration, insurance, handling charges, accessories, extended warranty, FASTag and more. It checks road tax against CarDekho and CarWale figures for 16 states, TCS against the 1% rule and insurance against the fixed third-party premium, then says what to push back on, what is optional, and drafts a message to the dealer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700&family=Instrument+Sans:wght@400;600;700&display=swap">
+<style>
+/* Receipt paper and a deep teal ledger; verdict tags always carry a word and a symbol. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fbfaf7,#111413);
+  --ink:light-dark(#17201e,#e9efed);
+  --muted:light-dark(#56625f,#a0aeaa);
+  --line:light-dark(#e1e0da,#2a3230);
+  --soft:light-dark(#f1efe8,#192120);
+  --card:light-dark(#ffffff,#141a19);
+  --field:light-dark(#0e3b36,#0c2c28);
+  --on-field:#ffffff;
+  --accent:light-dark(#0f766e,#5fd4c4);
+  --bad:light-dark(#b42318,#ff9a8f);
+  --high:light-dark(#9a4f00,#f2b25c);
+  --ok:light-dark(#1d6b3a,#86dca5);
+  --opt:light-dark(#3b5bb5,#a9bcff);
+  --f-display:"Bricolage Grotesque",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Instrument Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.7vw,29px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto}
+.note{color:var(--muted);font-size:15px}
+.num{font-variant-numeric:tabular-nums}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px max(5vw,16px);background:var(--field);color:var(--on-field)}
+claude-header .name{font:700 22px/1.1 var(--f-display);text-decoration:none;color:inherit}
+claude-header .promise{font-size:16px;opacity:.9;flex:1 1 220px}
+
+fieldset{border:0;margin:0;padding:0}
+legend,.label{display:block;font-weight:600;font-size:16px;margin-bottom:6px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:16px;user-select:none}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+input[type=number],select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-height:44px}
+.money{position:relative;display:block}
+.money input{padding-left:1.7em;font-variant-numeric:tabular-nums;text-align:right}
+.money::before{content:"₹";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.field{display:grid;gap:6px}
+.inputs{display:grid;gap:18px}
+
+.sheet{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:6px 16px 10px}
+.sheet h2{font-size:20px;padding:12px 0 4px}
+.qline{display:grid;grid-template-columns:minmax(0,1fr) minmax(7.5rem,10rem);gap:4px 12px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+.qline label{font-size:16px}
+.qline .hint{grid-column:1/-1;color:var(--muted);font-size:14px;margin-top:-2px}
+.qline.minus label::after{content:" (minus)";color:var(--muted)}
+.qtotal{display:flex;justify-content:space-between;gap:12px;padding:12px 0 4px;font-weight:700;font-size:18px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;font-size:16px;font-weight:600;min-height:44px;padding:8px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.primary{background:var(--accent);border-color:var(--accent);color:light-dark(#fff,#0b1f1c)}
+
+.top{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.side{position:sticky;top:16px}}
+@media(max-width:899px){.side{order:-1}}
+
+.card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:12px}
+.over{font-size:16px;color:var(--muted)}
+.head{font:700 clamp(32px,4.4vw,46px)/1.04 var(--f-display)}
+.why{font-size:18px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .t:first-child{grid-column:1/-1}}
+.t{background:var(--card);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.t .k{font-size:14px;color:var(--muted)}
+.t .v{font:700 clamp(21px,2.4vw,26px)/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.t .s{font-size:14px;color:var(--muted)}
+.fair{border-left:4px solid var(--accent);padding:6px 0 6px 12px;font-size:16px}
+.flag{border-left:4px solid var(--high);padding:6px 0 6px 12px;font-size:16px}
+
+.tag{display:inline-flex;align-items:center;gap:5px;font-weight:700;font-size:14px;white-space:nowrap;padding:2px 10px;border-radius:999px;border:1.5px solid currentColor}
+.tag.bad{color:var(--bad)}
+.tag.high{color:var(--high)}
+.tag.ok{color:var(--ok)}
+.tag.opt{color:var(--opt)}
+.tag.check,.tag.na{color:var(--muted)}
+
+.block{margin-top:clamp(24px,3.4vw,40px);display:grid;gap:12px}
+.lines{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));column-gap:28px}
+.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.lines .m{font-weight:600}
+.lines .q{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.lines .sb{font-size:15px;color:var(--muted);font-variant-numeric:tabular-nums}
+.lines .g{grid-column:1/-1;font-size:15px}
+.msg{white-space:pre-wrap;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font:15px/1.6 var(--f-body);margin:0;max-width:72ch}
+.cols{display:grid;gap:clamp(24px,3.4vw,40px);grid-template-columns:minmax(0,1fr);margin-top:clamp(24px,3.4vw,40px)}
+@media(min-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .block{margin-top:0}}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl thead th{font-size:15px;color:var(--muted);font-weight:600}
+.tbl tbody th{font-weight:400}
+.tbl tr.cur th,.tbl tr.cur td{font-weight:700;background:var(--soft)}
+.tbl tr.cur th{padding-left:8px}
+.tbl caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:15px;padding-top:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 16px;margin:0}
+.two dt{color:var(--muted)}
+.two dd{margin:0;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+#sticky{position:fixed;left:0;right:0;bottom:0;z-index:4;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--field);color:var(--on-field);font-weight:600}
+#sticky a{color:inherit}
+@media(max-width:899px){#sticky.on{display:flex}}
+.how{display:grid;gap:10px;max-width:72ch}
+.how li{margin-bottom:6px}
+footer{color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#tool">Quote Check</a>
+  <span class="promise">Is your dealer's on-road quote fair? Line by line, against your state's road tax and two price sites.</span>
+</claude-header>
+
+<main>
+  <section class="band" id="tool" aria-label="Quote Check">
+    <div class="wrap">
+      <div class="top">
+        <form id="f" class="inputs" autocomplete="off">
+          <div class="field"><label class="label" for="state">State you'll register the car in</label><select id="state"></select>
+            <p class="note" id="stateNote"></p></div>
+          <fieldset>
+            <legend>Fuel</legend>
+            <div class="seg">
+              <label><input type="radio" name="fuel" id="fuel-petrol" value="petrol">Petrol or hybrid</label>
+              <label><input type="radio" name="fuel" id="fuel-diesel" value="diesel">Diesel</label>
+              <label><input type="radio" name="fuel" id="fuel-cng" value="cng">CNG</label>
+              <label><input type="radio" name="fuel" id="fuel-electric" value="electric">Electric</label>
+            </div>
+          </fieldset>
+          <fieldset id="engBox">
+            <legend>Engine size</legend>
+            <div class="seg">
+              <label><input type="radio" name="eng" id="eng-small" value="small">Up to 1,000 cc</label>
+              <label><input type="radio" name="eng" id="eng-mid" value="mid">1,001–1,500 cc</label>
+              <label><input type="radio" name="eng" id="eng-big" value="big">Over 1,500 cc</label>
+            </div>
+          </fieldset>
+
+          <div class="sheet">
+            <h2>Your quote, line by line</h2>
+            <p class="note">Type each amount from the dealer's quote. Leave a line at 0 if it isn't there.</p>
+            <div id="qlines"></div>
+            <div class="qtotal"><span>Adds up to</span><span class="num" id="qtotal"></span></div>
+            <p class="note">Check this against the total on the quote. If it's off, a charge is missing or hidden.</p>
+          </div>
+          <div class="btns"><button type="button" id="clear">Clear the amounts</button><button type="button" id="example">Show the example</button></div>
+        </form>
+        <div class="side">
+          <p class="note" id="exampleNote" style="margin-bottom:8px">Example: a quote for a ₹13.19 lakh petrol SUV in Maharashtra, padded the usual ways. Type your own quote over it.</p>
+          <div id="answer" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="block" id="linesBox">
+        <h2>Line by line</h2>
+        <ul class="lines" id="lineList"></ul>
+      </div>
+
+      <div class="block" id="msgBox">
+        <h2>What to send the dealer</h2>
+        <p class="note">Edit it as you like. Asking in writing gets you a written answer.</p>
+        <p class="msg" id="msg"></p>
+        <div class="btns"><button type="button" class="primary" id="copy">Copy the message</button><span class="note" id="copied" role="status" style="align-self:center"></span></div>
+      </div>
+
+      <div class="cols">
+        <div class="block" id="insBox">
+          <h2>Insurance for this car</h2>
+          <dl class="two" id="insList"></dl>
+          <p class="note" id="insNote"></p>
+        </div>
+        <div class="block" id="taxBox">
+          <h2 id="taxTitle">Road tax and registration</h2>
+          <table class="tbl" id="taxTable"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tips">
+    <div class="wrap how">
+      <h2>Before you sign</h2>
+      <ol>
+        <li>Ask for the quote in writing, with the ex-showroom price, road tax, registration and insurance on separate lines.</li>
+        <li>You can buy insurance from any insurer. Autocar India: a dealer can't refuse delivery if your policy matches the car. Bring two outside quotes and ask the dealer to match them.</li>
+        <li>TCS isn't a cost. It's tax paid in advance against your PAN: it shows in Form 26AS and counts toward your income tax when you file your return.</li>
+        <li>Ask for the RTO receipt. The road tax on it is what the state charges; anything above it is the dealer's.</li>
+        <li>You can take the car without the accessories pack, extended warranty or service packages. Buy the ones you want separately, and compare prices.</li>
+        <li>If a dealer won't drop a handling charge, write to the carmaker's customer care. Autocar India also suggests the National Consumer Helpline, 1915.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap how">
+      <h2>How it works</h2>
+      <ol id="howList"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="note" id="asof" style="margin-top:8px"></p>
+      <ul id="srcList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Independent tool, not affiliated with any carmaker, dealer, insurer or website named here. Road tax depends on your state's rules on the day you register; the RTO receipt decides.</p>
+  </div>
+</footer>
+<div id="sticky" aria-hidden="true"><span id="stickyText"></span><a href="#answer">See why</a></div>
+
+<script type="application/json" id="data">{"meta":{"date":"2026-12-15","tcs":{"rate":0.01,"above":1000000},"tp":{"small":7695,"mid":12555,"big":29023,"ev":10672,"ev_lo":6541,"ev_hi":24670},"ins":{"cd":0.036,"cw":0.038,"addons":0.25,"online":0.0075},"fastag":800,"hyp":1500,"rto_tol":{"min":2000,"pct":0.005},"sources":[{"name":"CarDekho, on-road prices in 16 cities (15 Dec 2026)","url":"https://www.cardekho.com/hyundai/creta/price-in-mumbai","used_for":"road tax and registration, insurance and TCS for 9 models in each city"},{"name":"CarWale, on-road prices in 16 cities (15 Dec 2026)","url":"https://www.carwale.com/hyundai-cars/creta/price-in-mumbai/","used_for":"road tax and registration, insurance, TCS, FASTag, loan charge and optional packs; online insurance quotes from Policybazaar"},{"name":"Autocar India, car prices: breaking down the numbers (14 Jul 2018)","url":"https://www.autocarindia.com/auto-features/car-prices-breaking-down-the-numbers-409028","used_for":"handling charges, TCS, inflated road tax, optional extras"},{"name":"Car Blog India, Delhi transport department on handling charges","url":"https://www.carblogindia.com/govt-take-action-car-dealers-handling-charges/","used_for":"second source: buyers told to pay only taxes and registration fees, no handling charges"},{"name":"Rushlane, consumer court fines a Maruti dealer for handling charges","url":"https://rushlane.com/consumer-court-fines-maruti-handling-charges-12256387.html","used_for":"refund ordered for handling charges"},{"name":"Autocar India, can car dealers force you to buy insurance from them? (24 Aug 2026)","url":"https://www.autocarindia.com/advice/can-car-dealers-force-you-to-buy-insurance-from-them-451300","used_for":"any insurer; dealer cannot refuse delivery; complaint routes"},{"name":"CarDekho, freedom of insurance (15 Sep 2017)","url":"https://www.cardekho.com/india-car-news/freedom-of-insurance-car-buyers-can-now-choose-their-own-car-insurer-20716.htm","used_for":"second source: IRDAI's 31 Aug 2017 circular"},{"name":"HDFC ERGO, third-party insurance premium","url":"https://www.hdfcergo.com/blogs/car-insurance/third-party-insurance-premium-unlimited-liability","used_for":"three-year third-party premiums before GST (Rs 6,521 and Rs 10,640)"},{"name":"Income Tax Department, tax collected at source (2026)","url":"https://www.incometaxindia.gov.in/w/tcs-rates","used_for":"1% TCS on cars over Rs 10 lakh"},{"name":"Autocar India, Maharashtra motor vehicle tax amendment (2025)","url":"https://www.autocarindia.com/industry/new-car-prices-in-maharashtra-to-increase-with-amendments-to-motor-vehicles-tax-act-435960","used_for":"cross-check of Maharashtra's 11/12/13% petrol and 13/14/15% diesel slabs"}]},"states":{"Andhra Pradesh":{"city":"Vijayawada","fuels":{"cng":[{"to":500000,"cd":[0.13619,0],"n_cd":1,"cw":[0.13734,0],"n_cw":1},{"to":1000000,"cd":[0.14,3001],"n_cd":17,"cw":[0.14899,0],"n_cw":17},{"to":null,"cd":[0.17277,0],"n_cd":1,"cw":[0.17738,0],"n_cw":1}],"diesel":[{"to":2000000,"cd":[0.17,3000],"n_cd":22,"cw":[0.17593,985],"n_cw":22},{"to":null,"cd":[0.18,2999],"n_cd":20,"cw":[0.18574,0],"n_cw":25}],"electric":[{"to":null,"cd":[0.0,3000],"n_cd":19,"cw":[0.00667,0],"n_cw":7}],"petrol":[{"to":500000,"cd":[0.13,3000],"n_cd":5,"cw":[0.13546,0],"n_cw":5},{"to":1000000,"cd":[0.14,3000],"n_cd":26,"cw":[0.14835,0],"n_cw":26},{"to":2000000,"cd":[0.17,3000],"n_cd":27,"cw":[0.17685,0],"n_cw":26},{"to":null,"cd":[0.18,2999],"n_cd":8,"cw":[0.18557,3862],"n_cw":9}]}},"Bihar":{"city":"Patna","fuels":{"cng":[{"to":800000,"cd":[0.1,2000],"n_cd":6,"cw":[0.09325,2596],"n_cw":6},{"to":null,"cd":[0.11,2002],"n_cd":13,"cw":[0.09987,8132],"n_cw":13}],"diesel":[{"to":1500000,"cd":[0.11,2001],"n_cd":4,"cw":[0.10008,7896],"n_cw":4},{"to":null,"cd":[0.13,1999],"n_cd":38,"cw":[0.12574,885],"n_cw":43}],"electric":[{"to":700000,"cd":[0.09,0],"n_cd":1},{"to":1500000,"cd":[0.1,0],"n_cd":6,"cw":[0.1,8000],"n_cw":3},{"to":null,"cd":[0.12,0],"n_cd":12,"cw":[0.12,12000],"n_cw":4}],"petrol":[{"to":800000,"cd":[0.1,2000],"n_cd":18,"cw":[0.08526,8480],"n_cw":18},{"to":1500000,"cd":[0.11,1999],"n_cd":20,"cw":[0.09999,8000],"n_cw":20},{"to":null,"cd":[0.13,2000],"n_cd":28,"cw":[0.12496,5848],"n_cw":28}]}},"Delhi":{"city":"New Delhi","fuels":{"cng":[{"to":600000,"cd":[0.04945,0],"n_cd":2,"cw":[0.05621,0],"n_cw":2},{"to":1000000,"cd":[0.07,4800],"n_cd":16,"cw":[0.08285,308],"n_cw":16},{"to":null,"cd":[0.10443,0],"n_cd":1,"cw":[0.11107,0],"n_cw":1}],"diesel":[{"to":null,"cd":[0.135,4799],"n_cd":42,"cw":[0.13226,0],"n_cw":47}],"electric":[{"to":null,"cd":[0.0,4600],"n_cd":19,"cw":[0.00899,0],"n_cw":7}],"petrol":[{"to":400000,"cd":[0.04729,0],"n_cd":2,"cw":[0.04735,0],"n_cw":2},{"to":600000,"cd":[0.04,4801],"n_cd":6,"cw":[0.05526,0],"n_cw":6},{"to":1000000,"cd":[0.07,4800],"n_cd":23,"cw":[0.08319,0],"n_cw":23},{"to":null,"cd":[0.1,4800],"n_cd":35,"cw":[0.10522,2252],"n_cw":35}]}},"Gujarat":{"city":"Ahmedabad","fuels":{"cng":[{"to":null,"cd":[0.0875,0],"n_cd":19,"cw":[0.06942,3400],"n_cw":19}],"diesel":[{"to":1500000,"cd":[0.0875,0],"n_cd":4,"cw":[0.0542,15000],"n_cw":4},{"to":2500000,"cd":[0.095,0],"n_cd":30,"cw":[0.03876,15000],"n_cw":31},{"to":5000000,"cd":[0.1,0],"n_cd":7,"cw":[0.07275,0],"n_cw":11},{"to":null,"cd":[0.11,0],"n_cd":1,"cw":[0.07246,0],"n_cw":1}],"electric":[{"to":1500000,"cd":[0.0875,0],"n_cd":7,"cw":[0.0065,8734],"n_cw":3},{"to":2500000,"cd":[0.095,0],"n_cd":11,"cw":[0.00952,3027],"n_cw":4},{"to":null,"cd":[0.1,0],"n_cd":1}],"petrol":[{"to":400000,"cd":[0.08,0],"n_cd":2,"cw":[0.08033,0],"n_cw":2},{"to":1500000,"cd":[0.0875,0],"n_cd":36,"cw":[0.05504,12305],"n_cw":36},{"to":2500000,"cd":[0.095,1],"n_cd":27,"cw":[0.05566,15000],"n_cw":26},{"to":null,"cd":[0.1,0],"n_cd":1,"cw":[0.07293,0],"n_cw":2}]}},"Haryana":{"city":"Gurugram","fuels":{"cng":[{"to":600000,"cd":[0.05,0],"n_cd":2,"cw":[0.04266,0],"n_cw":2},{"to":null,"cd":[0.08,0],"n_cd":17,"cw":[0.07247,0],"n_cw":17}],"diesel":[{"to":2000000,"cd":[0.08,0],"n_cd":22,"cw":[0.0859,1026],"n_cw":22},{"to":null,"cd":[0.1,0],"n_cd":20,"cw":[0.10574,0],"n_cw":25}],"electric":[{"to":null,"cw":[0.00667,0],"n_cw":7}],"petrol":[{"to":600000,"cd":[0.05,0],"n_cd":8,"cw":[0.05286,0],"n_cw":8},{"to":2000000,"cd":[0.08,0],"n_cd":50,"cw":[0.0852,939],"n_cw":49},{"to":null,"cd":[0.1,0],"n_cd":8,"cw":[0.10552,0],"n_cw":9}]}},"Karnataka":{"city":"Bengaluru","fuels":{"cng":[{"to":500000,"cd":[0.14843,0],"n_cd":1,"cw":[0.1524,0],"n_cw":1},{"to":1000000,"cd":[0.1554,1999],"n_cd":17,"cw":[0.13446,14733],"n_cw":17},{"to":null,"cd":[0.19054,0],"n_cd":1,"cw":[0.1783,0],"n_cw":1}],"diesel":[{"to":2000000,"cd":[0.1887,2000],"n_cd":22,"cw":[0.17593,1985],"n_cw":22},{"to":null,"cd":[0.1998,1999],"n_cd":20,"cw":[0.18606,0],"n_cw":25}],"electric":[{"to":1000000,"cd":[0.0555,8498],"n_cd":3},{"to":2500000,"cd":[0.0888,8500],"n_cd":15,"cw":[0.07888,15000],"n_cw":7},{"to":null,"cd":[0.11415,0],"n_cd":1}],"petrol":[{"to":500000,"cd":[0.1443,2000],"n_cd":5,"cw":[0.14463,3731],"n_cw":5},{"to":1000000,"cd":[0.1554,2000],"n_cd":26,"cw":[0.1412,10289],"n_cw":26},{"to":2000000,"cd":[0.1887,2000],"n_cd":27,"cw":[0.17604,1978],"n_cw":26},{"to":null,"cd":[0.1998,2000],"n_cd":8,"cw":[0.18613,0],"n_cw":9}]}},"Kerala":{"city":"Kochi","fuels":{"cng":[{"to":500000,"cd":[0.1,0],"n_cd":1,"cw":[0.10731,0],"n_cw":1},{"to":1000000,"cd":[0.13,1],"n_cd":17,"cw":[0.13899,0],"n_cw":17},{"to":null,"cd":[0.15,0],"n_cd":1,"cw":[0.15738,0],"n_cw":1}],"diesel":[{"to":1500000,"cd":[0.15,1],"n_cd":4,"cw":[0.15012,7844],"n_cw":4},{"to":2000000,"cd":[0.17,0],"n_cd":18,"cw":[0.17011,11824],"n_cw":18},{"to":null,"cd":[0.22,0],"n_cd":20,"cw":[0.22574,0],"n_cw":25}],"electric":[{"to":null,"cd":[0.05,0],"n_cd":19,"cw":[0.05667,0],"n_cw":7}],"petrol":[{"to":500000,"cd":[0.1,0],"n_cd":5,"cw":[0.10023,3408],"n_cw":5},{"to":1000000,"cd":[0.13,0],"n_cd":26,"cw":[0.13858,0],"n_cw":26},{"to":1500000,"cd":[0.15,0],"n_cd":7,"cw":[0.15008,7870],"n_cw":7},{"to":2000000,"cd":[0.17,0],"n_cd":20,"cw":[0.16996,12059],"n_cw":19},{"to":null,"cd":[0.22,0],"n_cd":8,"cw":[0.22567,0],"n_cw":9}]}},"Madhya Pradesh":{"city":"Bhopal","fuels":{"cng":[{"to":1000000,"cd":[0.08,0],"n_cd":18,"cw":[0.08882,0],"n_cw":18},{"to":null,"cd":[0.1,0],"n_cd":1,"cw":[0.10738,0],"n_cw":1}],"diesel":[{"to":2000000,"cd":[0.12,0],"n_cd":22,"cw":[0.12592,1008],"n_cw":22},{"to":null,"cd":[0.16,0],"n_cd":20,"cw":[0.16169,8371],"n_cw":25}],"electric":[{"to":null,"cd":[0.04,0],"n_cd":19,"cw":[0.04667,0],"n_cw":7}],"petrol":[{"to":1000000,"cd":[0.08,0],"n_cd":31,"cw":[0.08656,1489],"n_cw":31},{"to":2000000,"cd":[0.1,0],"n_cd":27,"cw":[0.10604,992],"n_cw":26},{"to":null,"cd":[0.14,0],"n_cd":8,"cw":[0.14241,6831],"n_cw":9}]}},"Maharashtra":{"city":"Mumbai","fuels":{"cng":[{"to":1000000,"cd":[0.08323,0],"n_cd":18,"cw":[0.09019,0],"n_cw":18},{"to":null,"cd":[0.09364,0],"n_cd":1,"cw":[0.09933,0],"n_cw":1}],"diesel":[{"to":2000000,"cd":[0.14566,0],"n_cd":22,"cw":[0.14678,0],"n_cw":22},{"to":null,"cd":[0.15606,0],"n_cd":20,"cw":[0.15857,0],"n_cw":25}],"electric":[{"to":null,"cw":[0.0068,0],"n_cw":7}],"petrol":[{"to":1000000,"cd":[0.11444,0],"n_cd":31,"cw":[0.12051,0],"n_cw":31},{"to":2000000,"cd":[0.12485,0],"n_cd":27,"cw":[0.12587,1038],"n_cw":26},{"to":null,"cd":[0.13525,0],"n_cd":8,"cw":[0.13822,0],"n_cw":9}]}},"Odisha":{"city":"Bhubaneswar","fuels":{"cng":[{"to":500000,"cd":[0.06,0],"n_cd":1,"cw":[0.06728,0],"n_cw":1},{"to":1000000,"cd":[0.08,0],"n_cd":17,"cw":[0.07501,8257],"n_cw":17},{"to":null,"cd":[0.1,0],"n_cd":1,"cw":[0.10207,0],"n_cw":1}],"diesel":[{"to":null,"cd":[0.1,0],"n_cd":42,"cw":[0.10582,614],"n_cw":47}],"electric":[{"to":null,"cd":[0.0,2000],"n_cd":19,"cw":[0.0,1640],"n_cw":7}],"petrol":[{"to":500000,"cd":[0.06,0],"n_cd":4,"cw":[0.06709,0],"n_cw":5},{"to":1000000,"cd":[0.08,0],"n_cd":27,"cw":[0.0811,3119],"n_cw":26},{"to":null,"cd":[0.1,0],"n_cd":35,"cw":[0.10623,0],"n_cw":35}]}},"Punjab":{"city":"Ludhiana","fuels":{"cng":[{"to":null,"cd":[0.105,1000],"n_cd":19,"cw":[0.0862,0],"n_cw":19}],"diesel":[{"to":1500000,"cd":[0.105,1001],"n_cd":4,"cw":[0.06516,12471],"n_cw":4},{"to":2500000,"cd":[0.13,1000],"n_cd":30,"cw":[0.07491,0],"n_cw":31},{"to":null,"cd":[0.14,1000],"n_cd":8,"cw":[0.08257,15000],"n_cw":12}],"electric":[{"to":null,"cd":[0.0,2500],"n_cd":19,"cw":[0.00667,0],"n_cw":7}],"petrol":[{"to":1500000,"cd":[0.105,999],"n_cd":38,"cw":[0.06471,15000],"n_cw":38},{"to":2500000,"cd":[0.13,1000],"n_cd":27,"cw":[0.07595,0],"n_cw":26},{"to":null,"cd":[0.14028,0],"n_cd":1,"cw":[0.0871,0],"n_cw":2}]}},"Rajasthan":{"city":"Jaipur","fuels":{"cng":[{"to":null,"cd":[0.10125,2500],"n_cd":19,"cw":[0.08665,11289],"n_cw":19}],"diesel":[{"to":null,"cd":[0.13697,0],"n_cd":3,"cw":[0.12579,0],"n_cw":3}],"electric":[{"to":null,"cd":[0.0,2500],"n_cd":19,"cw":[0.00667,0],"n_cw":7}],"petrol":[{"to":1000000,"cd":[0.10125,2499],"n_cd":31,"cw":[0.08609,10216],"n_cw":31},{"to":null,"cd":[0.1141,0],"n_cd":35,"cw":[0.10639,0],"n_cw":35}]}},"Tamil Nadu":{"city":"Chennai","fuels":{"cng":[{"to":500000,"cd":[0.12681,0],"n_cd":1,"cw":[0.1294,0],"n_cw":1},{"to":1000000,"cd":[0.13,3300],"n_cd":17,"cw":[0.14145,0],"n_cw":17},{"to":null,"cd":[0.18304,0],"n_cd":1,"cw":[0.18973,0],"n_cw":1}],"diesel":[{"to":2000000,"cd":[0.18,3300],"n_cd":22,"cw":[0.18319,0],"n_cw":22},{"to":null,"cd":[0.2,3299],"n_cd":20,"cw":[0.20554,0],"n_cw":25}],"electric":[{"to":null,"cd":[0.0,1500],"n_cd":19,"cw":[0.0075,0],"n_cw":7}],"petrol":[{"to":500000,"cd":[0.12,3300],"n_cd":5,"cw":[0.12027,4390],"n_cw":5},{"to":1000000,"cd":[0.13,3300],"n_cd":26,"cw":[0.14066,0],"n_cw":26},{"to":2000000,"cd":[0.18,3300],"n_cd":27,"cw":[0.18157,3530],"n_cw":26},{"to":null,"cd":[0.2,3299],"n_cd":8,"cw":[0.20592,0],"n_cw":9}]}},"Telangana":{"city":"Hyderabad","fuels":{"cng":[{"to":500000,"cd":[0.13661,0],"n_cd":1,"cw":[0.14505,0],"n_cw":1},{"to":1000000,"cd":[0.14,3201],"n_cd":17,"cw":[0.1448,3476],"n_cw":17},{"to":null,"cd":[0.17295,0],"n_cd":1,"cw":[0.18738,0],"n_cw":1}],"diesel":[{"to":2000000,"cd":[0.17,3200],"n_cd":22,"cw":[0.18205,8290],"n_cw":22},{"to":null,"cd":[0.18,3199],"n_cd":20,"cw":[0.20496,0],"n_cw":25}],"electric":[{"to":null,"cd":[0.0,2000],"n_cd":19,"cw":[0.00667,0],"n_cw":7}],"petrol":[{"to":500000,"cd":[0.13,3200],"n_cd":5,"cw":[0.13133,6581],"n_cw":5},{"to":1000000,"cd":[0.14,3200],"n_cd":26,"cw":[0.145,2974],"n_cw":26},{"to":2000000,"cd":[0.17,3200],"n_cd":27,"cw":[0.18165,9106],"n_cw":26},{"to":null,"cd":[0.18,3199],"n_cd":8,"cw":[0.20103,9866],"n_cw":9}]}},"Uttar Pradesh":{"city":"Lucknow","fuels":{"cng":[{"to":1000000,"cd":[0.09,0],"n_cd":18,"cw":[0.08882,0],"n_cw":18},{"to":null,"cd":[0.11,0],"n_cd":1,"cw":[0.11738,0],"n_cw":1}],"diesel":[{"to":null,"cd":[0.11,0],"n_cd":42,"cw":[0.11582,615],"n_cw":47}],"electric":[{"to":null,"cd":[0.0,600],"n_cd":19,"cw":[0.00667,0],"n_cw":7}],"petrol":[{"to":400000,"cd":[0.085,0],"n_cd":2,"cw":[0.08654,0],"n_cw":2},{"to":1000000,"cd":[0.09,0],"n_cd":29,"cw":[0.08855,0],"n_cw":29},{"to":null,"cd":[0.11,0],"n_cd":35,"cw":[0.11618,0],"n_cw":35}]}},"West Bengal":{"city":"Kolkata","fuels":{"cng":[{"to":500000,"cd":[0.11767,0],"n_cd":1,"cw":[0.10731,0],"n_cw":1},{"to":600000,"cd":[0.10666,0],"n_cd":1,"cw":[0.10944,0],"n_cw":1},{"to":null,"cd":[0.1,2000],"n_cd":17,"cw":[0.10869,0],"n_cw":17}],"diesel":[{"to":null,"cd":[0.1,2000],"n_cd":42,"cw":[0.10582,614],"n_cw":47}],"electric":[{"to":700000,"cd":[0.03004,0],"n_cd":1},{"to":1200000,"cd":[0.00616,15000],"n_cd":3},{"to":null,"cd":[0.00308,15000],"n_cd":15,"cw":[0.0,15000],"n_cw":7}],"petrol":[{"to":400000,"cd":[0.14832,0],"n_cd":2,"cw":[0.1486,0],"n_cw":2},{"to":500000,"cd":[0.1146,0],"n_cd":3,"cw":[0.11771,0],"n_cw":3},{"to":null,"cd":[0.09998,2035],"n_cd":61,"cw":[0.10571,1596],"n_cw":61}]}}}}</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const inr = n => (n < 0 ? '−' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+  const inr100 = n => inr(Math.round(n / 100) * 100);
+  const lakh = n => '₹' + (Math.round(n / 1e3) / 100).toFixed(2) + ' lakh';
+  const money = n => Math.abs(n) >= 1e5 ? (n < 0 ? '−' : '') + lakh(Math.abs(n)) : inr100(n);
+  const pct = x => (Math.round(x * 1000) / 10).toString() + '%';
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: fine */ } }
+  };
+
+  const D = JSON.parse($('#data').textContent);
+  const M = D.meta;
+  const KEY = 'quote-check:inputs';
+  const OTHER = 'Another state';
+  const STATES = Object.keys(D.states).sort();
+  const FUEL = {petrol: 'petrol', diesel: 'diesel', cng: 'CNG', electric: 'electric'};
+  // id, label, hint
+  const LINES = [
+    ['ex', 'Ex-showroom price', ''],
+    ['tcs', 'TCS (tax collected at source)', ''],
+    ['rto', 'Road tax and registration (RTO)', 'Include road safety cess, number plates and smart card if listed separately.'],
+    ['ins', 'Insurance', ''],
+    ['hand', 'Handling or logistics charges', ''],
+    ['other', 'Other dealer charges', 'Documentation, PDI, "registration handling" and the like.'],
+    ['fastag', 'FASTag', ''],
+    ['hyp', 'Loan (hypothecation) charge', ''],
+    ['acc', 'Accessories or "essential kit"', ''],
+    ['ew', 'Extended warranty', ''],
+    ['pack', 'Service, roadside-assistance or "shield" packages', ''],
+    ['disc', 'Discount', ''],
+  ];
+  const AMTS = LINES.map(l => l[0]);
+  const DEF = {state: 'Maharashtra', fuel: 'petrol', eng: 'mid', ex: 1319200, tcs: 13192, rto: 178000, ins: 85000, hand: 12000, other: 3500, fastag: 800, hyp: 1500, acc: 25000, ew: 15929, pack: 11299, disc: 20000};
+
+  /* ---------- pure logic ---------- */
+  function rtoRange(state, fuel, P) {
+    const st = D.states[state];
+    const bands = st && st.fuels[fuel];
+    if (!bands) return null;
+    const b = bands.find(x => x.to === null || P <= x.to);
+    const est = k => b[k] ? b[k][0] * P + b[k][1] : null;
+    const cd = est('cd'), cw = est('cw');
+    const v = [cd, cw].filter(x => x !== null);
+    return {cd, cw, lo: Math.min(...v), hi: Math.max(...v), n: v.length};
+  }
+
+  function insRange(P, fuel, eng) {
+    const tp = fuel === 'electric' ? M.tp.ev : M.tp[eng];
+    const lo = tp + M.ins.cd * P, hi = tp + M.ins.cw * P;
+    return {tp, lo, hi, cap: hi * (1 + M.ins.addons), online: tp + M.ins.online * P};
+  }
+
+  function check(s) {
+    const P = s.ex, rows = [];
+    const add = (id, verdict, should, note, cut = 0) => rows.push({id, q: s[id], verdict, should, note, cut});
+    if (!(P > 0)) return null;
+
+    add('ex', 'check', 'Should match the price list', 'Should match the carmaker\'s ex-showroom price for your city to the rupee. Discounts come off separately, on the invoice.');
+
+    const tcsDue = P > M.tcs.above ? Math.round(P * M.tcs.rate) : 0;
+    const invoice = P - s.disc;
+    const tcsTail = P > M.tcs.above && s.disc > 0 && invoice <= M.tcs.above ? ` If the ${money(s.disc)} discount comes off the invoice, the invoice is ${money(invoice)}, under ₹10 lakh, and no TCS is due.` : '';
+    if (s.tcs > tcsDue + 100) add('tcs', 'high', 'Should be ' + inr(tcsDue), tcsDue ? `TCS is 1% of the price: ${inr(tcsDue)}.${tcsTail}` : 'No TCS is due on a car priced at ₹10 lakh or less.', s.tcs - tcsDue);
+    else if (tcsDue && s.tcs < tcsDue - 100) add('tcs', 'check', 'Should be ' + inr(tcsDue), `TCS of 1% is due on cars over ₹10 lakh, so expect ${inr(tcsDue)} on the final bill. You get it back against your income tax.${tcsTail}`);
+    else if (tcsDue || s.tcs) add('tcs', 'ok', 'Should be ' + inr(tcsDue), `Right: 1% of the price over ₹10 lakh. It isn't a cost; you get it back against your income tax.${tcsTail}`);
+
+    const r = rtoRange(s.state, s.fuel, P);
+    let rto = null;
+    if (!r) add('rto', 'na', 'Not checked here', `This tool has figures for ${STATES.length} states. Ask the dealer for the tax calculation and the RTO receipt.`);
+    else {
+      const tol = Math.max(M.rto_tol.min, M.rto_tol.pct * P);
+      const should = 'Should be ' + (r.n === 2 && r.hi - r.lo >= 1000 ? `${inr100(r.lo)}–${inr100(r.hi)}` : inr100(r.hi));
+      const src = r.n === 2 ? 'CarDekho and CarWale' : (r.cd !== null ? 'CarDekho' : 'CarWale') + ' (one site only)';
+      const wide = r.n === 2 && r.hi > r.lo * 1.4 ? ' The two sites disagree a lot here, so ask which rate the dealer used.' : '';
+      rto = {...r, tol, src};
+      if (s.rto > r.hi + tol) add('rto', 'high', should, `${inr100(s.rto - r.hi)} above ${src}'s figures for this price in ${s.state}. Ask for the tax calculation and the RTO receipt.${wide}`, s.rto - r.hi);
+      else if (s.rto > r.hi) add('rto', 'check', should, `A little above ${src}'s figures. Ask for the RTO receipt.${wide}`);
+      else if (!s.rto) add('rto', 'check', should, 'Road tax is due on every new car. Make sure it isn\'t hidden in another line.');
+      else if (s.rto < r.lo * 0.5) add('rto', 'check', should, `Far below ${src}'s figures. Check that road tax isn't missing or charged in another line.${wide}`);
+      else add('rto', 'ok', should, `In line with ${src}'s figures for ${s.state}.${wide}`);
+    }
+
+    const I = insRange(P, s.fuel, s.eng);
+    const insSb = `Should be ${inr100(I.lo)}–${inr100(I.hi)}`;
+    if (!s.ins) add('ins', 'check', insSb, `Buying your own? Third-party cover is compulsory; on its own it costs ${inr(I.tp)} for three years.`);
+    else if (s.ins > I.cap + 1000) add('ins', 'high', insSb, `${inr100(s.ins - I.cap)} more than even a policy with add-ons like zero-dep should cost (about ${inr100(I.cap)}). You can buy from any insurer.`, s.ins - I.cap);
+    else if (s.ins > I.hi) add('ins', 'check', insSb, 'Above a standard policy. Fair only if it adds cover such as zero-dep; ask for the policy breakdown.');
+    else add('ins', 'ok', insSb, 'In line with a standard comprehensive policy. Online quotes can still be lower.');
+
+    if (s.hand) add('hand', 'bad', 'Should be ₹0', 'The ex-showroom price already covers getting the car to the dealer. Transport departments have told dealers not to charge it, and consumer courts have ordered refunds.', s.hand);
+    if (s.other) add('other', 'bad', 'Should be ₹0', 'Not part of an on-road price. Ask what it is for, and to drop it.', s.other);
+    if (s.fastag > M.fastag + 200) add('fastag', 'high', `Should be up to ${inr(M.fastag)}`, `CarWale's dealer breakdowns put a FASTag at ₹400 to ${inr(M.fastag)}. Banks sell them too.`, s.fastag - M.fastag);
+    else if (s.fastag) add('fastag', 'ok', `Should be up to ${inr(M.fastag)}`, 'A normal FASTag charge.');
+    if (s.hyp > M.hyp + 500) add('hyp', 'high', 'Should be ' + inr(M.hyp), `Recording a car loan with the RTO costs ${inr(M.hyp)} in CarWale's breakdowns.`, s.hyp - M.hyp);
+    else if (s.hyp) add('hyp', 'ok', 'Should be ' + inr(M.hyp), 'Fine if you\'re taking a loan; drop it if you\'re paying in full.');
+    if (s.acc) add('acc', 'opt', 'Your choice', 'Optional. You can take the car without it and buy only the parts you want.');
+    if (s.ew) add('ew', 'opt', 'Your choice', 'Optional. Worth having for resale, but compare its price and what it covers.');
+    if (s.pack) add('pack', 'opt', 'Your choice', 'Optional. Prepaid service and assistance packs vary from good to poor value.');
+    if (s.disc) add('disc', 'ok', '', 'Comes off the price.');
+
+    const quoted = AMTS.filter(k => k !== 'disc').reduce((a, k) => a + s[k], 0) - s.disc;
+    const cut = rows.reduce((a, x) => a + x.cut, 0);
+    const opt = s.acc + s.ew + s.pack;
+    return {P, rows, quoted, cut, opt, fair: quoted - cut - opt, rto, I, tcsDue, invoice};
+  }
+
+  /* ---------- rendering ---------- */
+  const S = Object.assign({}, DEF, store.get(KEY, {}));
+  if (S.state !== OTHER && !D.states[S.state]) S.state = DEF.state;
+  if (!FUEL[S.fuel]) S.fuel = DEF.fuel;
+  if (!['small', 'mid', 'big'].includes(S.eng)) S.eng = DEF.eng;
+  for (const k of AMTS) if (!(S[k] >= 0)) S[k] = 0;
+  const isExample = () => Object.keys(DEF).every(k => S[k] === DEF[k]);
+  const label = id => LINES.find(l => l[0] === id)[1];
+  const TAG = {bad: ['✕', 'Remove'], high: ['↑', 'Too high'], ok: ['✓', 'Fine'], opt: ['○', 'Optional'], check: ['?', 'Check'], na: ['–', 'Not checked']};
+  const tag = v => `<span class="tag ${v}"><span aria-hidden="true">${TAG[v][0]}</span>${TAG[v][1]}</span>`;
+
+  function answerHTML(R) {
+    const card = (h, w) => `<div class="card"><p class="head" id="headline">${esc(h)}</p><p class="why" id="why">${esc(w)}</p></div>`;
+    if (!R) return card('Enter the ex-showroom price', 'Add the ex-showroom price from your quote, then each charge, to see which ones to push back on.');
+    const by = id => R.rows.find(x => x.id === id);
+    const parts = [];
+    const junk = (by('hand')?.cut || 0) + (by('other')?.cut || 0);
+    if (junk) parts.push(`${money(junk)} of dealer charges don't belong in an on-road price`);
+    if (by('rto')?.cut) parts.push(`road tax is ${money(by('rto').cut)} above both price sites`);
+    if (by('ins')?.cut) parts.push(`insurance is ${money(by('ins').cut)} above even a policy with add-ons`);
+    if (by('tcs')?.cut) parts.push(R.tcsDue ? `TCS is ${money(by('tcs').cut)} more than 1% of the price` : `${money(by('tcs').cut)} of TCS isn't due below ₹10 lakh`);
+    if (by('fastag')?.cut) parts.push(`the FASTag is ${money(by('fastag').cut)} above the usual price`);
+    if (by('hyp')?.cut) parts.push(`the loan charge is ${money(by('hyp').cut)} above the RTO fee`);
+    const listText = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' and ' + parts[parts.length - 1] : parts[0] || '';
+    const flagged = R.cut >= Math.max(1000, R.P * 0.001);
+    const head = flagged ? `Push back on ${money(R.cut)}` : 'This quote looks fair';
+    const checks = R.rows.filter(x => x.verdict === 'check' && x.id !== 'ex').map(x => ({tcs: 'TCS', rto: 'road tax', ins: 'insurance'})[x.id] || label(x.id));
+    let why = flagged ? listText.charAt(0).toUpperCase() + listText.slice(1) + '.'
+      : checks.length ? `Nothing is clearly overcharged, but look again at the ${checks.join(' and ')} line${checks.length > 1 ? 's' : ''}.` : 'Every charge we can check matches your state\'s tax and the usual rates.';
+    if (R.opt) why += ` Another ${money(R.opt)} is optional extras you can refuse.`;
+    const st = S.state === OTHER ? 'your state' : S.state;
+    return `<div class="card" id="verdict">
+      <p class="over">On-road quote for ${S.fuel === 'electric' ? 'an' : 'a'} ${esc(FUEL[S.fuel])} car in ${esc(st)}</p>
+      <p class="head" id="headline">${esc(head)}</p>
+      <p class="why" id="why">${esc(why)}</p>
+      <div class="tiles">
+        <div class="t"><span class="k">Quoted</span><span class="v" id="tQuoted">${esc(money(R.quoted))}</span><span class="s">${S.disc ? `after a ${esc(money(S.disc))} discount` : 'no discount'}</span></div>
+        <div class="t"><span class="k">Push back on</span><span class="v" id="tCut">${esc(money(R.cut))}</span><span class="s">${R.rows.filter(x => x.cut).length} line${R.rows.filter(x => x.cut).length === 1 ? '' : 's'}</span></div>
+        <div class="t"><span class="k">Optional</span><span class="v" id="tOpt">${esc(money(R.opt))}</span><span class="s">accessories, warranty, packs</span></div>
+      </div>
+      <p class="fair" id="fairLine">Without those, a fair on-road price for this car is about <strong>${esc(money(R.fair))}</strong>${S.ins ? '' : ', plus the insurance you buy'}.</p>
+      ${S.ins > R.I.hi ? `<p class="flag" id="insFlag">Shopping around can cut insurance further: CarWale lists online quotes from about ${esc(inr100(R.I.online))} for a car like this, before add-ons (one site's figure).</p>` : ''}
+    </div>`;
+  }
+
+  function linesHTML(R) {
+    return R.rows.map(x => `<li id="ln-${x.id}">
+      <span class="m">${esc(label(x.id))}</span><span class="q">${x.id === 'disc' ? '−' : ''}${esc(inr(x.q))}</span>
+      <span>${tag(x.verdict)}</span><span class="sb">${esc(x.should)}</span>
+      <span class="g">${esc(x.note)}</span></li>`).join('');
+  }
+
+  function msgText(R) {
+    const by = id => R.rows.find(x => x.id === id);
+    const L = [];
+    if (by('hand')) L.push(`Please remove the handling or logistics charge of ${inr(S.hand)}. The ex-showroom price already covers delivery to you.`);
+    if (by('other')) L.push(`Please remove the other charges of ${inr(S.other)}, or tell me what they are for.`);
+    const t = by('tcs');
+    if (t && t.verdict === 'high') L.push(`TCS should be ${inr(R.tcsDue)}, not ${inr(S.tcs)}.`);
+    const r = by('rto');
+    if (r && (r.verdict === 'high' || r.verdict === 'check') && R.rto) L.push(`Road tax and registration is ${inr(S.rto)}; for this price in ${S.state} I expect about ${inr100(R.rto.hi)}. Please share the tax calculation and the RTO receipt.`);
+    const i = by('ins');
+    if (i && i.verdict === 'high') L.push(`Insurance at ${inr(S.ins)} is high: a standard policy for this car costs about ${inr100(R.I.hi)}, and about ${inr100(R.I.cap)} with add-ons like zero-dep. Please itemise it and bring it down, or I'll buy the policy myself.`);
+    else if (i && i.verdict === 'check' && S.ins) L.push(`Please itemise the insurance (${inr(S.ins)}): the own-damage premium, each add-on and the insurer.`);
+    if (by('fastag')?.verdict === 'high') L.push(`The FASTag should cost no more than ${inr(M.fastag)}.`);
+    if (by('hyp')?.verdict === 'high') L.push(`The loan (hypothecation) charge should be ${inr(M.hyp)}.`);
+    const opts = ['acc', 'ew', 'pack'].filter(k => S[k]).map(k => ({acc: 'the accessories', ew: 'the extended warranty', pack: 'the packages'})[k]);
+    if (opts.length) L.push(`I'd like to decide on ${opts.length > 1 ? opts.slice(0, -1).join(', ') + ' and ' + opts[opts.length - 1] : opts[0]} separately, so please quote without ${opts.length > 1 ? 'them' : 'it'}.`);
+    if (!L.length) return `Hello, thanks for the quote (ex-showroom ${inr(S.ex)}). It looks in order. Please confirm it in writing, with the road tax and insurance itemised.`;
+    return `Hello, thanks for the quote for the car (ex-showroom ${inr(S.ex)}). Before I book, please revise it:\n` + L.map(x => '• ' + x).join('\n') + '\nPlease send the revised quote in writing.';
+  }
+
+  function insHTML(R) {
+    const I = R.I;
+    const tpNote = S.fuel === 'electric' ? `for most electric cars; ${inr(M.tp.ev_lo)} to ${inr(M.tp.ev_hi)} depending on motor rating` : 'for three years, set by IRDAI';
+    return `<dt>Third-party cover (compulsory)<br><span class="note">${esc(tpNote)}</span></dt><dd>${esc(inr(I.tp))}</dd>
+      <dt>Standard comprehensive policy<br><span class="note">CarDekho and CarWale's on-road prices</span></dt><dd>${esc(inr100(I.lo))}–${esc(inr100(I.hi))}</dd>
+      <dt>With add-ons such as zero-dep<br><span class="note">the tool's ceiling, 25% above the higher figure</span></dt><dd>${esc(inr100(I.cap))}</dd>
+      <dt>Online quotes on CarWale<br><span class="note">one site's figure, from Policybazaar</span></dt><dd>from ${esc(inr100(I.online))}</dd>`;
+  }
+
+  function taxHTML() {
+    const st = D.states[S.state];
+    const bands = st && st.fuels[S.fuel];
+    if (!bands) return `<caption>${S.state === OTHER ? 'Pick your state to see its figures.' : esc(`Neither site listed ${FUEL[S.fuel]} cars in ${S.state}.`)}</caption>`;
+    const f = v => !v ? '–' : v[0] < 0.0005 ? inr100(v[1]) : `${pct(v[0])}${v[1] >= 500 ? ' + ' + inr100(v[1]) : ''}`;
+    let lo = 0;
+    const rows = bands.map(b => {
+      const name = b.to === null ? (lo ? `Over ${money(lo)}` : 'Any price') : (lo ? `${money(lo)} to ${money(b.to)}` : `Up to ${money(b.to)}`);
+      const cur = S.ex > lo && (b.to === null || S.ex <= b.to);
+      lo = b.to;
+      return `<tr${cur ? ' class="cur" aria-current="true"' : ''}><th scope="row">${esc(name)}</th><td>${esc(f(b.cd))}</td><td>${esc(f(b.cw))}</td></tr>`;
+    }).join('');
+    return `<thead><tr><th scope="col">Ex-showroom price</th><th scope="col">CarDekho</th><th scope="col">CarWale</th></tr></thead><tbody>${rows}</tbody>
+      <caption>Road tax and registration as a share of the ex-showroom price, plus fixed fees, worked out from each site's on-road prices in ${esc(st.city)} on ${esc(asOf)}.</caption>`;
+  }
+
+  function render() {
+    syncControls();
+    const R = check(S);
+    $('#answer').innerHTML = answerHTML(R);
+    $('#qtotal').textContent = inr(AMTS.filter(k => k !== 'disc').reduce((a, k) => a + S[k], 0) - S.disc);
+    $('#engBox').hidden = S.fuel === 'electric';
+    $('#stateNote').textContent = S.state === OTHER ? `Road tax isn't checked for other states; everything else is.` : `Figures from ${D.states[S.state].city}; the whole state pays the same road tax.`;
+    for (const id of ['linesBox', 'msgBox', 'insBox', 'taxBox']) $('#' + id).hidden = !R;
+    if (R) {
+      $('#lineList').innerHTML = linesHTML(R);
+      $('#msg').textContent = msgText(R);
+      $('#insList').innerHTML = insHTML(R);
+      $('#insNote').textContent = 'You can buy from any insurer; the dealer must still deliver the car if your policy matches it (Autocar India).';
+      $('#taxTitle').textContent = S.state === OTHER ? 'Road tax and registration' : `Road tax and registration in ${S.state}, ${FUEL[S.fuel]}`;
+      $('#taxTable').innerHTML = taxHTML();
+    }
+    $('#copied').textContent = '';
+    $('#stickyText').textContent = !R ? $('#headline').textContent : $('#headline').textContent + (R.opt ? ` · ${money(R.opt)} optional` : '');
+    $('#exampleNote').hidden = !isExample();
+    store.set(KEY, S);
+  }
+
+  function syncControls() {
+    for (const k of AMTS) { const el = $('#' + k); if (el && document.activeElement !== el) el.value = S[k]; }
+    $('#state').value = S.state;
+    for (const n of ['fuel', 'eng']) { const el = $(`#${n}-${S[n]}`); if (el) el.checked = true; }
+  }
+
+  /* ---------- inputs ---------- */
+  const asOf = new Date(M.date + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
+  $('#state').innerHTML = STATES.concat([OTHER]).map(s => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+  $('#qlines').innerHTML = LINES.map(([id, lab, hint]) => `<div class="qline${id === 'disc' ? ' minus' : ''}"><label for="${id}">${esc(lab)}</label>
+    <span class="money"><input type="number" id="${id}" inputmode="numeric" min="0" step="1"></span>${hint ? `<span class="hint">${esc(hint)}</span>` : ''}</div>`).join('');
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('input', e => {
+    const t = e.target;
+    if (AMTS.includes(t.id)) { const v = +t.value; if (t.value === '') S[t.id] = 0; else if (v >= 0 && v <= 1e9) S[t.id] = Math.round(v); else return; }
+    else if (t.id === 'state') S.state = t.value;
+    else if (t.name === 'fuel' || t.name === 'eng') S[t.name] = t.value;
+    render();
+  });
+  for (const id of AMTS) $('#' + id).addEventListener('change', () => { $('#' + id).value = S[id]; });
+  $('#clear').addEventListener('click', () => { for (const k of AMTS) S[k] = 0; render(); $('#ex').focus(); });
+  $('#example').addEventListener('click', () => { Object.assign(S, DEF); render(); });
+  $('#copy').addEventListener('click', async () => {
+    const text = $('#msg').textContent;
+    try { await navigator.clipboard.writeText(text); $('#copied').textContent = 'Copied.'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('#msg')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('#copied').textContent = 'Selected: copy it with your keyboard.'; }
+  });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => $('#sticky').classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#answer'));
+  }
+
+  $('#howList').innerHTML = [
+    `Road tax and registration: for your state, fuel and price, the tool works out what CarDekho and CarWale add for road tax and registration in their on-road prices for nine models, from ₹3.7 lakh to ₹51 lakh, in one city per state. It flags your line only when it's more than ${inr(M.rto_tol.min)} or ${pct(M.rto_tol.pct)} of the price, whichever is more, above the higher of the two.`,
+    `TCS: 1% of the price on cars over ₹10 lakh, collected for the income-tax department and credited to your PAN.`,
+    `Insurance: third-party cover is fixed by IRDAI (${inr(M.tp.small)}, ${inr(M.tp.mid)} or ${inr(M.tp.big)} for three years by engine size, with GST). Both price sites assume a comprehensive first-year policy of about that plus ${pct(M.ins.cd)} to ${pct(M.ins.cw)} of the ex-showroom price. The tool allows 25% more for add-ons such as zero-dep before calling it too high.`,
+    'Handling, logistics and other dealer charges have no place in an on-road price, so the tool counts all of them.',
+    `FASTag up to ${inr(M.fastag)} and a loan charge of ${inr(M.hyp)} are normal, going by CarWale's dealer breakdowns.`,
+    'Accessories, extended warranties and service or "shield" packs are optional. The tool doesn\'t judge them, but leaves them out of the fair price.',
+  ].map(x => `<li>${esc(x)}</li>`).join('');
+  $('#asof').textContent = `Prices and charges as of ${asOf}. Road-tax figures come from two sites for every state except where noted.`;
+  $('#srcList').innerHTML = M.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a> <span class="note">(${esc(s.used_for)})</span></li>`).join('');
+  render();
+}
+</script>
+</body>
+</html>

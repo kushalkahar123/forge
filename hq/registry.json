@@ -195,6 +195,34 @@
     "Link to Fuel Payback for EV vs petrol running cost.",
     "Count taps on 'Book a test drive' for the pick."
    ]
+  },
+  {
+   "slug": "quote-check",
+   "name": "Quote Check",
+   "promise": "Type in each line of the quote and your state; see which lines to push back on and by how much, which are optional, a fair on-road price, and a message to send the dealer.",
+   "problem": "New-car buyers in India get an on-road quote that bundles road tax, insurance, TCS and a string of dealer charges, and can't tell which lines are set by law, which are padded, which aren't allowed and which they can refuse.",
+   "archetype": "Checker",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 4,
+    "reach": 5,
+    "decision": 4,
+    "data": 4,
+    "build": 4,
+    "money": 4
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/7nPTyWoKp4o9omrStDGLLL",
+   "artifact_slug": "36ed256d-a9b2-43b4-8066-094e1759c8c5",
+   "built": "2026-12-15",
+   "updated": "2026-12-15",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Check the ex-showroom line against the carmaker's price list for the chosen model.",
+    "Add more states and district-level road tax where it differs.",
+    "Hybrid and BH-series registration rules.",
+    "Count copies of the dealer message."
+   ]
   }
  ]
 }

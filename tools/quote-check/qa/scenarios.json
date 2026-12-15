@@ -1,0 +1,115 @@
+[
+  {
+    "name": "Example: a padded ₹13.19 lakh petrol quote in Maharashtra",
+    "viewport": "phone",
+    "steps": [],
+    "expect": [
+      {"sel": "#headline", "text": "Push back on ₹33,100"},
+      {"sel": "#why", "contains": "₹15,500 of dealer charges don't belong in an on-road price, road tax is ₹10,900 above both price sites and insurance is ₹6,600 above even a policy with add-ons"},
+      {"sel": "#tQuoted", "text": "₹16.45 lakh"},
+      {"sel": "#tCut", "text": "₹33,100"},
+      {"sel": "#tOpt", "text": "₹52,200"},
+      {"sel": "#fairLine", "contains": "₹15.60 lakh"},
+      {"sel": "#ln-rto", "contains": "Should be ₹1,64,700–₹1,67,100"},
+      {"sel": "#ln-hand", "contains": "Remove"},
+      {"sel": "#lineList li", "count": 12},
+      {"sel": "#msg", "contains": "Please remove the handling or logistics charge of ₹12,000."},
+      {"sel": "#taxTable tr.cur", "contains": "₹10.00 lakh to ₹20.00 lakh"},
+      {"sel": "#qtotal", "text": "₹16,45,420"},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Cleared: asks for the ex-showroom price",
+    "viewport": "pane",
+    "steps": [{"click": "#clear"}],
+    "expect": [
+      {"sel": "#headline", "text": "Enter the ex-showroom price"},
+      {"sel": "#linesBox", "visible": false},
+      {"sel": "#msgBox", "visible": false},
+      {"sel": "#qtotal", "text": "₹0"},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "A clean ₹8 lakh quote in Karnataka",
+    "viewport": "phone",
+    "steps": [{"click": "#clear"}, {"select": ["#state", "Karnataka"]}, {"fill": ["#ex", "800000"]}, {"fill": ["#rto", "126000"]}, {"fill": ["#ins", "42000"]}, {"fill": ["#fastag", "500"]}],
+    "expect": [
+      {"sel": "#headline", "text": "This quote looks fair"},
+      {"sel": "#why", "text": "Every charge we can check matches your state's tax and the usual rates."},
+      {"sel": "#ln-rto", "contains": "Should be ₹1,23,200–₹1,26,300"},
+      {"sel": "#ln-tcs", "count": 0},
+      {"sel": "#msg", "contains": "It looks in order"},
+      {"sel": "#tQuoted", "text": "₹9.69 lakh"}
+    ]
+  },
+  {
+    "name": "TCS charged on a ₹9.5 lakh car",
+    "viewport": "desktop",
+    "steps": [{"click": "#clear"}, {"fill": ["#ex", "950000"]}, {"fill": ["#tcs", "9500"]}, {"fill": ["#rto", "110000"]}, {"fill": ["#ins", "45000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Push back on ₹9,500"},
+      {"sel": "#why", "contains": "₹9,500 of TCS isn't due below ₹10 lakh"},
+      {"sel": "#ln-tcs", "contains": "Should be ₹0"},
+      {"sel": "#msg", "contains": "TCS should be ₹0, not ₹9,500."}
+    ]
+  },
+  {
+    "name": "A discount that takes the invoice under ₹10 lakh",
+    "viewport": "pane",
+    "steps": [{"click": "#clear"}, {"fill": ["#ex", "1030000"]}, {"fill": ["#tcs", "10300"]}, {"fill": ["#disc", "40000"]}],
+    "expect": [
+      {"sel": "#ln-tcs", "contains": "the invoice is ₹9.90 lakh, under ₹10 lakh, and no TCS is due"},
+      {"sel": "#ln-rto", "contains": "Road tax is due on every new car"},
+      {"sel": "#tQuoted", "text": "₹10.00 lakh"}
+    ]
+  },
+  {
+    "name": "Electric car in Delhi: near-zero road tax",
+    "viewport": "pane",
+    "steps": [{"click": "#clear"}, {"check": "#fuel-electric"}, {"select": ["#state", "Delhi"]}, {"fill": ["#ex", "1500000"]}, {"fill": ["#tcs", "15000"]}, {"fill": ["#rto", "9000"]}, {"fill": ["#ins", "62000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "This quote looks fair"},
+      {"sel": "#engBox", "visible": false},
+      {"sel": "#ln-rto", "contains": "Should be ₹4,600–₹13,500"},
+      {"sel": "#ln-rto", "contains": "The two sites disagree a lot here"},
+      {"sel": "#insList", "contains": "₹6,541 to ₹24,670 depending on motor rating"},
+      {"sel": "#taxTable", "contains": "₹4,600"}
+    ]
+  },
+  {
+    "name": "Another state: road tax not checked",
+    "viewport": "phone",
+    "steps": [{"select": ["#state", "Another state"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Push back on ₹22,100"},
+      {"sel": "#ln-rto", "contains": "Not checked"},
+      {"sel": "#stateNote", "contains": "Road tax isn't checked for other states"},
+      {"sel": "#taxTable", "contains": "Pick your state to see its figures."}
+    ]
+  },
+  {
+    "name": "Over 1,500 cc, with a costly FASTag and loan charge",
+    "viewport": "desktop",
+    "steps": [{"check": "#eng-big"}, {"fill": ["#fastag", "2000"]}, {"fill": ["#hyp", "3500"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Push back on ₹29,600"},
+      {"sel": "#why", "contains": "the FASTag is ₹1,200 above the usual price and the loan charge is ₹2,000 above the RTO fee"},
+      {"sel": "#ln-ins", "contains": "Check"},
+      {"sel": "#insList", "contains": "₹29,023"},
+      {"sel": "#msg", "contains": "The FASTag should cost no more than ₹800."}
+    ]
+  },
+  {
+    "name": "Buying insurance yourself",
+    "viewport": "phone",
+    "steps": [{"fill": ["#ins", "0"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Push back on ₹26,400"},
+      {"sel": "#ln-ins", "contains": "on its own it costs ₹12,555 for three years"},
+      {"sel": "#fairLine", "contains": "plus the insurance you buy"},
+      {"sel": "#insFlag", "count": 0}
+    ]
+  }
+]
