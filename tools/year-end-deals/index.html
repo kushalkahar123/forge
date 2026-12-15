@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Year-End Deals</title>
+<meta name="claude:search" content="Year-End Deals tells you whether a December car discount in India is worth taking or whether to wait for January. Enter the on-road price, the discount you will actually get, the brand and how long you will keep the car. It weighs the discount and the January price rise you avoid against the lower resale value of a car built a year earlier, gives a verdict and the discount you need, and lists December 2026 offers from two outlets. Also called: December vs January car purchase.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@600;700&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Year-end night indigo for the field; verdict and numbers in text inks. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#10121a);
+  --ink:light-dark(#15172a,#eceefa);
+  --muted:light-dark(#555a72,#a3a8c3);
+  --line:light-dark(#dfe1ec,#2a2e42);
+  --soft:light-dark(#f3f4fa,#181b27);
+  --field:light-dark(#232a5c,#1a1f45);
+  --on-field:#ffffff;
+  --accent:light-dark(#3b4bc4,#9fadff);
+  --on-accent:light-dark(#ffffff,#0e1230);
+  --warn:light-dark(#9a4f00,#f2b25c);
+  --f-display:"Space Grotesk",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.7vw,29px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto}
+.note{color:var(--muted);font-size:15px}
+.nw{white-space:nowrap}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px max(5vw,16px);background:var(--field);color:var(--on-field)}
+claude-header .name{font:700 21px/1.1 var(--f-display);text-decoration:none;color:inherit}
+claude-header .promise{font-size:16px;opacity:.9;flex:1 1 220px}
+
+fieldset{border:0;margin:0;padding:0}
+legend,.label{display:block;font-weight:600;font-size:16px;margin-bottom:6px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:16px;user-select:none}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+input[type=number],select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-height:44px}
+.money,.pct{position:relative;display:block}
+.money input{padding-left:1.7em}
+.money::before{content:"₹";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.pct input{padding-right:2em}
+.pct::after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.pair{display:grid;gap:12px 14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+@media(max-width:380px){.pair{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:6px}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+details>fieldset{margin-top:4px}
+
+.top{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.side{position:sticky;top:16px}}
+@media(max-width:899px){.side{order:-1}}
+.inputs{display:grid;gap:18px}
+
+.card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:12px}
+.over{font-size:16px;color:var(--muted)}
+.head{font:700 clamp(32px,4.4vw,46px)/1.04 var(--f-display)}
+.why{font-size:18px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .t:last-child{grid-column:1/-1}}
+.t{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.t .k{font-size:14px;color:var(--muted)}
+.t .v{font:700 clamp(21px,2.4vw,26px)/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.t .s{font-size:14px;color:var(--muted)}
+.flag{border-left:4px solid var(--warn);padding:6px 0 6px 12px;font-size:16px}
+.need{border-left:4px solid var(--accent);padding:6px 0 6px 12px;font-size:16px}
+
+.block{margin-top:clamp(24px,3.4vw,40px);display:grid;gap:12px}
+.cols{display:grid;gap:clamp(24px,3.4vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .block{margin-top:0}}
+.cols{margin-top:clamp(24px,3.4vw,40px)}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl thead th{font-size:15px;color:var(--muted);font-weight:600}
+.tbl tbody th{font-weight:400}
+.tbl .sum th,.tbl .sum td{font-weight:700;border-bottom-width:2px;border-bottom-color:var(--ink)}
+.tbl tr.cur th,.tbl tr.cur td{font-weight:700;background:var(--soft)}
+.tbl tr.cur th{padding-left:8px}
+.tbl caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:15px;padding-top:8px}
+.plain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));column-gap:28px}
+.plain li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.plain .m{font-weight:600}
+.plain .p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.plain .g{grid-column:1/-1;color:var(--muted);font-size:15px}
+.two{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;margin:2px 0 0;font-size:16px}
+.two dt{color:var(--muted)}
+.two dd{margin:0;font-variant-numeric:tabular-nums}
+#sticky{position:fixed;left:0;right:0;bottom:0;z-index:4;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--field);color:var(--on-field);font-weight:600}
+#sticky a{color:inherit}
+@media(max-width:899px){#sticky.on{display:flex}}
+.how{display:grid;gap:10px;max-width:72ch}
+.how li{margin-bottom:6px}
+footer{color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#tool">Year-End Deals</a>
+  <span class="promise">Is this December discount worth it, or should you wait for January?</span>
+</claude-header>
+
+<main>
+  <section class="band" id="tool" aria-label="Year-End Deals">
+    <div class="wrap">
+      <div class="top">
+        <form id="f" class="inputs" autocomplete="off">
+          <div class="pair">
+            <div class="field"><label class="label" for="price">On-road price, before any discount</label>
+              <span class="money"><input type="number" id="price" inputmode="numeric" min="0" step="10000"></span></div>
+            <div class="field"><label class="label" for="disc">December discount you'll actually get</label>
+              <span class="money"><input type="number" id="disc" inputmode="numeric" min="0" step="1000"></span></div>
+          </div>
+          <p class="note">Count the cash discount, plus exchange, scrappage, loyalty or corporate bonuses only if you qualify. "Up to" figures add them all up.</p>
+          <div class="pair">
+            <div class="field"><label class="label" for="brand">Brand</label><select id="brand"></select></div>
+            <div class="field"><label class="label" for="rise">Price rise in January</label>
+              <span class="pct"><input type="number" id="rise" inputmode="decimal" min="0" max="20" step="0.5"></span></div>
+          </div>
+          <p class="note" id="brandNote"></p>
+          <div class="field">
+            <label class="label" for="jdisc">Discount you'd get in January</label>
+            <span class="money" style="max-width:16rem"><input type="number" id="jdisc" inputmode="numeric" min="0" step="1000"></span>
+            <p class="note">On a car built in <span class="ny"></span>. Offers on new-year stock are usually smaller; ask the dealer.</p>
+          </div>
+          <fieldset>
+            <legend>How long you'll keep it</legend>
+            <div class="seg">
+              <label><input type="radio" name="keep" id="keep-2" value="2">2 years</label>
+              <label><input type="radio" name="keep" id="keep-3" value="3">3 years</label>
+              <label><input type="radio" name="keep" id="keep-5" value="5">5 years</label>
+              <label><input type="radio" name="keep" id="keep-7" value="7">7 years</label>
+              <label><input type="radio" name="keep" id="keep-10" value="10">10 years</label>
+              <label><input type="radio" name="keep" id="keep-end" value="end">Till it's scrapped</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>The December car was built in</legend>
+            <div class="seg">
+              <label><input type="radio" name="built" id="built-2026" value="2026">2026</label>
+              <label><input type="radio" name="built" id="built-2025" value="2025">2025</label>
+              <label><input type="radio" name="built" id="built-2024" value="2024">2024</label>
+            </div>
+            <p class="note" style="margin-top:6px">Ask for the build month in writing; it is also on the plate inside the door or under the bonnet.</p>
+          </fieldset>
+          <details id="gapBox">
+            <summary>Resale assumption</summary>
+            <fieldset>
+              <legend>A car one model year older sells for</legend>
+              <div class="seg">
+                <label><input type="radio" name="gap" id="gap-3" value="3">3% less</label>
+                <label><input type="radio" name="gap" id="gap-5" value="5">5% less</label>
+                <label><input type="radio" name="gap" id="gap-7" value="7">7% less</label>
+              </div>
+              <p class="note" id="gapNote" style="margin-top:6px"></p>
+            </fieldset>
+          </details>
+        </form>
+        <div class="side">
+          <p class="note" id="exampleNote">Example: a ₹10 lakh car with ₹50,000 off, from a brand raising prices 1.5% in January, kept 5 years. Change anything.</p>
+          <div id="answer" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="block" id="cmpBox">
+          <h2 id="cmpTitle">December against January</h2>
+          <table class="tbl" id="cmpTable"></table>
+        </div>
+        <div class="block" id="yearsBox">
+          <h2>If you keep it longer or shorter</h2>
+          <table class="tbl" id="yearsTable"></table>
+        </div>
+      </div>
+
+      <div class="block" id="offersBox">
+        <h2>December offers, as two outlets report them</h2>
+        <p class="note">"Up to" totals assume you trade in or scrap a car, already own the brand or work for a listed company. The cash part is what anyone gets, and even that differs between outlets, so ask your dealer. Autocar India says Tata's extra exchange and scrappage bonuses apply only to bookings made by 15 December.</p>
+        <ul class="plain" id="offerList"></ul>
+      </div>
+
+      <div class="block" id="risesBox">
+        <h2>Price rises from 1 January <span class="ny"></span></h2>
+        <p class="note">Where a carmaker gave an average rise, the tool uses it; where it gave only a ceiling, it uses the ceiling, so your model may rise less.</p>
+        <ul class="plain" id="riseList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tips">
+    <div class="wrap how">
+      <h2>Before you sign</h2>
+      <ol>
+        <li>Ask for the build month in writing and check it on the car. Resale follows the build year, not the month you buy.</li>
+        <li>Registering in January doesn't turn a 2026-built car into a <span class="ny"></span> one.</li>
+        <li>Count only what you'll get: the cash discount, plus the exchange, scrappage, loyalty or corporate bonuses you qualify for. Exchange and scrappage bonuses usually can't be combined.</li>
+        <li>If you wait, insist on a car built in <span class="ny"></span>. A 2026 car sold in January carries the same resale hit, so it should carry a December-size discount.</li>
+        <li>On stock that has stood for months, check the tyres and the battery before delivery.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Buying in December saves the discount, plus the January price rise you avoid, minus any discount you'd get in January.</li>
+        <li id="gapRule"></li>
+        <li id="curveRule"></li>
+        <li>Kept till it's scrapped, the car is worth its scrap value either way, so the build year stops mattering.</li>
+        <li>It's a close call when the two come within ₹5,000 or 0.5% of the price, whichever is more.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="note" id="asof" style="margin-top:8px"></p>
+      <ul id="srcList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Independent tool, not affiliated with any carmaker, dealer or outlet named here. Offers vary by city, version and stock; the dealer's written quote decides.</p>
+  </div>
+</footer>
+<div id="sticky" aria-hidden="true"><span id="stickyText"></span><a href="#answer">See why</a></div>
+
+<script type="application/json" id="data">{"meta":{"as_of":"2026-12-15","curve":{"pts":[[0,0],[1,21],[3,33],[5,41]],"max_lost":90,"note":"Autocar India and Spinny's 2026 used-car study: cars lose 21% of their value in the first year, 33% by three years and 41% by five. Past five years the tool keeps losing 4% a year, the study's year-3-to-5 pace."},"gap":{"options":[3,5,7],"default":5,"note":"CarToq reports industry estimates that a December-registered car resells for 3 to 7% less than a comparable January one (2 to 4% for SUVs)."},"next_year":2027,"sources":[{"name":"Autocar India and Spinny, used-car study 2026","url":"https://www.autocarindia.com/industry/autocar-india-and-spinny-reveal-used-car-study-2026-440057","used_for":"value lost after 1, 3 and 5 years"},{"name":"Axis Bank, how depreciation affects your car's value","url":"https://www.axis.bank.in/blogs/car-loan/how-does-depreciation-of-your-car-value-impact-your-finances","used_for":"cross-check: 15-20% lost after a year, 50-60% after five"},{"name":"CarToq, December 2026 or January 2027: how much resale value you lose","url":"https://www.cartoq.com/car-news/december-vs-january-car-purchase-resale-value/","used_for":"the 3-7% resale gap for a December car"},{"name":"Autocar India, Mahindra prices rise from January 2027","url":"https://www.autocarindia.com/car-news/mahindra-cars-to-become-pricier-from-january-2027-441498","used_for":"Mahindra: up to 3.5%, 1.5% on average"},{"name":"CarWale, Kia prices rise from January 2027","url":"https://www.carwale.com/news/kia-cars-to-get-expensive-from-january-2027/","used_for":"Kia up to 2%; Mahindra's average; Tata and Hyundai rose on 1 December"},{"name":"Business Today, Kia and Mahindra January rises","url":"https://www.businesstoday.in/auto/story/planning-to-buy-a-kia-or-mahindra-suv-waiting-until-january-could-cost-you-more-571294-2026-12-04","used_for":"second source for Kia"},{"name":"Autocar India, MG prices rise up to 5%","url":"https://www.autocarindia.com/car-news/mg-announces-up-to-5-percent-price-hike-from-january-2027-441559","used_for":"MG up to 5%; which brands had announced January rises"},{"name":"CarWale, JSW MG to raise prices up to 5%","url":"https://www.carwale.com/news/jsw-mg-motor-to-raise-prices-by-up-to-5-per-cent/","used_for":"second source for MG"},{"name":"Business Today, Renault prices rise up to 3.5%","url":"https://www.businesstoday.in/auto/story/want-to-buy-a-renault-car-prices-to-rise-by-up-to-3-5-from-january-2027-heres-what-customers-need-to-know-571852-2026-12-08","used_for":"Renault: up to 3.5%, 1.5% on average"},{"name":"Times Drive, Renault cars costlier by up to 3.5%","url":"https://www.timesdrive.in/news/renault-cars-to-get-costlier-in-india-by-up-to-3-5-percent-from-january-2027-article-156646547","used_for":"second source for Renault"},{"name":"Autocar India, Citroen and Jeep prices rise from January 2027","url":"https://www.autocarindia.com/car-news/citroen-jeep-cars-to-get-pricier-from-january-2027-441532","used_for":"Citroen up to 3%, Jeep up to 2%"},{"name":"Autocar Pro, Stellantis India raises Citroen and Jeep prices","url":"https://www.autocarpro.in/news/stellantis-india-to-increase-citroen-prices-by-up-to-3-percent-jeep-by-2-percent-from-january-2027-136439","used_for":"second source for Citroen and Jeep"},{"name":"Maxabout, Nissan signals a 1-3% rise in January 2027","url":"https://autos.maxabout.com/news/nissan-india-signals-possible-1-3-percent-price-rise-in-january-2027","used_for":"Nissan 1-3%"},{"name":"Spinny, Nissan price rise from January 2027","url":"https://www.spinny.com/blog/nissan-price-hike-from-january-2027-model-wise-impact/","used_for":"second source for Nissan"},{"name":"Autocar India, Hyundai raises prices by up to Rs 8,000 in December","url":"https://www.autocarindia.com/car-news/hyundai-to-hike-prices-by-up-to-rs-8000-in-december-441404","used_for":"Hyundai's 1 December rise"},{"name":"Spinny, Hyundai price rise from January 2027","url":"https://www.spinny.com/blog/hyundai-price-hike-from-january-2027-model-wise-impact/","used_for":"Hyundai plans a January rise, no figure given"},{"name":"AutoPunditz, January 2027 price rises by carmaker (9 Dec)","url":"https://www.autopunditz.com/post/january-2027-car-price-hikes-complete-manufacturer-wise-list","used_for":"no January rise announced by Toyota, Honda or Skoda"},{"name":"Autocar India, Tata December 2026 offers","url":"https://www.autocarindia.com/car-news/tata-sierra-offers-in-december-2026-go-up-to-rs-17-lakh-441513","used_for":"Tata offers and their consumer-offer part"},{"name":"CarDekho, Tata December 2026 offers","url":"https://www.cardekho.com/news/general/tata-cars-offers-in-december-2026-get-up-to-rs-335-lakh-in-benefits-on-this-model-37089.htm","used_for":"Tata offers and their cash part"},{"name":"Autocar India, Renault Duster December 2026 offers","url":"https://www.autocarindia.com/car-news/renault-duster-discounts-go-up-to-rs-210-lakh-in-december-2026-441529","used_for":"Duster offer and cash part"},{"name":"CarDekho, Renault December 2026 offers","url":"https://www.cardekho.com/news/general/renault-offers-and-discounts-for-december-2026-duster-gets-discounts-of-up-to-rs-17-lakh-37091.htm","used_for":"Duster offer and cash part"},{"name":"Autocar India, Hyundai December 2026 offers","url":"https://www.autocarindia.com/car-news/hyundai-bayon-offers-go-up-to-rs-80000-in-december-2026-441492","used_for":"Hyundai offers"},{"name":"CarDekho, Hyundai offers in New Delhi (15 Dec)","url":"https://www.cardekho.com/hyundai/car-deals-discount-offers-in-new-delhi.htm","used_for":"Hyundai offers"}]},"brands":[{"n":"Maruti Suzuki","h":0,"note":"No January rise announced in the reports checked, up to 15 Dec."},{"n":"Hyundai","h":0,"note":"Raised prices by up to ₹8,000 on 1 Dec. Has said it plans a January rise but gave no figure by 15 Dec."},{"n":"Tata","h":0,"note":"Raised prices on 1 Dec. No January rise announced in the reports checked, up to 15 Dec."},{"n":"Mahindra","h":1.5,"note":"Up to 3.5% from 1 Jan, 1.5% on average."},{"n":"Kia","h":2,"note":"Up to 2% from 1 Jan. No average given, so the ceiling is used."},{"n":"MG","h":5,"note":"Up to 5% from 1 Jan. No average given, so the ceiling is used."},{"n":"Renault","h":1.5,"note":"Up to 3.5% from 1 Jan, 1.5% on average."},{"n":"Citroen","h":3,"note":"Up to 3% from 1 Jan. No average given, so the ceiling is used."},{"n":"Jeep","h":2,"note":"Up to 2% from 1 Jan. No average given, so the ceiling is used."},{"n":"Nissan","h":3,"note":"Signalled a 1 to 3% rise in January; the ceiling is used."},{"n":"Toyota","h":0,"note":"No January rise announced in the reports checked, up to 15 Dec."},{"n":"Honda","h":0,"note":"No January rise announced in the reports checked, up to 15 Dec."},{"n":"Skoda or Volkswagen","h":0,"note":"No January rise announced in the reports checked, up to 15 Dec."},{"n":"Another brand","h":0,"note":"Check whether your brand has announced a January rise and enter it."}],"offers":[{"n":"Renault Duster","ac":[210000,50000],"cd":[170000,50000],"note":"CarDekho: the cash discount is only on the Techno Plus and Iconic versions."},{"n":"Tata Sierra","ac":[170000,null],"cd":[155000,70000],"note":"Autocar India's figure is for diesel versions; petrol gets up to ₹1.25 lakh."},{"n":"Tata Curvv","ac":[130000,30000],"cd":[125000,30000],"note":"The older Curvv, before the Series X update."},{"n":"Hyundai Creta","ac":[105000,null],"cd":[125000,null],"note":"Not the Creta N Line or Creta Electric."},{"n":"Tata Harrier diesel","ac":[98000,10000],"cd":[65000,30000],"note":"Petrol versions get up to ₹25,000 (Autocar India)."},{"n":"Tata Safari diesel","ac":[98000,null],"cd":[65000,30000],"note":"Petrol versions get up to ₹25,000 (Autocar India)."},{"n":"Tata Nexon","ac":[95000,10000],"cd":[45000,25000],"note":"Autocar India's figure is for petrol versions."},{"n":"Hyundai Grand i10 Nios","ac":[83000,null],"cd":[85000,null],"note":"The base Era petrol gets ₹23,000 (Autocar India)."},{"n":"Tata Altroz","ac":[78000,15000],"cd":[50000,30000],"note":"Autocar India's figure is for the CNG. CarDekho: not on the Smart and Pure versions."},{"n":"Hyundai Aura","ac":[50000,null],"cd":[55000,null],"note":"Autocar India: petrol up to ₹35,000, CNG up to ₹50,000."},{"n":"Tata Tiago, outgoing model","ac":[38000,15000],"cd":[35000,20000],"note":"Stock of the model before the facelift."},{"n":"Tata Tigor, leftover stock","ac":[33000,15000],"cd":[30000,15000],"note":"Replaced by the Aeris; dealers are clearing old stock."},{"n":"Hyundai Venue","ac":[20000,null],"cd":[20000,null],"note":"The new model. Autocar India: HX5 and HX5+ versions only."}]}</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const inr = n => (n < 0 ? '−' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+  const inr100 = n => inr(Math.round(n / 100) * 100);
+  const lakh = n => '₹' + (Math.round(n / 1e3) / 100).toFixed(2) + ' lakh';
+  const money = n => Math.abs(n) >= 1e5 ? (n < 0 ? '−' : '') + lakh(Math.abs(n)) : inr100(n);
+  const pctText = x => (Math.round(x * 10) / 10).toString() + '%';
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: fine */ } }
+  };
+
+  const D = JSON.parse($('#data').textContent);
+  const M = D.meta;
+  const NY = M.next_year;
+  const KEY = 'year-end-deals:inputs';
+  const DEF = {price: 1000000, disc: 50000, brand: 'Mahindra', rise: 1.5, jdisc: 0, keep: '5', built: 2026, gap: M.gap.default};
+  const KEEPS = ['2', '3', '5', '7', '10', 'end'];
+  const brandOf = n => D.brands.find(b => b.n === n) || D.brands[D.brands.length - 1];
+
+  /* ---------- pure logic ---------- */
+  // share of the price lost after n years, from the used-car study, extended at its year-3-to-5 pace
+  function lost(n) {
+    const p = M.curve.pts, last = p[p.length - 1], prev = p[p.length - 2];
+    if (n <= last[0]) {
+      for (let i = 1; i < p.length; i++) if (n <= p[i][0]) { const [x0, y0] = p[i - 1], [x1, y1] = p[i]; return y0 + (y1 - y0) * (n - x0) / (x1 - x0); }
+    }
+    return Math.min(M.curve.max_lost, last[1] + (last[1] - prev[1]) / (last[0] - prev[0]) * (n - last[0]));
+  }
+
+  function plan(s, keep = s.keep) {
+    const P = s.price, k = Math.max(1, NY - s.built);
+    const riseCost = P * s.rise / 100;
+    const now = s.disc - s.jdisc + riseCost;               // what December saves at the till
+    const n = keep === 'end' ? null : +keep;
+    const worthJan = n === null ? 0 : P * (1 - lost(n) / 100);
+    const share = 1 - Math.pow(1 - s.gap / 100, k);         // resale lost for being k model years older
+    const hit = worthJan * share;
+    const net = now - hit;
+    const tol = Math.max(5000, P * 0.005);
+    return {P, k, n, riseCost, now, worthJan, worthDec: worthJan - hit, share, hit, net, tol,
+      verdict: net >= tol ? 'dec' : net <= -tol ? 'jan' : 'close',
+      payDec: P - s.disc, payJan: P + riseCost - s.jdisc, need: s.jdisc - riseCost + hit};
+  }
+
+  /* ---------- rendering ---------- */
+  const S = Object.assign({}, DEF, store.get(KEY, {}));
+  if (!KEEPS.includes(S.keep)) S.keep = DEF.keep;
+  if (![2026, 2025, 2024].includes(S.built)) S.built = DEF.built;
+  if (!M.gap.options.includes(S.gap)) S.gap = DEF.gap;
+  const isExample = () => Object.keys(DEF).every(k => S[k] === DEF[k]);
+  const yrs = n => n === null ? "till it's scrapped" : `${n} years`;
+  const valid = () => S.price > 0 && S.disc < S.price;
+
+  function syncControls() {
+    const set = (id, v) => { const el = $('#' + id); if (el && document.activeElement !== el) el.value = v; };
+    set('price', S.price); set('disc', S.disc); set('jdisc', S.jdisc); set('rise', S.rise);
+    $('#brand').value = S.brand;
+    for (const n of ['keep', 'built', 'gap']) { const el = $(`#${n}-${S[n]}`); if (el) el.checked = true; }
+  }
+
+  function answerHTML(R) {
+    const card = (h, w) => `<div class="card"><p class="head" id="headline">${esc(h)}</p><p class="why" id="why">${esc(w)}</p></div>`;
+    if (!(S.price > 0)) return card('Enter the price', 'Add the on-road price before any discount to compare buying now with waiting for January.');
+    if (S.disc >= S.price) return card('Check the discount', 'The December discount is as much as the price. Enter the discount in rupees.');
+    const head = R.verdict === 'dec' ? 'Buy in December' : R.verdict === 'jan' ? 'Wait for January' : "It's a close call";
+    const gap = money(Math.abs(R.net));
+    let why;
+    if (R.verdict === 'dec') {
+      why = R.n === null
+        ? `December comes out about ${gap} ahead. Kept till it's scrapped, the build year hardly matters, so the ${money(R.now)} you save now is the whole difference.`
+        : `December comes out about ${gap} ahead. You save ${money(R.now)} now and get about ${money(R.hit)} less when you sell after ${R.n} years.`;
+    } else if (R.verdict === 'jan') {
+      why = R.now > 0
+        ? `January comes out about ${gap} ahead. You'd save ${money(R.now)} now, but get about ${money(R.hit)} less when you sell after ${R.n} years.`
+        : `January comes out about ${gap} ahead: its deal beats December's${R.hit > 0 ? ', and the newer car is worth more when you sell' : ''}.`;
+    } else {
+      why = `December and January come within ${gap} of each other over ${yrs(R.n)}, so choose on the car and the stock you prefer.`;
+    }
+    const nowParts = [];
+    if (S.disc > 0) nowParts.push(`${money(S.disc)} off`);
+    if (R.riseCost > 0) nowParts.push(`${nowParts.length ? '+ ' : ''}${money(R.riseCost)} January rise`);
+    if (S.jdisc > 0) nowParts.push(`− ${money(S.jdisc)} January offer`);
+    if (!nowParts.length) nowParts.push('no discount, no rise');
+    const netLabel = R.verdict === 'dec' ? 'December ahead by' : R.verdict === 'jan' ? 'January ahead by' : 'Difference';
+    let need;
+    if (R.need > 0) need = (R.verdict === 'close' ? `December breaks even at a discount of ${money(R.need)}.` : `December pays off with a discount of ${money(R.need)} or more.`) + (R.verdict !== 'dec' ? ` You're getting ${money(S.disc)}.` : '');
+    else if (R.riseCost > 0) need = `Even with no discount, December would win: the January rise costs ${money(R.riseCost)}${R.hit > 0 ? `, more than the ${money(R.hit)} resale hit` : ''}.`;
+    else need = 'Any December discount beats waiting here.';
+    const flag = R.k > 1 ? `<p class="flag" id="oldFlag">A ${S.built}-built car is ${R.k} model years behind a ${NY} car when you sell, so it fetches about ${pctText(R.share * 100)} less, not ${S.gap}%. Old stock needs a much bigger discount.</p>` : '';
+    return `<div class="card" id="verdict">
+      <p class="over">Buying now or in January, kept ${esc(yrs(R.n))}</p>
+      <p class="head" id="headline">${esc(head)}</p>
+      <p class="why" id="why">${esc(why)}</p>
+      <div class="tiles">
+        <div class="t"><span class="k">${R.now >= 0 ? 'Saved now' : 'Costs more now'}</span><span class="v" id="tNow">${esc(money(Math.abs(R.now)))}</span><span class="s">${esc(nowParts.join(' '))}</span></div>
+        <div class="t"><span class="k">Resale hit later</span><span class="v" id="tHit">${R.n === null ? 'None' : esc(money(R.hit))}</span><span class="s">${R.n === null ? 'scrap value either way' : esc(`${pctText(R.share * 100)} less after ${R.n} years`)}</span></div>
+        <div class="t"><span class="k">${esc(netLabel)}</span><span class="v" id="tNet">${esc(gap)}</span><span class="s">${R.n === null ? "kept till it's scrapped" : esc(`over ${R.n} years`)}</span></div>
+      </div>
+      <p class="need" id="needLine">${esc(need)}</p>
+      ${flag}
+    </div>`;
+  }
+
+  function cmpHTML(R) {
+    const row = (h, a, b, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${esc(h)}</th><td>${esc(a)}</td><td>${esc(b)}</td></tr>`;
+    let body = row('Built in', String(S.built), String(NY)) + row('You pay', inr100(R.payDec), inr100(R.payJan));
+    let cap = '';
+    if (R.n === null) cap = `<caption>Kept till it's scrapped, both end up worth their scrap value, so the price you pay is the difference: ${esc(money(Math.abs(R.payJan - R.payDec)))}.</caption>`;
+    else body += row(`Worth after ${R.n} years`, inr100(R.worthDec), inr100(R.worthJan)) + row(`Cost of ${R.n} years`, inr100(R.payDec - R.worthDec), inr100(R.payJan - R.worthJan), 'sum');
+    return `<thead><tr><th scope="col"><span class="note">Your car</span></th><th scope="col">December</th><th scope="col">January</th></tr></thead><tbody>${body}</tbody>${cap}`;
+  }
+
+  function yearsHTML() {
+    const rows = KEEPS.map(k => {
+      const R = plan(S, k);
+      const who = R.verdict === 'dec' ? 'December' : R.verdict === 'jan' ? 'January' : 'Close call';
+      return `<tr${k === S.keep ? ' class="cur" aria-current="true"' : ''}><th scope="row">${esc(k === 'end' ? "Till it's scrapped" : k + ' years')}</th><td>${R.n === null ? 'None' : esc(money(R.hit))}</td><td>${esc(who)}</td><td>${esc(money(Math.abs(R.net)))}</td></tr>`;
+    }).join('');
+    return `<thead><tr><th scope="col">Keep it</th><th scope="col">Resale hit</th><th scope="col">Better buy</th><th scope="col">By</th></tr></thead><tbody>${rows}</tbody>`;
+  }
+
+  function offersHTML() {
+    const side = ([t, c]) => `up to ${money(t)}, ${c ? `${money(c)} cash` : 'cash part not given'}`;
+    return D.offers.slice().sort((a, b) => Math.max(b.ac[0], b.cd[0]) - Math.max(a.ac[0], a.cd[0]))
+      .map(o => `<li><span class="m">${esc(o.n)}</span>
+        <dl class="two"><dt>Autocar India</dt><dd>${esc(side(o.ac))}</dd><dt>CarDekho</dt><dd>${esc(side(o.cd))}</dd></dl>
+        ${o.note ? `<span class="g">${esc(o.note)}</span>` : ''}</li>`).join('');
+  }
+
+  function risesHTML() {
+    return D.brands.filter(b => b.n !== 'Another brand').slice().sort((a, b) => b.h - a.h || a.n.localeCompare(b.n))
+      .map(b => `<li><span class="m">${esc(b.n)}</span><span class="p">${b.h ? esc(pctText(b.h)) : 'None announced'}</span><span class="g">${esc(b.note)}</span></li>`).join('');
+  }
+
+  function render() {
+    syncControls();
+    const R = plan(S);
+    $('#answer').innerHTML = answerHTML(R);
+    $('#brandNote').textContent = brandOf(S.brand).note;
+    const ok = valid();
+    $('#cmpBox').hidden = $('#yearsBox').hidden = !ok;
+    if (ok) {
+      $('#cmpTitle').textContent = R.n === null ? "December against January, kept till it's scrapped" : `December against January, kept ${R.n} years`;
+      $('#cmpTable').innerHTML = cmpHTML(R);
+      $('#yearsTable').innerHTML = yearsHTML();
+    }
+    $('#stickyText').textContent = !ok ? $('#headline').textContent
+      : R.verdict === 'dec' ? `December ahead by ${money(R.net)}` : R.verdict === 'jan' ? `January ahead by ${money(-R.net)}` : `Close call: ${money(Math.abs(R.net))} apart`;
+    $('#exampleNote').hidden = !isExample();
+    store.set(KEY, S);
+  }
+
+  /* ---------- inputs ---------- */
+  $('#brand').innerHTML = D.brands.map(b => `<option value="${esc(b.n)}">${esc(b.n)}</option>`).join('');
+  const num = (t, lo, hi) => { const v = +t.value; return t.value === '' || !(v >= lo && v <= hi) ? null : v; };
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'price' || t.id === 'disc' || t.id === 'jdisc') { const v = num(t, 0, 1e9); if (v === null) return; S[t.id] = v; }
+    else if (t.id === 'rise') { const v = num(t, 0, 20); if (v === null) return; S.rise = v; }
+    else if (t.id === 'brand') { S.brand = t.value; S.rise = brandOf(t.value).h; }
+    else if (t.name === 'keep') S.keep = t.value;
+    else if (t.name === 'built' || t.name === 'gap') S[t.name] = +t.value;
+    render();
+  });
+  for (const id of ['price', 'disc', 'jdisc', 'rise']) $('#' + id).addEventListener('change', () => { $('#' + id).value = S[id]; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => $('#sticky').classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#answer'));
+  }
+
+  document.querySelectorAll('.ny').forEach(el => { el.textContent = NY; });
+  $('#gapNote').textContent = M.gap.note;
+  $('#gapRule').textContent = `But a car built in 2026 counts as a model year older than a ${NY} car when you sell it. ${M.gap.note} The tool uses ${M.gap.default}% unless you change it, and counts each extra year of old stock again.`;
+  $('#curveRule').textContent = `What the car is worth when you sell follows ${M.curve.note} Bank guides such as Axis Bank's put losses higher, 50 to 60% after five years; with those, the resale hit is smaller in rupees and December looks better.`;
+  $('#offerList').innerHTML = offersHTML();
+  $('#riseList').innerHTML = risesHTML();
+  $('#asof').textContent = 'Offers and price rises as of ' + new Date(M.as_of + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) + '. Each price rise was checked against two sources.';
+  $('#srcList').innerHTML = M.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a> <span class="note">(${esc(s.used_for)})</span></li>`).join('');
+  render();
+}
+</script>
+</body>
+</html>

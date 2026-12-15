@@ -139,6 +139,34 @@
     "Safety kit by version (ADAS, 360 camera) for the top picks.",
     "Alert when a car in the user's shortlist gets rated."
    ]
+  },
+  {
+   "slug": "year-end-deals",
+   "name": "Year-End Deals",
+   "promise": "Enter the price, the discount you'll actually get, the brand and how long you'll keep the car; see whether December or January comes out ahead, by how much, and the discount December needs to win.",
+   "problem": "Buyers in India offered a big December discount can't tell whether it beats waiting for January, because the discount is weighed against a resale hit and a January price rise that nobody puts in rupees, and \"up to\" offers mix cash with bonuses most buyers don't get.",
+   "archetype": "Calculator + Verdict",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 3,
+    "reach": 4,
+    "decision": 5,
+    "data": 3,
+    "build": 5,
+    "money": 3
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6",
+   "artifact_slug": "1c6dd9d8-fffc-4d1b-8b01-e3bcafd978dd",
+   "built": "2026-12-15",
+   "updated": "2026-12-15",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Pick a model to fill the price and both outlets' offers.",
+    "City-wise offers from CarDekho's offer pages.",
+    "Count taps on 'Ask the dealer for the build month' as a lead.",
+    "Reuse each March for financial-year-end deals."
+   ]
   }
  ]
 }

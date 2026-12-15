@@ -1,0 +1,104 @@
+[
+  {
+    "name": "Example: ₹10 lakh, ₹50,000 off, Mahindra, kept 5 years",
+    "viewport": "phone",
+    "steps": [],
+    "expect": [
+      {"sel": "#headline", "text": "Buy in December"},
+      {"sel": "#tNow", "text": "₹65,000"},
+      {"sel": "#tHit", "text": "₹29,500"},
+      {"sel": "#tNet", "text": "₹35,500"},
+      {"sel": "#needLine", "text": "December pays off with a discount of ₹14,500 or more."},
+      {"sel": "#brandNote", "text": "Up to 3.5% from 1 Jan, 1.5% on average."},
+      {"sel": "#cmpTable", "contains": "₹3,89,500"},
+      {"sel": "#yearsTable tbody tr", "count": 6},
+      {"sel": "#offerList li", "count": 13},
+      {"sel": "#riseList li", "count": 13},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Tata, ₹20,000 off, kept 3 years: wait",
+    "viewport": "pane",
+    "steps": [{"select": ["#brand", "Tata"]}, {"fill": ["#disc", "20000"]}, {"check": "#keep-3"}],
+    "expect": [
+      {"sel": "#headline", "text": "Wait for January"},
+      {"sel": "#tNet", "text": "₹13,500"},
+      {"sel": "#brandNote", "contains": "Raised prices on 1 Dec"},
+      {"sel": "#needLine", "text": "December pays off with a discount of ₹33,500 or more. You're getting ₹20,000."},
+      {"sel": "#yearsTable tr.cur", "text": "3 years ₹33,500 January ₹13,500"},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "Tata, ₹30,000 off, kept 5 years: close call",
+    "viewport": "phone",
+    "steps": [{"select": ["#brand", "Tata"]}, {"fill": ["#disc", "30000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "It's a close call"},
+      {"sel": "#tNet", "text": "₹500"},
+      {"sel": "#needLine", "contains": "breaks even at a discount of ₹29,500"}
+    ]
+  },
+  {
+    "name": "Kept till it's scrapped: the build year stops mattering",
+    "viewport": "phone",
+    "steps": [{"select": ["#brand", "Tata"]}, {"fill": ["#disc", "20000"]}, {"check": "#keep-end"}],
+    "expect": [
+      {"sel": "#headline", "text": "Buy in December"},
+      {"sel": "#tHit", "text": "None"},
+      {"sel": "#why", "contains": "the build year hardly matters"},
+      {"sel": "#cmpTable", "contains": "the price you pay is the difference: ₹20,000"}
+    ]
+  },
+  {
+    "name": "2024-built stock: three model years behind",
+    "viewport": "desktop",
+    "steps": [{"check": "#built-2024"}],
+    "expect": [
+      {"sel": "#headline", "text": "Wait for January"},
+      {"sel": "#tHit", "text": "₹84,100"},
+      {"sel": "#tNet", "text": "₹19,100"},
+      {"sel": "#oldFlag", "contains": "3 model years behind a 2027 car"}
+    ]
+  },
+  {
+    "name": "MG's 5% rise with no discount",
+    "viewport": "phone",
+    "steps": [{"select": ["#brand", "MG"]}, {"fill": ["#disc", "0"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Buy in December"},
+      {"sel": "#tNow", "text": "₹50,000"},
+      {"sel": "#needLine", "contains": "Even with no discount, December would win"}
+    ]
+  },
+  {
+    "name": "A ₹50,000 January offer tips it",
+    "viewport": "pane",
+    "steps": [{"fill": ["#jdisc", "50000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Wait for January"},
+      {"sel": "#tNow", "text": "₹15,000"},
+      {"sel": "#tNet", "text": "₹14,500"}
+    ]
+  },
+  {
+    "name": "Smaller resale gap of 3%",
+    "viewport": "phone",
+    "steps": [{"click": "#gapBox summary"}, {"check": "#gap-3"}],
+    "expect": [
+      {"sel": "#tHit", "text": "₹17,700"},
+      {"sel": "#tNet", "text": "₹47,300"},
+      {"sel": "#needLine", "text": "December pays off with a discount of ₹2,700 or more."}
+    ]
+  },
+  {
+    "name": "No price yet",
+    "viewport": "phone",
+    "steps": [{"fill": ["#price", "0"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Enter the price"},
+      {"sel": "#cmpBox", "visible": false}
+    ]
+  }
+]
