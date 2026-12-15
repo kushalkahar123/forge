@@ -111,6 +111,34 @@
     "Used cars and resale value.",
     "More models beyond the 16 shared with Fuel Payback."
    ]
+  },
+  {
+   "slug": "safe-pick",
+   "name": "Safe Pick",
+   "promise": "Enter the most you'll spend on-road; see the safest crash-rated car that fits, the full ranking by adult and child scores, and which popular cars in your budget have no rating.",
+   "problem": "Buyers in India who want a safe car can't see which cars in their budget scored best in crash tests, because ratings are scattered across news articles, some apply only to certain versions, and many popular cars were never tested.",
+   "archetype": "Finder + Ranker",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 4,
+    "reach": 5,
+    "decision": 5,
+    "data": 4,
+    "build": 4,
+    "money": 3
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/SJYUNPrZ7yCjWzKgxYhAku",
+   "artifact_slug": "cce7817d-9e0f-4481-8752-045d6b83ec86",
+   "built": "2026-12-15",
+   "updated": "2026-12-15",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Count taps on a 'Book a test drive' button.",
+    "Show Global NCAP scores (2022+ protocol) for cars without a Bharat NCAP rating.",
+    "Safety kit by version (ADAS, 360 camera) for the top picks.",
+    "Alert when a car in the user's shortlist gets rated."
+   ]
   }
  ]
 }

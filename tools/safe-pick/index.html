@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Safe Pick</title>
+<meta name="claude:search" content="Safe Pick finds the safest new car within your budget in India, using Bharat NCAP crash-test scores. Enter the on-road price you can spend and filter by body type, fuel and gearbox; it ranks every rated car that fits by adult and child protection scores, shows the cheapest version that fits, and lists popular cars in your budget that have no Bharat NCAP rating. Also called: safest car under 10 lakh, crash test rating checker, NCAP car finder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+/* Crash-lab teal for the field; scores drawn as meters in one accent, numbers in text inks. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1414);
+  --ink:light-dark(#111817,#eef3f2);
+  --muted:light-dark(#53605e,#9fb0ad);
+  --line:light-dark(#dbe3e1,#263231);
+  --soft:light-dark(#f2f6f5,#172020);
+  --field:light-dark(#0b4f4a,#0a3d39);
+  --on-field:#ffffff;
+  --accent:light-dark(#0b7a70,#5fd0c2);
+  --on-accent:light-dark(#ffffff,#06201d);
+  --bar:light-dark(#0b7a70,#4cc3b5);
+  --track:light-dark(#dfe8e6,#263332);
+  --warn:light-dark(#9a4f00,#f2b25c);
+  --f-display:"Archivo",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Public Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.7vw,29px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto}
+.note{color:var(--muted);font-size:14px}
+.example{color:var(--muted);font-size:14px}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px max(5vw,16px);background:var(--field);color:var(--on-field)}
+claude-header .name{font:800 20px/1.1 var(--f-display);text-decoration:none;color:inherit}
+claude-header .promise{font-size:15px;opacity:.88;flex:1 1 220px}
+
+fieldset{border:0;margin:0;padding:0}
+legend,.label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.seg,.chips{display:flex;flex-wrap:wrap;gap:6px}
+.seg label,.chips label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;user-select:none}
+.seg input,.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chips label:has(input:checked){background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.seg label:has(input:focus-visible),.chips label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-height:44px}
+.money{position:relative;display:block;align-self:start}
+.money input{padding-left:1.7em}
+.money::before{content:"₹";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.nw{white-space:nowrap}
+
+.top{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.side{position:sticky;top:16px}}
+@media(max-width:899px){.side{order:-1}}
+.inputs{display:grid;gap:18px}
+.budget{display:grid;gap:8px;grid-template-columns:minmax(0,11rem) minmax(0,1fr);align-items:start}
+@media(max-width:420px){.budget{grid-template-columns:minmax(0,1fr)}}
+
+.card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:12px}
+.over{font-size:15px;color:var(--muted)}
+.head{font:800 clamp(30px,4.2vw,44px)/1.04 var(--f-display)}
+.why{font-size:17px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .t:last-child{grid-column:1/-1}}
+.t{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.t .k{font-size:13px;color:var(--muted)}
+.t .v{font:700 clamp(20px,2.3vw,25px)/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.t .s{font-size:14px;letter-spacing:1px}
+.stars{white-space:nowrap}
+.stars .off{color:var(--line)}
+.small{font-size:15px}
+.flag{border-left:4px solid var(--warn);padding:6px 0 6px 12px;font-size:15px}
+.stretch{border-left:4px solid var(--accent);padding:6px 0 6px 12px;font-size:15px}
+
+.list{margin-top:clamp(22px,3vw,36px);display:grid;gap:12px}
+.rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));column-gap:32px}
+.rank li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank .no{font:700 18px/1.3 var(--f-display);color:var(--muted);font-variant-numeric:tabular-nums}
+.rank .top1 .no{color:var(--accent)}
+.rank .nm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.rank .nm b{font-weight:600}
+.rank .nm span{font-variant-numeric:tabular-nums;font-weight:600}
+.rank .ver{grid-column:2;color:var(--muted);font-size:14px}
+.meters{grid-column:2;display:grid;gap:4px;margin-top:4px}
+.meter{display:grid;grid-template-columns:4.6rem minmax(0,1fr) 4.4rem;gap:8px;align-items:center;font-size:14px}
+.meter>span:first-child{white-space:nowrap}
+.meter .trk{height:8px;border-radius:4px;background:var(--track);overflow:hidden}
+.meter .trk i{display:block;height:100%;border-radius:0 4px 4px 0;background:var(--bar)}
+.meter b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.rank .nt{grid-column:2;font-size:14px;color:var(--muted)}
+.plain{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));column-gap:28px}
+.plain li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.plain .m{font-weight:600}
+.plain .p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.plain .g{grid-column:1/-1;color:var(--muted);font-size:14px}
+#sticky{position:fixed;left:0;right:0;bottom:0;z-index:4;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--field);color:var(--on-field);font-weight:600}
+#sticky a{color:inherit}
+@media(max-width:899px){#sticky.on{display:flex}}
+.how{display:grid;gap:10px;max-width:70ch}
+.how li{margin-bottom:6px}
+footer{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#tool">Safe Pick</a>
+  <span class="promise">The safest new car your budget buys, ranked by India's own crash tests.</span>
+</claude-header>
+
+<main>
+  <section class="band" id="tool" aria-label="Safe Pick">
+    <div class="wrap">
+      <div class="top">
+        <form id="f" class="inputs" autocomplete="off">
+          <fieldset>
+            <legend><label for="budget">Most you'll spend, on-road</label></legend>
+            <div class="budget">
+              <span class="money"><input type="number" id="budget" inputmode="numeric" min="0" step="10000"></span>
+              <div class="chips" role="group" aria-label="Common budgets">
+                <label><input type="radio" name="bq" id="bq-700000" value="700000">7 lakh</label>
+                <label><input type="radio" name="bq" id="bq-1000000" value="1000000">10 lakh</label>
+                <label><input type="radio" name="bq" id="bq-1500000" value="1500000">15 lakh</label>
+                <label><input type="radio" name="bq" id="bq-2000000" value="2000000">20 lakh</label>
+                <label><input type="radio" name="bq" id="bq-3000000" value="3000000">30 lakh</label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Body</legend>
+            <div class="seg">
+              <label><input type="radio" name="body" id="body-any" value="any">Any</label>
+              <label><input type="radio" name="body" id="body-hatch" value="hatch">Hatchback</label>
+              <label><input type="radio" name="body" id="body-sedan" value="sedan">Sedan</label>
+              <label><input type="radio" name="body" id="body-small" value="small">Small SUV</label>
+              <label><input type="radio" name="body" id="body-mid" value="mid">Mid-size SUV</label>
+              <label><input type="radio" name="body" id="body-7" value="7">7 seats</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Fuel</legend>
+            <div class="seg">
+              <label><input type="radio" name="fuel" id="fuel-any" value="any">Any</label>
+              <label><input type="radio" name="fuel" id="fuel-P" value="P">Petrol</label>
+              <label><input type="radio" name="fuel" id="fuel-D" value="D">Diesel</label>
+              <label><input type="radio" name="fuel" id="fuel-C" value="C">CNG</label>
+              <label><input type="radio" name="fuel" id="fuel-E" value="E">Electric</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Gearbox</legend>
+            <div class="seg">
+              <label><input type="radio" name="gear" id="gear-any" value="any">Any</label>
+              <label><input type="radio" name="gear" id="gear-M" value="M">Manual</label>
+              <label><input type="radio" name="gear" id="gear-A" value="A">Automatic</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Rank by protection for</legend>
+            <div class="seg">
+              <label><input type="radio" name="rank" id="rank-both" value="both">Adults and children</label>
+              <label><input type="radio" name="rank" id="rank-adult" value="adult">Adults</label>
+              <label><input type="radio" name="rank" id="rank-child" value="child">Children</label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="side">
+          <p class="example" id="exampleNote">Example: up to ₹10 lakh on-road, any body, fuel and gearbox. Change anything.</p>
+          <div id="answer" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="list">
+        <h2 id="listTitle">Rated cars in your budget</h2>
+        <p class="note" id="listNote"></p>
+        <ol class="rank" id="rankList"></ol>
+      </div>
+
+      <div class="list" id="untestedBox">
+        <h2 id="untestedTitle">No Bharat NCAP rating yet</h2>
+        <p class="note">Popular cars in your budget that Bharat NCAP has not crash-tested. Global NCAP stars, where CarDekho shows them, come from a different test and often an older one, so they are not comparable with the scores above.</p>
+        <ul class="plain" id="untestedList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Bharat NCAP, India's crash-test programme, crashes each car from the front, from the side and against a pole, then scores protection for adults out of 32 points and for children in child seats out of 49.</li>
+        <li id="starRule"></li>
+        <li>This tool keeps every rated car whose cheapest version with your fuel and gearbox fits your budget, then ranks them: by adult score, by child score, or by both, each counted as a share of its maximum.</li>
+        <li>A rating covers every version of the car unless a note says otherwise.</li>
+      </ol>
+      <p class="note" id="countNote"></p>
+    </div>
+  </section>
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="note" id="asof" style="margin-top:8px"></p>
+      <ul id="srcList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Independent tool, not affiliated with Bharat NCAP, any carmaker or any site named here. Crash scores describe the tested cars; check the version you buy, and the dealer's quote decides the price.</p>
+  </div>
+</footer>
+<div id="sticky" aria-hidden="true"><span id="stickyText"></span><a href="#answer">See why</a></div>
+
+<script type="application/json" id="data">{"meta":{"as_of":"2026-12-15","prices":"On-road prices in New Delhi from CarDekho on 15 Dec 2026; the cheapest version for each fuel and gearbox.","stars":{"adult":[4,10,16,22,27],"child":[9,18,27,35,41]},"count_note":"Autocar India counted 38 Bharat NCAP-rated cars on sale on 10 Dec 2026. The Mahindra XEV 9e (32/32) is left out: CarDekho lists it as no longer on sale.","sources":[{"name":"Autocar India, every car crash-tested by Bharat NCAP so far (10 Dec 2026)","url":"https://www.autocarindia.com/auto-features/every-car-tested-by-bharat-ncap-so-far-431936","used_for":"all 38 ratings, test dates and standard airbags"},{"name":"CarDekho, all 5-star Bharat NCAP cars (2 Nov 2026)","url":"https://www.cardekho.com/news/general/want-to-buy-a-safe-car-this-diwali-heres-a-list-of-all-5starrated-bharat-ncap-cars-that-you-can-bring-home-36899.htm","used_for":"second source for 30 scores"},{"name":"Autocar India, Tata Sierra Bharat NCAP results","url":"https://www.autocarindia.com/car-news/tata-sierra-bharat-ncap-results-revealed-439240","used_for":"Sierra child score 44.73 (Autocar's list says 44.43)"},{"name":"Autocar India, Maruti Invicto Bharat NCAP rating","url":"https://www.autocarindia.com/car-news/maruti-invicto-receives-5star-bharat-ncap-safety-rating-437418","used_for":"Invicto child score 45 (Autocar's list says 44.90)"},{"name":"CarWale, Tata Sierra EV scores 5 stars","url":"https://www.carwale.com/news/tata-sierra-ev-scores-5-stars-in-bharat-ncap-crash-test/","used_for":"second source for the Sierra EV"},{"name":"CarLelo, Sierra EV, XEV 9S and Verna scores","url":"https://www.carlelo.com/news/tata-sierra-ev-mahindra-xev-9s-and-hyundai-verna-score-5-stars-in-bharat-ncap","used_for":"second source for the XEV 9S and the 2026 Verna"},{"name":"V3Cars, Kia Sorento Bharat NCAP scores","url":"https://www.v3cars.com/news/kia-sorento-5-star-bharat-ncap-safety-rating","used_for":"second source for the Sorento"},{"name":"Autocar India, Baleno scores 4 stars","url":"https://www.autocarindia.com/car-news/maruti-baleno-scores-4-stars-in-bncap-crash-test-435681","used_for":"Baleno scores by variant"},{"name":"CarWale, Baleno scores 4 stars","url":"https://www.carwale.com/news/maruti-suzuki-baleno-scores-4-stars-in-bharat-ncap-crash-test/","used_for":"second source for the Baleno"},{"name":"CarDekho, cars crash-tested by Bharat NCAP in the first half of 2025","url":"https://www.cardekho.com/india-car-news/here-are-all-the-cars-crash-tested-by-bharat-ncap-in-the-first-half-of-2025-34714.htm","used_for":"second source for the Syros"},{"name":"Autocar India, XUV 3XO CNG rating","url":"https://www.autocarindia.com/car-news/mahindra-xuv-3xo-cng-secures-5-star-bncap-crash-safety-rating-441271","used_for":"the XUV 3XO's later child score of 45"},{"name":"CarWale, Bharat NCAP explained","url":"https://www.carwale.com/expert-reviews/bharat-ncap-indian-safety-ratings-for-cars-explained-179409/","used_for":"points needed for each star"},{"name":"CarDekho model pages","url":"https://www.cardekho.com/tata/punch","used_for":"on-road prices in New Delhi; Global NCAP stars for untested models"}]},"cars":[{"n":"Kia Sorento","b":"7","a":30.29,"c":45,"as":5,"cs":5,"t":"Nov 2026","bag":10,"note":"","v":[["HTE 7-Seater","D","A",3346800],["HTE Hybrid 7-Seater","P","A",3421100]]},{"n":"Tata Sierra EV","b":"mid","a":30.62,"c":45,"as":5,"cs":5,"t":"Nov 2026","bag":6,"note":"","v":[["Pure 63 RWD","E","A",1990900]]},{"n":"Hyundai Verna","b":"sedan","a":28.22,"c":44,"as":5,"cs":5,"t":"Nov 2026","bag":6,"note":"","v":[["HX2","P","M",1278100],["HX6 iVT","P","A",1677800]]},{"n":"Mahindra XEV 9S","b":"7","a":31.15,"c":45,"as":5,"cs":5,"t":"Nov 2026","bag":6,"note":"","v":[["Pack One Above 59kWh 7-Seater","E","A",2236500]]},{"n":"Mahindra XUV 3XO","b":"small","a":29.36,"c":43,"as":5,"cs":5,"t":"Nov 2024","bag":null,"note":"Cars built after a 2026 update score 45/49 for children.","v":[["MX1","P","M",936600],["REVX M (O) AT","P","A",1123200],["ZNG MX Edge","C","M",1123200],["MX2","D","M",1136300],["REVX EDGE (O) AMT","D","A",1425100]]},{"n":"Mahindra XUV 7XO","b":"7","a":30.76,"c":44.97,"as":5,"cs":5,"t":"Sep 2026","bag":6,"note":"","v":[["AX","P","M",1699600],["AX","D","M",1911600],["AX3 AT","P","A",2153000],["AX3 AT","D","A",2274300]]},{"n":"Tata Punch EV","b":"small","a":31.09,"c":45,"as":5,"cs":5,"t":"Jul 2026","bag":6,"note":"","v":[["Smart 30","E","A",1053600]]},{"n":"Maruti Brezza","b":"small","a":30.41,"c":43,"as":5,"cs":5,"t":"Jun 2026","bag":6,"note":"","v":[["LXi Turbo","P","M",846900],["LXi","C","M",1063400],["VXi AT","P","A",1234200]]},{"n":"Nissan Tekton","b":"mid","a":30.49,"c":45,"as":5,"cs":5,"t":"Jun 2026","bag":6,"note":"","v":[["Visia T160 1-litre MT","P","M",1213900],["Acenta T280 1.3-litre DCT","P","A",1736600]]},{"n":"Renault Duster","b":"mid","a":30.49,"c":45,"as":5,"cs":5,"t":"Apr 2026","bag":6,"note":"","v":[["Authentic 1.0 Turbo","P","M",1226800],["Evolution 1.3 Turbo DCT","P","A",1692300]]},{"n":"Hyundai Venue","b":"small","a":31.15,"c":44.46,"as":5,"cs":5,"t":"Mar 2026","bag":6,"note":"","v":[["HX 2","P","M",929500],["HX 2","D","M",1178700],["HX 5 Turbo DCT","P","A",1295900],["HX 5 AT","D","A",1469400]]},{"n":"Kia Seltos","b":"mid","a":31.7,"c":45,"as":5,"cs":5,"t":"Mar 2026","bag":6,"note":"","v":[["HTE","P","M",1361200],["HTE","D","M",1602400],["HTE (O) iVT","P","A",1644700],["HTE (O) AT","D","A",1883700]]},{"n":"Tata Sierra","b":"mid","a":31.14,"c":44.73,"as":5,"cs":5,"t":"Mar 2026","bag":6,"note":"","v":[["Smart Plus","P","M",1369400],["Smart Plus","D","M",1587100],["Pure DCA","P","A",1713300],["Pure AT","D","A",1941500]]},{"n":"VinFast VF7","b":"mid","a":28.54,"c":45.25,"as":5,"cs":5,"t":"Jan 2026","bag":7,"note":"","v":[["Earth","E","A",2431700]]},{"n":"VinFast VF6","b":"mid","a":27.13,"c":44.41,"as":5,"cs":5,"t":"Jan 2026","bag":7,"note":"","v":[["Earth","E","A",1929200]]},{"n":"Tata Punch","b":"small","a":30.58,"c":45,"as":5,"cs":5,"t":"Jan 2026","bag":6,"note":"","v":[["Smart","P","M",667000],["Smart","C","M",809800],["Pure Plus AMT","P","A",905900],["Pure Plus AMT","C","A",1024800]]},{"n":"Maruti e Vitara","b":"mid","a":31.49,"c":43,"as":5,"cs":5,"t":"Dec 2025","bag":7,"note":"","v":[["Delta","E","A",1708600]]},{"n":"Honda Amaze","b":"sedan","a":28.33,"c":40.81,"as":5,"cs":4,"t":"Nov 2025","bag":6,"note":"","v":[["V","P","M",893100],["V CVT","P","A",1009900]]},{"n":"Citroen Aircross","b":"mid","a":27.05,"c":40,"as":5,"cs":4,"t":"Sep 2025","bag":6,"note":"Rated for the 5-seat versions only; 7-seat versions are left out here.","v":[["X You","P","M",1001500],["Turbo Max AT","P","A",1639100]]},{"n":"Maruti Invicto","b":"7","a":30.43,"c":45,"as":5,"cs":5,"t":"Sep 2025","bag":6,"note":"","v":[["Zeta Plus 7Str","P","A",3012800]]},{"n":"Tata Altroz","b":"hatch","a":29.65,"c":44.9,"as":5,"cs":5,"t":"Sep 2025","bag":6,"note":"","v":[["Smart","P","M",687200],["Smart","C","M",850900],["Pure AMT","P","A",900600],["Pure","D","M",988500],["Pure AMT","C","A",1017000]]},{"n":"Maruti Victoris","b":"mid","a":31.66,"c":43,"as":5,"cs":5,"t":"Sep 2025","bag":6,"note":"","v":[["LXI","P","M",1270600],["LXI","C","M",1392800],["VXI AT","P","A",1598800]]},{"n":"Toyota Innova Hycross","b":"7","a":30.47,"c":45,"as":5,"cs":5,"t":"Jun 2025","bag":6,"note":"","v":[["GX 7 Seater","P","A",2284100]]},{"n":"Tata Harrier EV","b":"mid","a":32,"c":45,"as":5,"cs":5,"t":"Jun 2025","bag":6,"note":"","v":[["Adventure 65","E","A",2352000]]},{"n":"Maruti Dzire","b":"sedan","a":29.46,"c":41.57,"as":5,"cs":5,"t":"Jun 2025","bag":6,"note":"","v":[["LXI","P","M",740700],["VXI AMT","P","A",900500],["VXI","C","M",952400],["VXI AMT","C","A",972800]]},{"n":"Maruti Baleno Zeta and Alpha","b":"hatch","a":26.52,"c":34.81,"as":4,"cs":3,"t":"Jun 2025","bag":6,"note":"Zeta and Alpha were tested with 6 airbags; Sigma and Delta, with 2, scored 24.04.","v":[["Zeta","P","M",902900],["Zeta AMT","P","A",958200],["Zeta","C","M",1005300],["Zeta AMT","C","A",1060600]]},{"n":"Maruti Baleno Sigma and Delta","b":"hatch","a":24.04,"c":34.81,"as":4,"cs":3,"t":"Jun 2025","bag":2,"note":"Tested with 2 airbags; Zeta and Alpha, with 6, scored 26.52.","v":[["Sigma","P","M",662500],["Delta AMT","P","A",847500],["Delta","C","M",894600],["Delta AMT","C","A",949900]]},{"n":"Tata Nexon EV","b":"small","a":29.86,"c":44.95,"as":5,"cs":5,"t":"Apr 2025","bag":6,"note":"","v":[["Creative Plus MR","E","A",1370000]]},{"n":"Kia Syros","b":"small","a":30.21,"c":44.42,"as":5,"cs":5,"t":"Apr 2025","bag":6,"note":"Rated for the petrol versions; diesel versions are left out here.","v":[["HTE Turbo","P","M",975900],["HTK Plus Turbo DCT","P","A",1425000]]},{"n":"Skoda Kylaq","b":"small","a":30.88,"c":45,"as":5,"cs":5,"t":"Jan 2025","bag":6,"note":"","v":[["Classic","P","M",859300],["Classic Plus AT","P","A",1047300]]},{"n":"Mahindra BE 6","b":"mid","a":31.97,"c":45,"as":5,"cs":5,"t":"Jan 2025","bag":6,"note":"Now sold as the BE 6 SPORTEQ; the rating was earned by the BE 6.","v":[["One 59kWh","E","A",2049500]]},{"n":"Mahindra Thar Roxx","b":"mid","a":31.09,"c":45,"as":5,"cs":5,"t":"Nov 2024","bag":6,"note":"","v":[["MX1 RWD","P","M",1534000],["MX1 RWD","D","M",1785800],["MX3 RWD AT","P","A",1858000],["MX3 RWD AT","D","A",2212900]]},{"n":"Tata Nexon","b":"small","a":29.41,"c":43.83,"as":5,"cs":5,"t":"Oct 2024","bag":6,"note":"","v":[["Smart","P","M",867900],["Smart","C","M",978200],["Smart Plus AMT","P","A",1039200],["Smart Plus","D","M",1102900],["Pure Plus AMT","D","A",1334900]]},{"n":"Tata Curvv","b":"mid","a":29.5,"c":43.66,"as":5,"cs":5,"t":"Oct 2024","bag":6,"note":"","v":[["Smart X","P","M",1124300],["Pure X DCT","P","A",1439600],["Pure X","D","M",1483000],["Accomplished X Plus DCT","D","A",2245200]]},{"n":"Tata Curvv EV","b":"mid","a":30.81,"c":44.83,"as":5,"cs":5,"t":"Oct 2024","bag":6,"note":"","v":[["Accomplished X 55","E","A",1823600]]},{"n":"Citroen Basalt","b":"mid","a":26.19,"c":35.9,"as":4,"cs":4,"t":"Oct 2024","bag":6,"note":"","v":[["X You Comfort Edition","P","M",986000],["X Plus Turbo AT Comfort Edition","P","A",1487800]]},{"n":"Tata Harrier","b":"mid","a":30.08,"c":44.54,"as":5,"cs":5,"t":"Dec 2023","bag":6,"note":"","v":[["Smart","P","M",1531100],["Smart","D","M",1731400],["Pure X AT","P","A",2110800],["Pure X AT","D","A",2314900]]},{"n":"Tata Safari","b":"7","a":30.08,"c":44.54,"as":5,"cs":5,"t":"Dec 2023","bag":6,"note":"","v":[["Smart","P","M",1576900],["Smart","D","M",1832700],["Pure X AT","P","A",2159000],["Pure X AT","D","A",2368500]]}],"untested":[{"n":"Maruti Alto K10","b":"hatch","g":null,"v":[["STD (O)","P","M",428000],["LXI (O)","C","M",551800],["VXI (O) AT","P","A",565000]]},{"n":"Maruti Celerio","b":"hatch","g":3,"v":[["LXI","P","M",534800],["VXI AMT","P","A",638000],["VXI","C","M",676500]]},{"n":"Maruti Wagon R","b":"hatch","g":1,"v":[["LXI","P","M",565800],["LXI","C","M",675400],["VXI AT","P","A",675900]]},{"n":"Tata Tiago","b":"hatch","g":null,"v":[["Smart","P","M",534400],["Smart","C","M",652900],["Pure AMT","P","A",663600],["Pure AMT","C","A",810000]]},{"n":"Hyundai Grand i10 Nios","b":"hatch","g":null,"v":[["Era","P","M",636500],["Magna AMT","P","A",793600],["Magna","C","M",848700]]},{"n":"Maruti Swift","b":"hatch","g":null,"v":[["LXi","P","M",667400],["VXi AMT","P","A",830300],["VXi","C","M",880600],["VXi AMT","C","A",905700]]},{"n":"Tata Tiago EV","b":"hatch","g":null,"v":[["Smart 19 Medium Range","E","A",734200]]},{"n":"Hyundai i20","b":"hatch","g":3,"v":[["Era","P","M",693400],["Sportz IVT","P","A",1020000]]},{"n":"Hyundai Exter","b":"small","g":null,"v":[["HX2","P","M",642700],["HX3 AMT","P","A",792200],["HX2","C","M",797200]]},{"n":"Renault Kiger","b":"small","g":null,"v":[["Authentic","P","M",647600],["Evolution AMT","P","A",799900]]},{"n":"Nissan Magnite","b":"small","g":5,"v":[["Visia","P","M",644600],["Visia AMT","P","A",728900],["Visia","C","M",740000]]},{"n":"Maruti Fronx","b":"small","g":null,"v":[["Sigma","P","M",820800],["Sigma","C","M",938500],["Delta AMT","P","A",973400]]},{"n":"Kia Sonet","b":"small","g":null,"v":[["HTE","P","M",878700],["HTE (O)","D","M",1108000],["HTK (O) Turbo DCT","P","A",1158500],["HTE (O) AT","D","A",1193200]]},{"n":"Maruti Ertiga","b":"7","g":1,"v":[["Lxi","P","M",1037200],["VXi","C","M",1310100],["VXI AT","P","A",1349500]]},{"n":"Kia Carens","b":"7","g":3,"v":[["Premium Opt","P","M",1333400],["Premium Opt","C","M",1462000],["Premium Opt","D","M",1593600]]},{"n":"Volkswagen Virtus","b":"sedan","g":5,"v":[["Comfortline","P","M",1263900],["Highline AT","P","A",1723600]]},{"n":"Skoda Kushaq","b":"mid","g":5,"v":[["1.0L Classic Plus","P","M",1246200],["1.0L Classic Plus AT","P","A",1515400]]},{"n":"Hyundai Creta","b":"mid","g":null,"v":[["E","P","M",1299700],["E","D","M",1543200],["EX(O) iVT","P","A",1712400],["EX (O) AT","D","A",1965600]]},{"n":"Honda City","b":"sedan","g":null,"v":[["SV","P","M",1393600],["V CVT","P","A",1681200]]},{"n":"Maruti Grand Vitara","b":"mid","g":null,"v":[["Sigma","P","M",1292200],["Delta","C","M",1559000],["Delta AT","P","A",1609800]]},{"n":"Honda Elevate","b":"mid","g":null,"v":[["SV","P","M",1370800],["V CVT","P","A",1599000]]},{"n":"Toyota Hyryder","b":"mid","g":null,"v":[["S","P","M",1548700],["S","C","M",1650500],["S AT","P","A",1703700]]},{"n":"Mahindra Scorpio N","b":"7","g":null,"v":[["Z2 MT","P","M",1606400],["Z2 MT","D","M",1713500],["Z4 AT","P","A",2004600],["Z4 AT","D","A",2127100]]},{"n":"Hyundai Creta Electric","b":"mid","g":null,"v":[["Executive","E","A",1941000]]}]}</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const lakh = n => '₹' + (Math.round(n / 1e3) / 100).toFixed(2) + ' lakh';
+  const lakhShort = n => '₹' + (+(n / 1e5).toFixed(2)).toString() + ' lakh';
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: fine */ } }
+  };
+
+  const D = JSON.parse($('#data').textContent);
+  const M = D.meta;
+  const FUEL = {P: 'petrol', D: 'diesel', C: 'CNG', E: 'electric'};
+  const BODY = {hatch: 'hatchback', sedan: 'sedan', small: 'small SUV', mid: 'mid-size SUV', '7': '7-seater'};
+  const BODY_PL = {hatch: 'hatchbacks', sedan: 'sedans', small: 'small SUVs', mid: 'mid-size SUVs', '7': '7-seaters'};
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const money = n => n >= 1e5 ? lakh(n) : inr(Math.round(n / 100) * 100);
+  const KEY = 'safe-pick:inputs';
+  const DEF = {budget: 1000000, body: 'any', fuel: 'any', gear: 'any', rank: 'both'};
+
+  /* ---------- pure logic ---------- */
+  const stars = (pts, scale) => scale.filter(t => pts >= t).length;
+  const score = (c, how) => how === 'adult' ? c.a / 32 + c.c / 49 / 1000 : how === 'child' ? c.c / 49 + c.a / 32 / 1000 : (c.a / 32 + c.c / 49) / 2;
+  const matches = (v, s) => (s.fuel === 'any' || v[1] === s.fuel) && (s.gear === 'any' || v[2] === s.gear);
+  const cheapest = (c, s) => c.v.filter(v => matches(v, s)).sort((x, y) => x[3] - y[3])[0];
+
+  function plan(s) {
+    const rows = [];
+    for (const c of D.cars) {
+      if (s.body !== 'any' && c.b !== s.body) continue;
+      const v = cheapest(c, s);
+      if (v) rows.push({c, v, sc: score(c, s.rank)});
+    }
+    const order = (x, y) => y.sc - x.sc || x.v[3] - y.v[3];
+    const fit = rows.filter(r => r.v[3] <= s.budget).sort(order);
+    const pick = fit[0];
+    // a safer car within 20% above budget, the closest in price
+    const stretch = pick ? rows.filter(r => r.v[3] > s.budget && r.v[3] <= s.budget * 1.2 && r.sc > pick.sc + 1e-9).sort((x, y) => x.v[3] - y.v[3])[0] : null;
+    const cheapestRated = rows.slice().sort((x, y) => x.v[3] - y.v[3])[0];
+    const untested = D.untested.filter(u => s.body === 'any' || u.b === s.body)
+      .map(u => ({u, v: cheapest(u, s)})).filter(r => r.v && r.v[3] <= s.budget).sort((x, y) => x.v[3] - y.v[3]);
+    return {fit, pick, stretch, cheapestRated, untested, any: rows.length};
+  }
+
+  /* ---------- rendering ---------- */
+  const starHTML = (n) => `<span class="stars" role="img" aria-label="${n} of 5 stars">${'★'.repeat(n)}<span class="off">${'★'.repeat(5 - n)}</span></span>`;
+  const fmt = n => (Math.round(n * 100) / 100).toString();
+  const verText = v => `${v[0]}, ${FUEL[v[1]]}${v[1] === 'E' ? '' : v[2] === 'A' ? ' automatic' : ' manual'}`;
+  const scope = (s, one) => {
+    const bits = [];
+    if (s.fuel !== 'any') bits.push(FUEL[s.fuel]);
+    if (s.gear !== 'any') bits.push(s.gear === 'A' ? 'automatic' : 'manual');
+    const noun = s.body === 'any' ? (one ? 'car' : 'cars') : (one ? BODY : BODY_PL)[s.body];
+    return (bits.length ? bits.join(' ') + ' ' : '') + noun;
+  };
+  const pts = c => `${fmt(c.a)}/32 and ${fmt(c.c)}/49`;
+  const S = Object.assign({}, DEF, store.get(KEY, {}));
+  const isExample = () => Object.keys(DEF).every(k => S[k] === DEF[k]);
+
+  function syncControls() {
+    const set = (id, v) => { const el = $('#' + id); if (el && document.activeElement !== el) el.value = v; };
+    set('budget', S.budget);
+    for (const n of ['body', 'fuel', 'gear', 'rank']) { const el = $(`#${n}-${S[n]}`); if (el) el.checked = true; }
+    document.querySelectorAll('input[name=bq]').forEach(el => { el.checked = +el.value === S.budget; });
+  }
+
+  function answerHTML(P) {
+    if (S.budget <= 0) return `<div class="card"><p class="head" id="headline">Enter a budget</p><p class="why" id="why">Add the most you'll spend on-road to see the safest car that fits.</p></div>`;
+    if (!P.any) return `<div class="card"><p class="head" id="headline">No rated ${esc(scope(S))}</p><p class="why" id="why">Bharat NCAP has not rated any ${esc(scope(S))} on sale yet. Try another fuel, gearbox or body.</p></div>`;
+    if (!P.pick) {
+      const c = P.cheapestRated;
+      return `<div class="card" id="verdict"><p class="over">Within ${esc(lakhShort(S.budget))} on-road</p>
+        <p class="head" id="headline">No rated car fits yet</p>
+        <p class="why" id="why">The cheapest crash-rated ${esc(scope(S, true))} is the ${esc(c.c.n)} at ${esc(lakh(c.v[3]))} (${esc(verText(c.v))}), ${esc(money(c.v[3] - S.budget))} above your budget.</p></div>`;
+    }
+    const {c, v} = P.pick;
+    const as = c.as, cs = c.cs;
+    const both = as === cs ? `${as} stars for adults and children` : `${as} stars for adults, ${cs} for children`;
+    const runner = P.fit[1] ? `<p class="small" id="runner">Next: ${P.fit.slice(1, 3).map(r => `${esc(r.c.n)}, ${esc(pts(r.c))}`).join('; ')}.</p>` : '';
+    const stretch = P.stretch ? `<p class="stretch" id="stretchLine">For ${esc(money(P.stretch.v[3] - S.budget))} more, the ${esc(P.stretch.c.n)} at ${esc(lakh(P.stretch.v[3]))} scores ${esc(fmt(P.stretch.c.a))}/32 for adults and ${esc(fmt(P.stretch.c.c))}/49 for children.</p>` : '';
+    const note = c.note ? `<p class="flag" id="carNote">${esc(c.note)}</p>` : '';
+    return `<div class="card" id="verdict">
+      <p class="over">Safest ${esc(scope(S, true))} within ${esc(lakhShort(S.budget))} on-road</p>
+      <p class="head" id="headline">${esc(c.n)}</p>
+      <p class="why" id="why">${esc(both)} in Bharat NCAP's crash tests (${esc(c.t)}). From ${esc(lakh(v[3]))} on-road for the ${esc(verText(v))}.</p>
+      <div class="tiles">
+        <div class="t"><span class="k">Adult protection</span><span class="v" id="tAdult">${esc(fmt(c.a))}<span class="note">/32</span></span><span class="s">${starHTML(as)}</span></div>
+        <div class="t"><span class="k">Child protection</span><span class="v" id="tChild">${esc(fmt(c.c))}<span class="note">/49</span></span><span class="s">${starHTML(cs)}</span></div>
+        <div class="t"><span class="k">From, on-road</span><span class="v" id="tFrom">${esc(lakh(v[3]))}</span><span class="note">${c.bag ? esc(c.bag + ' airbags standard') : ''}</span></div>
+      </div>
+      ${note}${runner}${stretch}
+    </div>`;
+  }
+
+  function rowHTML(r, i) {
+    const {c, v} = r;
+    const pa = Math.max(2, c.a / 32 * 100), pc = Math.max(2, c.c / 49 * 100);
+    return `<li class="${i === 0 ? 'top1' : ''}"><span class="no">${i + 1}</span>
+      <div class="nm"><b>${esc(c.n)}</b><span>${esc(lakh(v[3]))}</span></div>
+      <span class="ver">${esc(BODY[c.b])} · from the ${esc(verText(v))}</span>
+      <div class="meters">
+        <div class="meter"><span>Adult ${c.as}★</span><span class="trk"><i style="width:${pa.toFixed(1)}%"></i></span><b>${esc(fmt(c.a))}/32</b></div>
+        <div class="meter"><span>Child ${c.cs}★</span><span class="trk"><i style="width:${pc.toFixed(1)}%"></i></span><b>${esc(fmt(c.c))}/49</b></div>
+      </div>
+      ${c.note ? `<span class="nt">${esc(c.note)}</span>` : ''}</li>`;
+  }
+
+  function render() {
+    syncControls();
+    const P = plan(S);
+    $('#answer').innerHTML = answerHTML(P);
+    const n = P.fit.length;
+    $('#listTitle').textContent = S.budget > 0 ? (n ? `${n} rated ${scope(S, n === 1)} within ${lakhShort(S.budget)}` : `No rated ${scope(S)} within ${lakhShort(S.budget)}`) : 'Rated cars in your budget';
+    $('#listNote').textContent = n ? `Ranked by ${S.rank === 'adult' ? 'adult protection' : S.rank === 'child' ? 'child protection' : 'adult and child protection together'}; price is on-road in New Delhi for the cheapest version that fits.` : '';
+    $('#rankList').innerHTML = S.budget > 0 ? P.fit.map(rowHTML).join('') : '';
+    const u = S.budget > 0 ? P.untested : [];
+    $('#untestedBox').hidden = !u.length;
+    $('#untestedTitle').textContent = `${u.length} popular ${u.length === 1 ? 'car has' : 'cars have'} no Bharat NCAP rating`;
+    $('#untestedList').innerHTML = u.map(r => `<li><span class="m">${esc(r.u.n)}</span><span class="p">${esc(lakh(r.v[3]))}</span>
+      <span class="g">${r.u.g ? `Global NCAP: ${r.u.g} star${r.u.g === 1 ? '' : 's'}, a different test` : 'No crash-test rating listed'}</span></li>`).join('');
+    $('#stickyText').textContent = P.pick && S.budget > 0 ? 'Safest: ' + P.pick.c.n : $('#headline').textContent;
+    $('#exampleNote').hidden = !isExample();
+    store.set(KEY, S);
+  }
+
+  /* ---------- inputs ---------- */
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'budget') { const v = +t.value; if (t.value === '' || !(v >= 0 && v <= 1e9)) return; S.budget = v; }
+    else if (t.name === 'bq') S.budget = +t.value;
+    else if (['body', 'fuel', 'gear', 'rank'].includes(t.name)) S[t.name] = t.value;
+    render();
+  });
+  $('#budget').addEventListener('change', () => { $('#budget').value = S.budget; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => $('#sticky').classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#answer'));
+  }
+
+  $('#starRule').textContent = `Five stars needs at least ${M.stars.adult[4]} points for adults and ${M.stars.child[4]} for children; four stars, ${M.stars.adult[3]} and ${M.stars.child[3]}; three stars, ${M.stars.adult[2]} and ${M.stars.child[2]}. Cars also need electronic stability control and seatbelt reminders for three stars or more.`;
+  $('#countNote').textContent = M.count_note + ' ' + M.prices;
+  $('#asof').textContent = 'Ratings and prices as of ' + new Date(M.as_of + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) + '. Each score was checked against two sources.';
+  $('#srcList').innerHTML = M.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a> <span class="note">(${esc(s.used_for)})</span></li>`).join('');
+  render();
+}
+</script>
+</body>
+</html>
