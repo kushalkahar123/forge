@@ -68,3 +68,21 @@ Notes: the cheaper alternative keeps the pick's seating (no 4-seat Comet suggest
 - Name and tagline: EV Fit: real range, your driving.
 - One line: Tell it how far you drive; see which electric car actually does it on tested range, not the brochure.
 - WhatsApp: Thinking of an EV? Brochure ranges run 7 to 40% above what testers get. This shows which EV really handles your commute and road trips, and how often you'd charge:
+- LinkedIn: EV brochure ranges in India run 7 to 40% above what testers actually get. I built a free checker that matches your daily and longest drives to the tested range of 23 EVs, and shows how often you'd charge and stop.
+- X: Nexon EV 45: 489 km claimed, 350 km tested. At 40 km a day that's a charge every 6 days. Which EV fits your driving:
+- Where the users are: r/CarsIndia, Team-BHP EV threads, EV owner WhatsApp groups, apartment-society groups asking about home chargers.
+- Search phrases: real range of Nexon EV, best EV for highway trips India, EV range test India, which EV should I buy, EV without home charging.
+
+## Money check
+- Who could pay: carmakers and dealers for EV test-drive leads; home-charger installers; insurers.
+- Models, ranked: 1) "Book a test drive" lead for the pick; 2) home-charger installation referral; 3) EV insurance quotes.
+- Arithmetic: against a ₹1,00,000 a month yardstick, about 200 test-drive leads a month at ₹500 (an assumed rate to test). Needs search traffic.
+
+## Next
+- Add range tests for the e Vitara, Sierra EV and Syros EV as they appear.
+- Fast-charging time per car for the long-day stops.
+- Link to Fuel Payback for EV vs petrol running cost.
+- Count taps on "Book a test drive" for the pick.
+
+## Changelog
+- 2026-12-15: v1 shipped. 23 EV models, 39 battery options.

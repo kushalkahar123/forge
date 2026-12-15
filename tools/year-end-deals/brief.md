@@ -73,3 +73,21 @@ Notes: the years table splits "better buy" and "by" into two columns so it fits 
 - Name and tagline: Year-End Deals: buy now or wait for January?
 - One line: Put the December discount, the January price rise and the resale hit in rupees for your car, and see which month wins.
 - WhatsApp: Dealer offering a big December discount? A 2026-built car resells for less than a 2027 one, and some brands raise prices in January. This puts both in rupees for your car:
+- LinkedIn: Every December, car buyers in India face the same call: take the year-end discount on a 2026-built car, or wait for a 2027 build at January's higher price. I built a free calculator that puts both sides in rupees.
+- X: ₹50k off in December on a ₹10L Mahindra kept 5 years: December wins by ₹35,500. A Tata with ₹20k off kept 3 years: January wins. Check yours:
+- Where the users are: r/CarsIndia, Team-BHP year-end discount threads, model owner WhatsApp groups.
+- Search phrases: year end car discount worth it, buy car in December or January, MY2026 vs MY2027 resale, January car price hike 2027.
+
+## Money check
+- Who could pay: dealers for buyers ready to book; lenders with January finance offers.
+- Models, ranked: 1) "Get a written quote with the build month" lead; 2) finance offers; 3) insurance quotes.
+- Arithmetic: seasonal (December, and March for financial-year-end deals). Against a ₹1,00,000 a month yardstick, about 200 leads in each of those months at ₹500 (an assumed rate to test).
+
+## Next
+- Pick a model to fill the price and both outlets' offers.
+- City-wise offers from CarDekho's offer pages.
+- Count taps on "Ask the dealer for the build month" as a lead.
+- Reuse each March for financial-year-end deals.
+
+## Changelog
+- 2026-12-15: v1 shipped. 14 brands' January rises, 13 offers from two outlets.

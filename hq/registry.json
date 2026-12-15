@@ -223,6 +223,34 @@
     "Hybrid and BH-series registration rules.",
     "Count copies of the dealer message."
    ]
+  },
+  {
+   "slug": "loan-check",
+   "name": "Loan Check",
+   "promise": "Enter the loan, tenure, quoted rate and how it's charged, plus the fees; see the true yearly rate, what it costs against a bank loan, and the EMI to ask for.",
+   "problem": "Car buyers in India are offered dealer or in-house finance quoted as a low \"flat\" rate or \"0%\", with processing fees, advance EMIs and a lost cash discount on the side, and can't tell what it really costs a year or whether a bank loan is cheaper.",
+   "archetype": "Calculator",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 4,
+    "reach": 4,
+    "decision": 5,
+    "data": 4,
+    "build": 5,
+    "money": 4
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/Fb9bYSANhZEa9MWGD2VPLT",
+   "artifact_slug": "762486d0-5533-4579-9a9c-5655bb2c90b0",
+   "built": "2026-12-15",
+   "updated": "2026-12-15",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Count taps on \"Get a bank offer\" when the dealer's loan costs more.",
+    "Prepayment: what closing at 2 or 3 years costs with each lender's foreclosure charge.",
+    "Insurance or extended warranty bundled into the loan.",
+    "Floating-rate, balloon and step-up loans."
+   ]
   }
  ]
 }

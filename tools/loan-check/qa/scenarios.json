@@ -1,0 +1,115 @@
+[
+  {
+    "name": "Example: ₹8 lakh at 7% flat over 5 years",
+    "viewport": "phone",
+    "steps": [],
+    "expect": [
+      {"sel": "#headline", "text": "Really 12.8% a year"},
+      {"sel": "#why", "contains": "A 7% flat rate charges interest on the full ₹8.00 lakh for all 5 years"},
+      {"sel": "#why", "contains": "costs ₹83,600 more than a bank loan at 9%"},
+      {"sel": "#tEmi", "text": "₹18,000"},
+      {"sel": "#tCost", "text": "₹2.85 lakh"},
+      {"sel": "#tDiff", "text": "+₹83,600"},
+      {"sel": "#askLine", "contains": "Ask for an EMI of ₹16,600 or less"},
+      {"sel": "#cmpTable", "contains": "₹16,607"},
+      {"sel": "#cmpTable", "contains": "9.3%"},
+      {"sel": "#flatTable tr.cur", "contains": "7% flat"},
+      {"sel": "#flatTable tr.cur", "contains": "12.5%"},
+      {"sel": "#flatTable tbody tr", "count": 6},
+      {"sel": "#tipList", "contains": "Key Facts Statement"},
+      {"sel": "#srcList li", "count": 11}
+    ]
+  },
+  {
+    "name": "Reducing 9.5% with ₹10,000 of fees",
+    "viewport": "pane",
+    "steps": [{"check": "#type-red"}, {"fill": ["#rate", "9.5"]}, {"fill": ["#fees", "10000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Really 10.0% a year"},
+      {"sel": "#why", "contains": "With fees, the 9.5% becomes 10.0%."},
+      {"sel": "#tEmi", "text": "₹16,801"},
+      {"sel": "#tDiff", "text": "+₹16,700"},
+      {"sel": "#askLine", "contains": "₹16,500 or less"},
+      {"sel": "#flatTable tr.cur", "count": 0}
+    ]
+  },
+  {
+    "name": "0% finance that costs a ₹40,000 discount",
+    "viewport": "desktop",
+    "steps": [{"fill": ["#amt", "500000"]}, {"check": "#ten-3"}, {"check": "#type-red"}, {"fill": ["#rate", "0"]}, {"fill": ["#fees", "2000"]}, {"fill": ["#lost", "40000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Really 5.8% a year"},
+      {"sel": "#why", "contains": "With fees and the discount you give up, the 0% becomes 5.8%."},
+      {"sel": "#why", "contains": "₹35,400 less than a bank loan at 9%: a good offer"},
+      {"sel": "#tDiff", "text": "−₹35,400"},
+      {"sel": "#askLine", "contains": "APR close to 5.8%"},
+      {"sel": "#cmpTable", "contains": "It also counts the ₹40,000 discount you give up."},
+      {"sel": "#flatTable", "contains": "Over 3 years"}
+    ]
+  },
+  {
+    "name": "Two EMIs paid in advance",
+    "viewport": "phone",
+    "steps": [{"check": "#adv-2"}],
+    "expect": [
+      {"sel": "#headline", "text": "Really 13.8% a year"},
+      {"sel": "#why", "contains": "Paying 2 EMIs upfront pushes it higher still."},
+      {"sel": "#answer", "contains": "60 months, 2 paid upfront"},
+      {"sel": "#cmpTable", "contains": "₹41,000"},
+      {"sel": "#cmpTable", "contains": "includes 2 advance EMIs"}
+    ]
+  },
+  {
+    "name": "Quoted EMI doesn't match the quoted rate",
+    "viewport": "pane",
+    "steps": [{"fill": ["#emi", "19000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Really 15.2% a year"},
+      {"sel": "#why", "contains": "The EMI on the quote works out to 8.5% flat, not the 7% quoted."},
+      {"sel": "#why", "notContains": "charges interest on the full"},
+      {"sel": "#tEmi", "text": "₹19,000"},
+      {"sel": "#tDiff", "text": "+₹1.44 lakh"}
+    ]
+  },
+  {
+    "name": "Bank at 8% over 7 years",
+    "viewport": "desktop",
+    "steps": [{"check": "#bank-8"}, {"check": "#ten-7"}],
+    "expect": [
+      {"sel": "#why", "contains": "than a bank loan at 8%"},
+      {"sel": "#cmpTable", "contains": "Bank at 8%"},
+      {"sel": "#tDiff", "contains": "+₹"},
+      {"sel": "#flatTable", "contains": "Over 7 years"},
+      {"sel": "#answer", "contains": "84 months"}
+    ]
+  },
+  {
+    "name": "Same as the bank: 9% reducing, same fee",
+    "viewport": "phone",
+    "steps": [{"check": "#type-red"}, {"fill": ["#rate", "9"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Really 9.3% a year"},
+      {"sel": "#tDiff", "text": "Same"},
+      {"sel": "#why", "contains": "about the same as a bank loan at 9%"},
+      {"sel": "#askLine", "text": "Pick on service and prepayment terms; the cost is a wash."}
+    ]
+  },
+  {
+    "name": "No loan amount",
+    "viewport": "pane",
+    "steps": [{"fill": ["#amt", "0"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Enter the loan amount"},
+      {"sel": "#cmpBox", "visible": false}
+    ]
+  },
+  {
+    "name": "Fees bigger than the loan",
+    "viewport": "desktop",
+    "steps": [{"fill": ["#amt", "100000"]}, {"fill": ["#fees", "150000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Check the fees"},
+      {"sel": "#cmpBox", "visible": false}
+    ]
+  }
+]

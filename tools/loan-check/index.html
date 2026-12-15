@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Check</title>
+<meta name="claude:search" content="Loan Check shows what a car loan offer in India really costs as a yearly rate, fees and all. Enter the loan, tenure, the rate and whether it is flat or reducing, the EMI on the quote, upfront fees, advance EMIs and any discount you give up. It converts dealer flat rates to a true yearly rate (APR), compares the total with a bank loan at a rate you choose, and tells you the EMI to ask for. Also called: flat vs reducing interest, car loan APR calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Public+Sans:wght@400;600;700&display=swap">
+<style>
+/* Banker's burgundy for the field; amounts and verdicts in text inks. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fffdfb,#141112);
+  --ink:light-dark(#221a1c,#f1eaeb);
+  --muted:light-dark(#62575a,#b3a6a9);
+  --line:light-dark(#e6dfe0,#33292b);
+  --soft:light-dark(#f7f1f1,#1d1718);
+  --card:light-dark(#ffffff,#181314);
+  --field:light-dark(#4a1d2a,#3a1621);
+  --on-field:#ffffff;
+  --accent:light-dark(#9b2c48,#ff9db4);
+  --warn:light-dark(#9a4f00,#f2b25c);
+  --f-display:"Fraunces",ui-serif,Georgia,serif;
+  --f-body:"Public Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.1;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.7vw,29px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto}
+.note{color:var(--muted);font-size:15px}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px max(5vw,16px);background:var(--field);color:var(--on-field)}
+claude-header .name{font:700 22px/1.1 var(--f-display);text-decoration:none;color:inherit}
+claude-header .promise{font-size:16px;opacity:.9;flex:1 1 220px}
+
+fieldset{border:0;margin:0;padding:0}
+legend,.label{display:block;font-weight:600;font-size:16px;margin-bottom:6px;padding:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);cursor:pointer;font-size:16px;user-select:none}
+.seg input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-height:44px;font-variant-numeric:tabular-nums}
+.money,.pct{position:relative;display:block}
+.money input{padding-left:1.7em}
+.money::before{content:"₹";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.pct input{padding-right:2em}
+.pct::after{content:"%";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.pair{display:grid;gap:12px 14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+.pair.rate{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:380px){.pair,.pair.rate{grid-template-columns:minmax(0,1fr)}}
+.field{display:grid;gap:6px}
+.field .label{margin-bottom:0}
+.inputs{display:grid;gap:18px}
+.group{border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;display:grid;gap:14px;background:var(--card)}
+.group h2{font-size:19px}
+
+.top{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.side{position:sticky;top:16px}}
+@media(max-width:899px){.side{order:-1}}
+
+.card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:12px}
+.over{font-size:16px;color:var(--muted)}
+.head{font:700 clamp(32px,4.4vw,46px)/1.04 var(--f-display)}
+.why{font-size:18px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .t:last-child{grid-column:1/-1}}
+.t{background:var(--card);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.t .k{font-size:14px;color:var(--muted)}
+.t .v{font:700 clamp(21px,2.4vw,26px)/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.t .s{font-size:14px;color:var(--muted)}
+.ask{border-left:4px solid var(--accent);padding:6px 0 6px 12px;font-size:16px}
+.flag{border-left:4px solid var(--warn);padding:6px 0 6px 12px;font-size:16px}
+
+.block{margin-top:clamp(24px,3.4vw,40px);display:grid;gap:12px}
+.cols{display:grid;gap:clamp(24px,3.4vw,40px);grid-template-columns:minmax(0,1fr);margin-top:clamp(24px,3.4vw,40px)}
+@media(min-width:900px){.cols{grid-template-columns:repeat(2,minmax(0,1fr))}.cols .block{margin-top:0}}
+.tbl{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.tbl th,.tbl td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:right;vertical-align:top}
+.tbl th:first-child,.tbl td:first-child{text-align:left;padding-left:0}
+.tbl th:last-child,.tbl td:last-child{padding-right:0}
+.tbl thead th{font-size:15px;color:var(--muted);font-weight:600}
+.tbl tbody th{font-weight:400}
+.tbl .sum th,.tbl .sum td{font-weight:700;border-bottom-width:2px;border-bottom-color:var(--ink)}
+.tbl tr.cur th,.tbl tr.cur td{font-weight:700;background:var(--soft)}
+.tbl tr.cur th{padding-left:8px}
+.tbl caption{caption-side:bottom;text-align:left;color:var(--muted);font-size:15px;padding-top:8px}
+#sticky{position:fixed;left:0;right:0;bottom:0;z-index:4;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--field);color:var(--on-field);font-weight:600}
+#sticky a{color:inherit}
+@media(max-width:899px){#sticky.on{display:flex}}
+.how{display:grid;gap:10px;max-width:72ch}
+.how li{margin-bottom:6px}
+footer{color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#tool">Loan Check</a>
+  <span class="promise">What a car loan offer really costs a year, fees and all, against a bank loan.</span>
+</claude-header>
+
+<main>
+  <section class="band" id="tool" aria-label="Loan Check">
+    <div class="wrap">
+      <div class="top">
+        <form id="f" class="inputs" autocomplete="off">
+          <div class="group">
+            <h2>The offer</h2>
+            <div class="field"><label class="label" for="amt">Loan amount</label>
+              <span class="money"><input type="number" id="amt" inputmode="numeric" min="0" step="10000"></span></div>
+            <fieldset>
+              <legend>Tenure</legend>
+              <div class="seg">
+                <label><input type="radio" name="ten" id="ten-3" value="3">3 years</label>
+                <label><input type="radio" name="ten" id="ten-4" value="4">4 years</label>
+                <label><input type="radio" name="ten" id="ten-5" value="5">5 years</label>
+                <label><input type="radio" name="ten" id="ten-6" value="6">6 years</label>
+                <label><input type="radio" name="ten" id="ten-7" value="7">7 years</label>
+              </div>
+            </fieldset>
+            <div class="pair rate">
+              <div class="field"><label class="label" for="rate">Rate quoted</label>
+                <span class="pct"><input type="number" id="rate" inputmode="decimal" min="0" max="30" step="0.05"></span></div>
+              <fieldset>
+                <legend>Charged as</legend>
+                <div class="seg">
+                  <label><input type="radio" name="type" id="type-flat" value="flat">Flat</label>
+                  <label><input type="radio" name="type" id="type-red" value="red">Reducing</label>
+                </div>
+              </fieldset>
+            </div>
+            <p class="note">Not sure? Ask "is that a flat rate or on reducing balance?" A flat rate charges interest on the whole loan for the whole tenure.</p>
+            <div class="field"><label class="label" for="emi">EMI on the quote <span class="note">(optional)</span></label>
+              <span class="money" style="max-width:16rem"><input type="number" id="emi" inputmode="numeric" min="0" step="1" placeholder="Work it out from the rate"></span>
+              <p class="note">If the quote shows an EMI, enter it: it is what you'll pay, whatever the rate says.</p></div>
+            <div class="field"><label class="label" for="fees">Fees paid upfront</label>
+              <span class="money" style="max-width:16rem"><input type="number" id="fees" inputmode="numeric" min="0" step="500"></span>
+              <p class="note">Processing, documentation and file charges, and any insurance or "loan protection" you must buy to get the loan.</p></div>
+            <fieldset>
+              <legend>EMIs paid in advance</legend>
+              <div class="seg">
+                <label><input type="radio" name="adv" id="adv-0" value="0">None</label>
+                <label><input type="radio" name="adv" id="adv-1" value="1">1</label>
+                <label><input type="radio" name="adv" id="adv-2" value="2">2</label>
+                <label><input type="radio" name="adv" id="adv-3" value="3">3</label>
+              </div>
+            </fieldset>
+            <div class="field"><label class="label" for="lost">Discount you give up to take this loan</label>
+              <span class="money" style="max-width:16rem"><input type="number" id="lost" inputmode="numeric" min="0" step="1000"></span>
+              <p class="note">"0% finance" often replaces the cash discount. If paying with your own bank's loan would get you a discount this offer doesn't, enter it.</p></div>
+          </div>
+          <div class="group">
+            <h2>Compare with a bank loan</h2>
+            <fieldset>
+              <legend>Bank's rate, on reducing balance</legend>
+              <div class="seg" id="bankSeg"></div>
+            </fieldset>
+            <p class="note" id="bankNote"></p>
+            <div class="field"><label class="label" for="bfee">Bank's fees</label>
+              <span class="money" style="max-width:16rem"><input type="number" id="bfee" inputmode="numeric" min="0" step="500"></span>
+              <p class="note" id="feeNote"></p></div>
+          </div>
+        </form>
+        <div class="side">
+          <p class="note" id="exampleNote" style="margin-bottom:8px">Example: a dealer's ₹8 lakh loan over 5 years at "7%" flat, with ₹5,000 in fees. Change anything.</p>
+          <div id="answer" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="cols">
+        <div class="block" id="cmpBox">
+          <h2 id="cmpTitle">This offer against a bank loan</h2>
+          <table class="tbl" id="cmpTable"></table>
+        </div>
+        <div class="block" id="flatBox">
+          <h2 id="flatTitle">Flat rates in true yearly terms</h2>
+          <table class="tbl" id="flatTable"></table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tips">
+    <div class="wrap how">
+      <h2>Before you sign</h2>
+      <ol id="tipList"></ol>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap how">
+      <h2>How it works</h2>
+      <ol>
+        <li>A flat rate charges interest on the full loan for every year of the tenure, even as you pay it down. The EMI is the loan plus that interest, divided by the number of months.</li>
+        <li>A reducing rate charges interest only on what you still owe each month, which is how banks quote.</li>
+        <li>The true yearly rate is the reducing rate that matches what you actually get and pay: the loan, less the fees, any EMIs paid in advance and any discount you give up, against the EMIs you pay each month. It's the APR a Key Facts Statement shows, worked out the same way as a bank's rate.</li>
+        <li>The comparison adds up everything you pay over the tenure, for this offer and for a bank loan of the same amount and tenure.</li>
+        <li>"Ask for an EMI of" is the EMI at which this offer would cost the same in total as the bank loan.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="note" id="asof" style="margin-top:8px"></p>
+      <ul id="srcList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Independent tool, not affiliated with any bank, lender or dealer named here. The rate you're offered depends on your credit score; the lender's Key Facts Statement decides.</p>
+  </div>
+</footer>
+<div id="sticky" aria-hidden="true"><span id="stickyText"></span><a href="#answer">See why</a></div>
+
+<script type="application/json" id="data">{"meta":{"date":"2026-12-15","repo":{"rate":6.0,"date":"2026-12-04"},"bank_options":[8,8.5,9,9.5,10],"bank_default":9,"bank_fee_default":5000,"bank_note":"After the RBI raised the repo rate to 6% on 4 December 2026, published starting rates for new-car loans run from about 7.7% at some public-sector banks to about 8.4–8.9% at the big private banks (Upstox; Daily Financial). CarWale's loan page says 8% onwards. Your credit score and the tenure decide where you land.","fee_note":"Bank processing fees run from about ₹750–₹1,500 (SBI, as reported) to 0.5% of the loan, ₹3,500–₹8,000 (HDFC Bank's own page), or up to ₹8,500 (ICICI Bank's own page), plus GST.","kfs":"Since 1 October 2024, every lender must give you a Key Facts Statement before you sign a car loan, with the annual percentage rate (APR: interest plus all charges, as a yearly rate) and the full repayment schedule (RBI circular of 15 April 2024).","foreclosure":"Fixed-rate car loans can charge for paying off early. ICICI Bank, for example, charges 2% plus GST if you close the loan between 13 and 24 months, and nothing after 24 months.","sources":[{"name":"RBI, Key Facts Statement for loans and advances (circular of 15 Apr 2024)","url":"https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663","used_for":"APR and repayment schedule must be disclosed for retail loans from 1 Oct 2024"},{"name":"Vinod Kothari Consultants, RBI mandates KFS for retail and MSME loans (Apr 2024)","url":"https://vinodkothari.com/wp-content/uploads/2024/04/Transparency-in-lending_-RBI-Mandates-KFS-for-Retail-and-MSME-Loans.pdf","used_for":"second source: KFS covers car loans; APR includes all charges"},{"name":"RBI, monetary policy statement (4 Dec 2026)","url":"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116","used_for":"repo rate raised to 6.00%"},{"name":"Moneylife, RBI raises repo rate by 50 bps to 6% (4 Dec 2026)","url":"https://www.moneylife.in/article/rbi-raises-repo-rate-by-50bps-to-6-percentage-retains-calibrated-tightening-stance/82355.html","used_for":"second source for the repo rate"},{"name":"Upstox, lowest car loan rates in December 2026 after the rate hike","url":"https://upstox.com/news/personal-finance/loans-and-credit/lowest-car-loan-rates-in-december-2026-what-major-banks-are-offering-after-50-bps-rate-hike/article-204497/","used_for":"bank starting rates, December 2026"},{"name":"Daily Financial, lowest car loan rates in December 2026","url":"https://dailyfinancial.in/lowest-car-loan-rates-in-december-2026-public-banks-start-at-7-70-but-floating-rates-are-set-to-rise-after-the-rbi-hike/","used_for":"second source: public banks from 7.70%"},{"name":"CarWale, car loans","url":"https://www.carwale.com/car-loan/","used_for":"new-car loans 8% onwards, on monthly reducing balance"},{"name":"HDFC Bank, car loan fees and charges (Sep 2026)","url":"https://www.hdfc.bank.in/telugu/car-loan/interest-rates-and-charges","used_for":"processing fee 0.5%, ₹3,500 to ₹8,000"},{"name":"ICICI Bank, car loan service charges","url":"https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges","used_for":"processing fee up to ₹8,500; foreclosure 2% between 13 and 24 months"},{"name":"Business Standard, two rates for loan against same car?","url":"https://www.business-standard.com/article/pf/two-rates-for-loan-against-same-car-114063000032_1.html","used_for":"flat rates quoted by dealers vs reducing rates"},{"name":"Kotak Mahindra Bank, flat rate vs reducing balance","url":"https://www.kotak.com/en/stories-in-focus/flat-rate-vs-reducing-balance-method-learn-how-bank-loans-work.html","used_for":"second source: how flat-rate interest is charged"}]}}</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const inr = n => (n < 0 ? '−' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
+  const inr100 = n => inr(Math.round(n / 100) * 100);
+  const lakh = n => '₹' + (Math.round(n / 1e3) / 100).toFixed(2) + ' lakh';
+  const money = n => Math.abs(n) >= 1e5 ? (n < 0 ? '−' : '') + lakh(Math.abs(n)) : inr100(n);
+  const pct = x => (Math.round(x * 10) / 10).toFixed(1) + '%';
+  const rateText = x => (Math.round(x * 100) / 100).toString() + '%';
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: fine */ } }
+  };
+
+  const D = JSON.parse($('#data').textContent);
+  const M = D.meta;
+  const KEY = 'loan-check:inputs';
+  const DEF = {amt: 800000, ten: 5, rate: 7, type: 'flat', emi: 0, fees: 5000, adv: 0, lost: 0, bank: M.bank_default, bfee: M.bank_fee_default};
+
+  /* ---------- pure logic ---------- */
+  const emiFlat = (P, r, n) => (P + P * r / 100 * n / 12) / n;
+  const emiRed = (P, r, n) => { const i = r / 1200; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); };
+  const annuity = (i, m) => Math.abs(i) < 1e-12 ? m : (1 - Math.pow(1 + i, -m)) / i;
+  // yearly rate (12 x monthly) at which `got` today equals m monthly payments of E
+  function yearly(got, E, m) {
+    if (!(got > 0) || !(E > 0) || !(m > 0)) return null;
+    let lo = -0.08, hi = 0.2;
+    for (let k = 0; k < 200; k++) { const mid = (lo + hi) / 2; if (E * annuity(mid, m) > got) lo = mid; else hi = mid; }
+    return (lo + hi) / 2 * 1200;
+  }
+
+  function plan(s) {
+    const P = s.amt, n = s.ten * 12;
+    if (!(P > 0)) return {err: 'amt'};
+    const fromRate = s.type === 'flat' ? emiFlat(P, s.rate, n) : emiRed(P, s.rate, n);
+    const E = s.emi > 0 ? s.emi : fromRate;
+    const got = P - s.fees - s.lost - s.adv * E;
+    if (!(got > 0)) return {err: 'got'};
+    const apr = yearly(got, E, n - s.adv);
+    const paid = s.fees + s.lost + E * n;
+    const Eb = emiRed(P, s.bank, n);
+    const bankPaid = s.bfee + Eb * n;
+    const bankApr = yearly(P - s.bfee, Eb, n);
+    const diff = paid - bankPaid;
+    const tol = Math.max(1000, P * 0.002);
+    const matchE = (bankPaid - s.fees - s.lost) / n;
+    // what the quoted EMI implies, if the user gave one
+    const implFlat = (E * n - P) / P / s.ten * 100;
+    const implRed = yearly(P, E, n);
+    const mismatch = s.emi > 0 && Math.abs((s.type === 'flat' ? implFlat : implRed) - s.rate) > 0.25;
+    return {P, n, E, fromRate, got, apr, paid, cost: paid - P, Eb, bankPaid, bankCost: bankPaid - P, bankApr, diff, tol,
+      verdict: diff > tol ? 'more' : diff < -tol ? 'less' : 'same', matchE, implFlat, implRed, mismatch};
+  }
+
+  const flatToTrue = (f, n) => yearly(100, emiFlat(100, f, n), n);
+
+  /* ---------- rendering ---------- */
+  const S = Object.assign({}, DEF, store.get(KEY, {}));
+  if (![3, 4, 5, 6, 7].includes(S.ten)) S.ten = DEF.ten;
+  if (!['flat', 'red'].includes(S.type)) S.type = DEF.type;
+  if (![0, 1, 2, 3].includes(S.adv)) S.adv = DEF.adv;
+  if (!M.bank_options.includes(S.bank)) S.bank = DEF.bank;
+  for (const k of ['amt', 'rate', 'emi', 'fees', 'lost', 'bfee']) if (!(S[k] >= 0)) S[k] = DEF[k];
+  const isExample = () => Object.keys(DEF).every(k => S[k] === DEF[k]);
+  const typeText = () => S.type === 'flat' ? 'flat' : 'on reducing balance';
+
+  function answerHTML(R) {
+    const card = (h, w) => `<div class="card"><p class="head" id="headline">${esc(h)}</p><p class="why" id="why">${esc(w)}</p></div>`;
+    if (R.err === 'amt') return card('Enter the loan amount', 'Add the amount you will borrow to see what the offer really costs.');
+    if (R.err === 'got') return card('Check the fees', 'The fees, advance EMIs and discount given up add up to more than the loan. Enter them in rupees.');
+    const head = R.apr < 0.05 ? 'Really 0% a year' : `Really ${pct(R.apr)} a year`;
+    const bank = `a bank loan at ${rateText(S.bank)}`;
+    const parts = [];
+    const off = S.emi > 0 && R.mismatch;
+    if (S.type === 'flat' && S.rate > 0 && !off) parts.push(`A ${rateText(S.rate)} flat rate charges interest on the full ${money(R.P)} for all ${S.ten} years, even as you pay it down.`);
+    if (off) parts.push(`The EMI on the quote works out to ${pct(S.type === 'flat' ? R.implFlat : R.implRed)} ${typeText()}, not the ${rateText(S.rate)} quoted.`);
+    const extras = [];
+    if (S.fees) extras.push('fees');
+    if (S.adv) extras.push(`${S.adv} advance EMI${S.adv > 1 ? 's' : ''}`);
+    if (S.lost) extras.push('the discount you give up');
+    const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+    if (extras.length && S.type === 'red' && !off) parts.push(`With ${list(extras)}, the ${rateText(S.rate)} becomes ${pct(R.apr)}.`);
+    if (S.type === 'flat' && (S.adv || S.lost) && !off) parts.push(`${S.adv ? `Paying ${S.adv} EMI${S.adv > 1 ? 's' : ''} upfront` : 'Giving up the discount'}${S.adv && S.lost ? ' and giving up the discount' : ''} pushes it higher still.`);
+    if (R.verdict === 'more') parts.push(`In all, it costs ${money(R.diff)} more than ${bank}.`);
+    else if (R.verdict === 'less') parts.push(`In all, it costs ${money(-R.diff)} less than ${bank}: a good offer.`);
+    else parts.push(`In all, it costs about the same as ${bank}.`);
+    const ask = R.verdict === 'more'
+      ? `Ask for an EMI of ${inr100(Math.floor(R.matchE / 100) * 100)} or less with the same fees and terms, or take ${bank}.`
+      : R.verdict === 'less' ? `Check the Key Facts Statement shows an APR close to ${pct(R.apr)} before you sign.` : 'Pick on service and prepayment terms; the cost is a wash.';
+    return `<div class="card" id="verdict">
+      <p class="over">${esc(money(R.P))} over ${S.ten} years at ${esc(rateText(S.rate))} ${esc(typeText())}</p>
+      <p class="head" id="headline">${esc(head)}</p>
+      <p class="why" id="why">${esc(parts.join(' '))}</p>
+      <div class="tiles">
+        <div class="t"><span class="k">EMI</span><span class="v" id="tEmi">${esc(inr(R.E))}</span><span class="s">${S.ten * 12} months${S.adv ? `, ${S.adv} paid upfront` : ''}</span></div>
+        <div class="t"><span class="k">Interest and fees</span><span class="v" id="tCost">${esc(money(R.cost))}</span><span class="s">on ${esc(money(R.P))} borrowed</span></div>
+        <div class="t"><span class="k">Against the bank</span><span class="v" id="tDiff">${R.verdict === 'same' ? 'Same' : esc((R.diff > 0 ? '+' : '−') + money(Math.abs(R.diff)).replace('−', ''))}</span><span class="s">vs ${esc(rateText(S.bank))} reducing</span></div>
+      </div>
+      <p class="ask" id="askLine">${esc(ask)}</p>
+    </div>`;
+  }
+
+  function cmpHTML(R) {
+    const row = (h, a, b, cls = '') => `<tr${cls ? ` class="${cls}"` : ''}><th scope="row">${esc(h)}</th><td>${esc(a)}</td><td>${esc(b)}</td></tr>`;
+    const upfront = S.fees + S.lost + S.adv * R.E;
+    return `<thead><tr><th scope="col"><span class="note">${esc(money(R.P))}, ${S.ten} years</span></th><th scope="col">This offer</th><th scope="col">Bank at ${esc(rateText(S.bank))}</th></tr></thead><tbody>`
+      + row('EMI', inr(R.E), inr(R.Eb))
+      + row('Paid upfront', inr(upfront), inr(S.bfee))
+      + row('Interest and fees', inr100(R.cost), inr100(R.bankCost))
+      + row('Total paid', inr100(R.paid), inr100(R.bankPaid), 'sum')
+      + row('True yearly rate', pct(R.apr), pct(R.bankApr))
+      + `</tbody><caption>${S.adv ? `"Paid upfront" includes ${S.adv} advance EMI${S.adv > 1 ? 's' : ''}, which count toward the ${R.n}. ` : ''}${S.lost ? `It also counts the ${money(S.lost)} discount you give up. ` : ''}Totals ignore when the money is paid; the true yearly rate accounts for it.</caption>`;
+  }
+
+  function flatHTML() {
+    const n = S.ten * 12;
+    const list = [5, 6, 7, 8, 9, 10];
+    if (S.type === 'flat' && S.rate > 0 && !list.includes(S.rate) && S.rate <= 20) list.push(S.rate);
+    list.sort((a, b) => a - b);
+    const rows = list.map(f => `<tr${S.type === 'flat' && f === S.rate ? ' class="cur" aria-current="true"' : ''}><th scope="row">${esc(rateText(f))} flat</th><td>${esc(pct(flatToTrue(f, n)))}</td></tr>`).join('');
+    return `<thead><tr><th scope="col">Quoted</th><th scope="col">True yearly rate</th></tr></thead><tbody>${rows}</tbody><caption>Over ${S.ten} years, before fees. The longer the tenure, the bigger the gap.</caption>`;
+  }
+
+  function render() {
+    syncControls();
+    const R = plan(S);
+    $('#answer').innerHTML = answerHTML(R);
+    const ok = !R.err;
+    $('#cmpBox').hidden = !ok;
+    if (ok) $('#cmpTable').innerHTML = cmpHTML(R);
+    $('#flatTitle').textContent = `Flat rates in true yearly terms, over ${S.ten} years`;
+    $('#flatTable').innerHTML = flatHTML();
+    $('#stickyText').textContent = !ok ? $('#headline').textContent
+      : `${$('#headline').textContent}${R.verdict === 'more' ? ` · ${money(R.diff)} more than the bank` : R.verdict === 'less' ? ` · ${money(-R.diff)} less than the bank` : ''}`;
+    $('#exampleNote').hidden = !isExample();
+    store.set(KEY, S);
+  }
+
+  function syncControls() {
+    for (const k of ['amt', 'rate', 'fees', 'lost', 'bfee']) { const el = $('#' + k); if (document.activeElement !== el) el.value = S[k]; }
+    if (document.activeElement !== $('#emi')) $('#emi').value = S.emi > 0 ? S.emi : '';
+    for (const [n, v] of [['ten', S.ten], ['type', S.type], ['adv', S.adv]]) { const el = $(`#${n}-${v}`); if (el) el.checked = true; }
+    const b = $(`#bank-${String(S.bank).replace('.', '_')}`); if (b) b.checked = true;
+  }
+
+  /* ---------- inputs ---------- */
+  $('#bankSeg').innerHTML = M.bank_options.map(b => `<label><input type="radio" name="bank" id="bank-${String(b).replace('.', '_')}" value="${b}">${esc(rateText(b))}</label>`).join('');
+  $('#bankNote').textContent = M.bank_note;
+  $('#feeNote').textContent = M.fee_note;
+  const num = (t, lo, hi) => { const v = +t.value; return t.value === '' || !(v >= lo && v <= hi) ? null : v; };
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('input', e => {
+    const t = e.target;
+    if (t.id === 'emi') { if (t.value === '') S.emi = 0; else { const v = num(t, 0, 1e8); if (v === null) return; S.emi = Math.round(v); } }
+    else if (['amt', 'fees', 'lost', 'bfee'].includes(t.id)) { const v = num(t, 0, 1e9); if (v === null) return; S[t.id] = Math.round(v); }
+    else if (t.id === 'rate') { const v = num(t, 0, 30); if (v === null) return; S.rate = v; }
+    else if (t.name === 'ten' || t.name === 'adv' || t.name === 'bank') S[t.name] = +t.value;
+    else if (t.name === 'type') S.type = t.value;
+    render();
+  });
+  for (const id of ['amt', 'rate', 'fees', 'lost', 'bfee', 'emi']) $('#' + id).addEventListener('change', () => { $('#' + id).value = id === 'emi' ? (S.emi || '') : S[id]; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => $('#sticky').classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#answer'));
+  }
+
+  $('#tipList').innerHTML = [
+    M.kfs + ' Compare offers on that APR, not the headline rate.',
+    'If the dealer quotes a flat rate, ask for the EMI and the APR in writing, then enter the EMI here.',
+    'A discount shouldn\'t depend on taking the dealer\'s loan. Ask what the price is if you pay with your own bank\'s loan, and enter any difference above.',
+    M.foreclosure + ' If you might repay early, ask before you sign.',
+    `The RBI raised the repo rate to ${M.repo.rate.toFixed(2)}% on 4 December 2026. Floating-rate loans can rise with it; a fixed rate stays put but may cost more to close early.`,
+  ].map(x => `<li>${esc(x)}</li>`).join('');
+  $('#asof').textContent = 'Bank rates and fees as reported up to ' + new Date(M.date + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) + '. The loan maths needs no data.';
+  $('#srcList').innerHTML = M.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a> <span class="note">(${esc(s.used_for)})</span></li>`).join('');
+  render();
+}
+</script>
+</body>
+</html>

@@ -73,3 +73,21 @@ Notes: an RTO line far below both sites is flagged "Check" (road tax missing or 
 - Name and tagline: Quote Check: every line of your car quote, checked.
 - One line: Type in your dealer's on-road quote; see what to push back on, what's optional, and a message to send them.
 - WhatsApp: Got an on-road quote for a new car? Type it in line by line. It checks road tax against your state's rates, TCS, insurance and the usual dealer add-ons, and tells you what to push back on:
+- LinkedIn: On-road quotes for new cars in India bundle road tax, insurance, TCS and dealer charges into one number. I built a free checker that tests each line against two price sites' figures for 16 states and writes the message to send the dealer.
+- X: An example ₹16.45L on-road quote: ₹33,100 to push back on (handling charges, road tax above both price sites, padded insurance) and ₹52,200 of optional extras. Check yours line by line:
+- Where the users are: r/CarsIndia, Team-BHP dealer-experience and on-road price threads, model owner WhatsApp groups.
+- Search phrases: on road price breakup, handling charges car legal, is dealer insurance compulsory, TCS on car purchase, RTO charges calculator.
+
+## Money check
+- Who could pay: insurers and brokers (insurance is the line most often padded); car-buying services.
+- Models, ranked: 1) insurance quote lead when the insurance line is flagged; 2) a paid "we negotiate for you" service; 3) accessory partners.
+- Arithmetic: against a ₹1,00,000 a month yardstick, about 400 insurance quote leads a month at ₹250 (an assumed rate to test).
+
+## Next
+- Check the ex-showroom line against the carmaker's price list for the chosen model.
+- Add more states and district-level road tax where it differs.
+- Hybrid and BH-series registration rules.
+- Count copies of the dealer message.
+
+## Changelog
+- 2026-12-15: v1 shipped. 16 states, 64 state-fuel road-tax tables from 4,612 on-road breakdowns.
