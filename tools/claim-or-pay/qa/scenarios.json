@@ -1,0 +1,90 @@
+[
+  {
+    "name": "Example: ₹23,000 bumper job, 4-year-old car, 45% bonus",
+    "viewport": "phone",
+    "steps": [],
+    "expect": [
+      {"sel": "#headline", "text": "Pay it yourself"},
+      {"sel": "#why", "contains": "Paying saves you ₹8,440."},
+      {"sel": "#tPays", "text": "₹14,250"},
+      {"sel": "#tBreak", "text": "₹36,000"},
+      {"sel": "#lossTotal", "text": "₹22,687"},
+      {"sel": "#lossTable tbody tr", "count": 5},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Big accident: ₹1.75 lakh of metal work on a 1-year-old car",
+    "viewport": "pane",
+    "steps": [
+      {"fill": ["#parts", "120000"]}, {"fill": ["#paint", "30000"]}, {"fill": ["#labour", "25000"]},
+      {"check": "#kind-metal"}, {"select": ["#age", "1"]}, {"check": "#ncb-25"}, {"fill": ["#od", "15000"]}
+    ],
+    "expect": [
+      {"sel": "#headline", "text": "Claim it"},
+      {"sel": "#tPays", "text": "₹1,58,250"},
+      {"sel": "#why", "contains": "Claiming leaves you ₹1,40,180 better off."},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "Zero depreciation and a bonus protector: always claim",
+    "viewport": "desktop",
+    "steps": [{"check": "#zerodep"}, {"check": "#ncbp"}],
+    "expect": [
+      {"sel": "#headline", "text": "Claim it"},
+      {"sel": "#tLoss", "text": "₹0"},
+      {"sel": "#payTotal", "text": "₹22,000"},
+      {"sel": "#lossNote", "contains": "bonus protector"}
+    ]
+  },
+  {
+    "name": "Tiny scratch under the deductible",
+    "viewport": "phone",
+    "steps": [{"fill": ["#parts", "0"]}, {"fill": ["#paint", "800"]}, {"fill": ["#labour", "0"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Pay it yourself"},
+      {"sel": "#why", "contains": "a claim would pay nothing"},
+      {"sel": "#tPays", "text": "₹0"}
+    ]
+  },
+  {
+    "name": "Windscreen on an older SUV with a 50% bonus",
+    "viewport": "pane",
+    "steps": [
+      {"fill": ["#parts", "18000"]}, {"fill": ["#paint", "0"]}, {"fill": ["#labour", "0"]},
+      {"check": "#kind-glass"}, {"select": ["#age", "5"]}, {"check": "#ncb-50"}, {"fill": ["#od", "20000"]}
+    ],
+    "expect": [
+      {"sel": "#headline", "text": "Pay it yourself"},
+      {"sel": "#why", "contains": "Paying saves you ₹30,350."},
+      {"sel": "#payList", "contains": "Depreciation on glass parts, 0%"}
+    ]
+  },
+  {
+    "name": "Bigger bill lands in the close-call zone",
+    "viewport": "desktop",
+    "steps": [{"fill": ["#parts", "30000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Close call"},
+      {"sel": "#why", "contains": "Paying keeps your record clean."}
+    ]
+  },
+  {
+    "name": "Bigger engine and a voluntary deductible cut the payout",
+    "viewport": "phone",
+    "steps": [{"check": "#cc-big"}, {"click": "#more summary"}, {"fill": ["#vd", "2500"]}],
+    "expect": [
+      {"sel": "#payTotal", "text": "₹10,750"},
+      {"sel": "#payList", "contains": "Deductibles (compulsory + voluntary)"}
+    ]
+  },
+  {
+    "name": "Empty estimate asks for numbers",
+    "viewport": "pane",
+    "steps": [{"fill": ["#parts", "0"]}, {"fill": ["#paint", "0"]}, {"fill": ["#labour", "0"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Enter the estimate"}
+    ]
+  }
+]

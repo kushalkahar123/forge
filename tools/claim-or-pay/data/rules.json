@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "as_of": "2026-12-15",
+    "basis": "Standard Indian private-car policy rules, as insurers publish them. Your policy wording decides; ask the surveyor to show the working",
+    "ncb": [0, 20, 25, 35, 45, 50],
+    "deductible": {"small": 1000, "big": 2000},
+    "dep_flat": {"plastic": 50, "fibre": 30, "glass": 0},
+    "dep_metal": [[0.5, 0], [1, 5], [2, 10], [3, 15], [4, 25], [5, 35], [10, 40], [999, 50]],
+    "paint": {"material_share": 25, "dep": 50},
+    "idv": [[0.5, 5], [1, 15], [2, 20], [3, 30], [4, 40], [5, 50]],
+    "idv_after5_yearly": 10,
+    "gst": 18,
+    "sources": [
+      {"name": "Tata AIG, no claim bonus", "url": "https://www.tataaig.com/motor-insurance/car-insurance/no-claim-bonus-in-car-insurance", "used_for": "bonus ladder 20, 25, 35, 45, 50%; reset to zero after a claim; protector add-on"},
+      {"name": "ACKO, how NCB is calculated", "url": "https://www.acko.com/articles/car-insurance/why-is-ncb-so-important-in-car-insurance", "used_for": "second source for the bonus ladder; it applies to the own-damage premium only"},
+      {"name": "Tata AIG, deductibles", "url": "https://www.tataaig.com/motor-insurance/car-insurance/deductibles-in-car-insurance", "used_for": "compulsory deductible ₹1,000 up to 1,500 cc, ₹2,000 above"},
+      {"name": "HDFC ERGO, car insurance deductible", "url": "https://www.hdfcergo.com/blogs/car-insurance/car-insurance-deductible-what-is-it-how-does-it-work", "used_for": "second source for the deductible"},
+      {"name": "Shriram General, depreciation in claims", "url": "https://www.shriramgi.com/article/impact-of-depreciation-in-car-insurance", "used_for": "rubber and plastic 50%, fibreglass 30%, glass nil"},
+      {"name": "Zurich Kotak, depreciation rates", "url": "https://www.zurichkotak.com/knowledge-center/car-insurance/vehicle-depreciation-rates", "used_for": "metal parts by age up to 2 years; glass nil"},
+      {"name": "Tata AIG, depreciation by age", "url": "https://www.tataaig.com/knowledge-center/car-insurance/what-is-car-depreciation-rate-in-india", "used_for": "metal parts 35% at 4 to 5 years, 40% to 10 years, 50% after"},
+      {"name": "Digit, insurance depreciation", "url": "https://www.godigit.com/insurance-guides/insurance-depreciation", "used_for": "second source for the metal-parts ladder"},
+      {"name": "PayBima, depreciation on paint", "url": "https://www.paybima.com/blog/car-insurance/how-depreciation-is-calculated-for-the-purpose-of-claims", "used_for": "paint: 50% off the material, taken as a quarter of the paint bill"},
+      {"name": "CarWale, claiming for paint", "url": "https://www.carwale.com/news/claiming-insurance-for-painting-might-become-more-expensive", "used_for": "a stricter reading some insurers use (material up to 35%)"},
+      {"name": "Royal Sundaram, IDV depreciation", "url": "https://www.royalsundaram.in/knowledge-centre/car/vehicle-depreciation-rates", "used_for": "IDV schedule used to project your own-damage premium"},
+      {"name": "HDFC ERGO, GST on car insurance in 2026", "url": "https://hdfcergo.com/blogs/car-insurance/how-does-gst-affect-your-car-insurance-premium-in-2026", "used_for": "18% GST on motor premiums"}
+    ]
+  }
+}

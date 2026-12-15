@@ -55,6 +55,34 @@
     "Optional servicing and resale line per fuel, off by default.",
     "More EV pairs: XUV 3XO EV, Curvv and Curvv EV, Windsor vs Hector."
    ]
+  },
+  {
+   "slug": "claim-or-pay",
+   "name": "Claim or Pay",
+   "promise": "Enter the garage's estimate and your policy basics; see what the insurer pays, the bonus you'd lose, and the bill above which a claim is worth it.",
+   "problem": "After a dent or a crack, car owners can't tell whether claiming costs them more than paying the garage, because the lost no-claim bonus shows up spread over five renewals.",
+   "archetype": "Calculator + Verdict",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 4,
+    "reach": 4,
+    "decision": 5,
+    "data": 4,
+    "build": 5,
+    "money": 3
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj",
+   "artifact_slug": "9457aad3-182b-4dcd-8a88-0484ce42eeac",
+   "built": "2026-12-15",
+   "updated": "2026-12-15",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Count taps on a 'Compare renewal quotes' button.",
+    "Second claim in the same year and the protector's claim limit.",
+    "Insurer-specific schedules where they differ (paint share, metal at 4-5 years).",
+    "Hindi labels."
+   ]
   }
  ]
 }

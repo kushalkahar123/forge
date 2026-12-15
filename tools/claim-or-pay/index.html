@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claim or Pay</title>
+<meta name="claude:search" content="Claim or Pay is a car insurance calculator for India that tells you whether to claim a repair on insurance or pay the garage yourself. Enter the repair estimate, your car's age, your no-claim bonus and own-damage premium; it shows what the insurer would pay after depreciation and deductibles, the bonus you would lose over the next renewals, and the bill above which a claim is worth it. Also called an NCB loss calculator or claim vs pay calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Source+Sans+3:wght@400;500;600&display=swap">
+<style>
+/* Surveyor's-report teal for the field; the two money series take the validated
+   categorical slots 1 (blue: paid at the garage) and 2 (orange: extra premium later). */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#101315);
+  --ink:light-dark(#111518,#eef1f3);
+  --muted:light-dark(#545d64,#a0a9b0);
+  --line:light-dark(#d8dee2,#2a3136);
+  --soft:light-dark(#f1f5f6,#192024);
+  --field:light-dark(#0f4c5c,#0c3f4c);
+  --on-field:#ffffff;
+  --accent:light-dark(#0f6f80,#5ec3d2);
+  --on-accent:light-dark(#ffffff,#0b1215);
+  --good:light-dark(#17703f,#5fd08f);
+  --warn:light-dark(#9a4f00,#f2b25c);
+  --s-now:light-dark(#257de0,#338ced);
+  --s-later:light-dark(#f47230,#e76624);
+  --f-display:"Archivo",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Source Sans 3",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(23px,2.8vw,30px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto}
+.note{color:var(--muted);font-size:15px}
+.example{color:var(--muted);font-size:15px}
+.scroll{overflow-x:auto}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px max(5vw,16px);background:var(--field);color:var(--on-field)}
+claude-header .name{font:700 21px/1.1 var(--f-display);text-decoration:none;color:inherit}
+claude-header .promise{font-size:16px;opacity:.88;flex:1 1 220px}
+
+fieldset{border:0;margin:0;padding:0}
+legend,.label{display:block;font-weight:600;font-size:16px;margin-bottom:6px;padding:0}
+.hint{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label,.chips label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;user-select:none}
+.seg input,.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label:has(input:checked){background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.seg label:has(input:focus-visible),.chips label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+input[type=number],select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-height:44px}
+.money{position:relative}
+.money input{padding-left:1.7em}
+.money::before{content:"₹";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+
+.top{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.side{position:sticky;top:16px}}
+@media(max-width:899px){.side{order:-1}}
+.inputs{display:grid;gap:18px}
+.est{display:grid;gap:8px;grid-template-columns:repeat(3,minmax(0,1fr))}
+.est label{font-size:14px;font-weight:600;display:grid;gap:4px}
+@media(max-width:380px){.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.est label:last-child{grid-column:1/-1}}
+.pair{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+
+.card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:12px}
+.head{font:700 clamp(32px,4.4vw,46px)/1.02 var(--f-display)}
+.head.claim{color:var(--good)}
+.why{font-size:18px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .t:last-child{grid-column:1/-1}}
+.t{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.t .k{font-size:14px;color:var(--muted)}
+.t .v{font:700 clamp(21px,2.4vw,26px)/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.cmp{display:grid;gap:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:6px}
+.crow{display:grid;gap:4px}
+.crow .lab{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.crow .lab b{font-variant-numeric:tabular-nums}
+.track{display:flex;gap:2px;height:16px}
+.track i{display:block;height:100%;min-width:3px}
+.track i:first-child{border-radius:4px 0 0 4px}
+.track i:last-child{border-radius:0 4px 4px 0}
+.track i:only-child{border-radius:4px}
+.now{background:var(--s-now)} .later{background:var(--s-later)}
+.small{font-size:15px;color:var(--muted)}
+
+.detail{display:grid;gap:clamp(20px,3vw,32px);grid-template-columns:minmax(0,1fr);margin-top:clamp(22px,3vw,36px)}
+@media(min-width:900px){.detail{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}}
+.steps{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:0}
+.steps li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.steps li span:last-child{white-space:nowrap;flex-shrink:0}
+.steps li.total{font-weight:700;border-bottom:0}
+table{border-collapse:collapse;width:100%;font-size:15px;font-variant-numeric:tabular-nums;margin-top:10px}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:600;color:var(--muted);vertical-align:bottom}
+@media(max-width:600px){#lossTable th,#lossTable td{padding:7px 5px;font-size:14px}}
+tfoot td{font-weight:700;border-bottom:0}
+#sticky{position:fixed;left:0;right:0;bottom:0;z-index:4;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--field);color:var(--on-field);font-weight:600}
+#sticky a{color:inherit;font-weight:600}
+@media(max-width:899px){#sticky.on{display:flex}}
+.how{display:grid;gap:10px;max-width:70ch}
+.how li{margin-bottom:6px}
+footer{color:var(--muted);font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.stack tfoot td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#tool">Claim or Pay</a>
+  <span class="promise">Claim the repair on insurance, or pay the garage and keep your no-claim bonus?</span>
+</claude-header>
+
+<main>
+  <section class="band" id="tool" aria-label="Claim or Pay">
+    <div class="wrap">
+      <div class="top">
+        <form id="f" class="inputs" autocomplete="off">
+          <fieldset>
+            <legend>The garage's estimate</legend>
+            <div class="est">
+              <label>Parts<span class="money"><input type="number" id="parts" inputmode="numeric" min="0" step="100"></span></label>
+              <label>Paint<span class="money"><input type="number" id="paint" inputmode="numeric" min="0" step="100"></span></label>
+              <label>Labour<span class="money"><input type="number" id="labour" inputmode="numeric" min="0" step="100"></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>The parts are mostly</legend>
+            <div class="chips">
+              <label><input type="radio" name="kind" id="kind-plastic" value="plastic">Plastic or rubber (bumper, lights)</label>
+              <label><input type="radio" name="kind" id="kind-metal" value="metal">Metal (door, bonnet)</label>
+              <label><input type="radio" name="kind" id="kind-glass" value="glass">Glass</label>
+              <label><input type="radio" name="kind" id="kind-fibre" value="fibre">Fibreglass</label>
+              <label><input type="radio" name="kind" id="kind-mixed" value="mixed">A mix</label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <div>
+              <label class="label" for="age">Car's age</label>
+              <select id="age"></select>
+            </div>
+            <fieldset>
+              <legend>Engine</legend>
+              <div class="seg">
+                <label><input type="radio" name="cc" id="cc-small" value="small">Up to 1,500 cc</label>
+                <label><input type="radio" name="cc" id="cc-big" value="big">Bigger</label>
+              </div>
+            </fieldset>
+          </div>
+          <fieldset>
+            <legend>No-claim bonus on your policy now</legend>
+            <div class="seg" id="ncbSeg"></div>
+          </fieldset>
+          <div>
+            <label class="label" for="od">Own-damage premium you pay<span class="hint">On your policy schedule as "net own damage premium": after the bonus, before GST. Not the third-party part.</span></label>
+            <span class="money"><input type="number" id="od" inputmode="numeric" min="500" step="100"></span>
+          </div>
+          <fieldset>
+            <legend>Add-ons on your policy</legend>
+            <div class="chips">
+              <label><input type="checkbox" id="zerodep">Zero depreciation</label>
+              <label><input type="checkbox" id="ncbp">No-claim bonus protector</label>
+            </div>
+          </fieldset>
+          <details id="more">
+            <summary>Voluntary deductible</summary>
+            <label class="label" for="vd">Extra amount you agreed to pay on every claim<span class="hint">Only if you chose one for a lower premium. Most people have none.</span></label>
+            <span class="money"><input type="number" id="vd" inputmode="numeric" min="0" step="500"></span>
+          </details>
+        </form>
+        <div class="side">
+          <p class="example" id="exampleNote">Example: a ₹23,000 bumper job on a 4-year-old car with a 45% bonus. Change anything.</p>
+          <div id="answer" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="detail">
+        <div>
+          <h2>What the insurer pays</h2>
+          <ul class="steps" id="payList"></ul>
+        </div>
+        <div>
+          <h2>The bonus you'd lose</h2>
+          <p class="note" id="lossNote" style="margin-top:6px"></p>
+          <div class="scroll"><table id="lossTable"></table></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Insurer pays = the bill, less depreciation on parts (by material and age) and on paint (half the material, a quarter of the paint bill), less the deductible. Zero depreciation removes both cuts.</li>
+        <li>A claim resets the bonus to 0% at renewal; it climbs back 20, 25, 35, 45, 50% a year. The bonus you lose = your own-damage premium before the bonus × the gap in each year, plus 18% GST. The premium is projected to fall with the car's insured value.</li>
+        <li>Claim when the insurer pays more than the bonus you lose. Otherwise pay the garage.</li>
+      </ol>
+      <p class="note">Not counted: consumables (oil, nuts, clips) that most policies exclude without an add-on, a higher premium some insurers charge after several claims, and the time a claim takes. The bonus belongs to you, not the car, so the loss counts even if you sell.</p>
+    </div>
+  </section>
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="note" id="asof" style="margin-top:8px"></p>
+      <ul id="srcList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Independent tool, not affiliated with any insurer, garage or site named here. It is an estimate, not advice; your policy wording and the surveyor's assessment decide the real payout.</p>
+  </div>
+</footer>
+<div id="sticky" aria-hidden="true"><span id="stickyText"></span><a href="#answer">See why</a></div>
+
+<script type="application/json" id="data">{"meta":{"as_of":"2026-12-15","basis":"Standard Indian private-car policy rules, as insurers publish them. Your policy wording decides; ask the surveyor to show the working","ncb":[0,20,25,35,45,50],"deductible":{"small":1000,"big":2000},"dep_flat":{"plastic":50,"fibre":30,"glass":0},"dep_metal":[[0.5,0],[1,5],[2,10],[3,15],[4,25],[5,35],[10,40],[999,50]],"paint":{"material_share":25,"dep":50},"idv":[[0.5,5],[1,15],[2,20],[3,30],[4,40],[5,50]],"idv_after5_yearly":10,"gst":18,"sources":[{"name":"Tata AIG, no claim bonus","url":"https://www.tataaig.com/motor-insurance/car-insurance/no-claim-bonus-in-car-insurance","used_for":"bonus ladder 20, 25, 35, 45, 50%; reset to zero after a claim; protector add-on"},{"name":"ACKO, how NCB is calculated","url":"https://www.acko.com/articles/car-insurance/why-is-ncb-so-important-in-car-insurance","used_for":"second source for the bonus ladder; it applies to the own-damage premium only"},{"name":"Tata AIG, deductibles","url":"https://www.tataaig.com/motor-insurance/car-insurance/deductibles-in-car-insurance","used_for":"compulsory deductible ₹1,000 up to 1,500 cc, ₹2,000 above"},{"name":"HDFC ERGO, car insurance deductible","url":"https://www.hdfcergo.com/blogs/car-insurance/car-insurance-deductible-what-is-it-how-does-it-work","used_for":"second source for the deductible"},{"name":"Shriram General, depreciation in claims","url":"https://www.shriramgi.com/article/impact-of-depreciation-in-car-insurance","used_for":"rubber and plastic 50%, fibreglass 30%, glass nil"},{"name":"Zurich Kotak, depreciation rates","url":"https://www.zurichkotak.com/knowledge-center/car-insurance/vehicle-depreciation-rates","used_for":"metal parts by age up to 2 years; glass nil"},{"name":"Tata AIG, depreciation by age","url":"https://www.tataaig.com/knowledge-center/car-insurance/what-is-car-depreciation-rate-in-india","used_for":"metal parts 35% at 4 to 5 years, 40% to 10 years, 50% after"},{"name":"Digit, insurance depreciation","url":"https://www.godigit.com/insurance-guides/insurance-depreciation","used_for":"second source for the metal-parts ladder"},{"name":"PayBima, depreciation on paint","url":"https://www.paybima.com/blog/car-insurance/how-depreciation-is-calculated-for-the-purpose-of-claims","used_for":"paint: 50% off the material, taken as a quarter of the paint bill"},{"name":"CarWale, claiming for paint","url":"https://www.carwale.com/news/claiming-insurance-for-painting-might-become-more-expensive","used_for":"a stricter reading some insurers use (material up to 35%)"},{"name":"Royal Sundaram, IDV depreciation","url":"https://www.royalsundaram.in/knowledge-centre/car/vehicle-depreciation-rates","used_for":"IDV schedule used to project your own-damage premium"},{"name":"HDFC ERGO, GST on car insurance in 2026","url":"https://hdfcergo.com/blogs/car-insurance/how-does-gst-affect-your-car-insurance-premium-in-2026","used_for":"18% GST on motor premiums"}]}}</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const r10 = n => inr(Math.round(n / 10) * 10);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: fine */ } }
+  };
+
+  const R = JSON.parse($('#data').textContent).meta;
+  const AGES = [['u6', 'Under 6 months', 0.25], ['6m', '6 months to 1 year', 0.75], ['1', '1 to 2 years', 1.5], ['2', '2 to 3 years', 2.5],
+    ['3', '3 to 4 years', 3.5], ['4', '4 to 5 years', 4.5], ['5', '5 to 10 years', 7], ['10', 'Over 10 years', 12]];
+  const KIND = {plastic: 'plastic and rubber', metal: 'metal', glass: 'glass', fibre: 'fibreglass', mixed: 'a mix of metal and plastic'};
+  const KEY = 'claim-or-pay:inputs';
+  const DEF = {parts: 14000, paint: 6000, labour: 3000, kind: 'plastic', age: '4', cc: 'small', ncb: 45, od: 10000, zerodep: false, ncbp: false, vd: 0};
+
+  /* ---------- pure logic ---------- */
+  const ageYears = id => (AGES.find(a => a[0] === id) || AGES[5])[2];
+  function metalDep(a) { for (const [lim, d] of R.dep_metal) if (a < lim) return d; return 50; }
+  function partsDep(kind, a) {
+    if (kind === 'metal') return metalDep(a);
+    if (kind === 'mixed') return (metalDep(a) + R.dep_flat.plastic) / 2;
+    return R.dep_flat[kind] ?? 50;
+  }
+  function idvFactor(a) {
+    for (const [lim, d] of R.idv) if (a < lim) return 1 - d / 100;
+    return (1 - R.idv[R.idv.length - 1][1] / 100) * Math.pow(1 - R.idv_after5_yearly / 100, a - R.idv[R.idv.length - 1][0]);
+  }
+  function payout(s) {
+    const a = ageYears(s.age);
+    const dParts = s.zerodep ? 0 : partsDep(s.kind, a) / 100;
+    const dPaint = s.zerodep ? 0 : R.paint.material_share / 100 * R.paint.dep / 100;
+    const bill = s.parts + s.paint + s.labour;
+    const partsCut = s.parts * dParts, paintCut = s.paint * dPaint;
+    const gross = bill - partsCut - paintCut;
+    const dedFull = R.deductible[s.cc] + s.vd;
+    const ded = Math.min(dedFull, gross);
+    const pays = Math.max(0, gross - dedFull);
+    return {bill, partsCut, paintCut, dParts, ded, dedFull, pays, own: bill - pays, ratio: bill > 0 ? gross / bill : 0};
+  }
+  // Extra premium you pay at each renewal because of one claim now, until the two bonus paths meet.
+  function bonusLoss(s) {
+    const a = ageYears(s.age);
+    const i0 = Math.max(0, R.ncb.indexOf(s.ncb));
+    const base0 = s.od / (1 - R.ncb[i0] / 100);
+    const rows = [];
+    let iNo = i0, iClaim = -1, total = 0;
+    for (let t = 1; t <= 6; t++) {
+      iNo = Math.min(iNo + 1, R.ncb.length - 1);
+      iClaim = s.ncbp ? iNo : Math.min(iClaim + 1, R.ncb.length - 1);
+      if (R.ncb[iNo] === R.ncb[iClaim]) break;
+      const base = base0 * idvFactor(a + t) / idvFactor(a);
+      const extra = base * (R.ncb[iNo] - R.ncb[iClaim]) / 100 * (1 + R.gst / 100);
+      rows.push({t, base, no: R.ncb[iNo], yes: R.ncb[iClaim], extra});
+      total += extra;
+    }
+    return {rows, total, base0};
+  }
+  function decide(s) {
+    const P = payout(s), L = bonusLoss(s);
+    const gain = P.pays - L.total;                    // > 0: claiming leaves you better off
+    const close = Math.max(1000, 0.05 * P.bill);
+    const verdict = P.bill <= 0 ? 'empty' : P.pays <= 0 ? 'pay-ded' : gain > close ? 'claim' : gain < -close ? 'pay' : 'close';
+    const breakEven = P.ratio > 0 ? (L.total + P.dedFull) / P.ratio : null;  // bill at which payout = bonus lost
+    return {P, L, gain, verdict, breakEven};
+  }
+
+  /* ---------- state ---------- */
+  const saved = store.get(KEY, {});
+  const S = {...DEF, ...saved};
+  for (const k of ['parts', 'paint', 'labour', 'vd']) S[k] = Math.max(0, +S[k] || 0);
+  S.od = Math.max(500, +S.od || DEF.od);
+  if (!R.ncb.includes(+S.ncb)) S.ncb = DEF.ncb; else S.ncb = +S.ncb;
+  if (!KIND[S.kind]) S.kind = DEF.kind;
+  if (!AGES.some(a => a[0] === S.age)) S.age = DEF.age;
+  if (!R.deductible[S.cc]) S.cc = DEF.cc;
+  S.zerodep = !!S.zerodep; S.ncbp = !!S.ncbp;
+  const isExample = () => Object.keys(DEF).every(k => S[k] === DEF[k]);
+
+  /* ---------- render ---------- */
+  $('#age').innerHTML = AGES.map(([v, t]) => `<option value="${v}">${esc(t)}</option>`).join('');
+  $('#ncbSeg').innerHTML = R.ncb.map(n => `<label><input type="radio" name="ncb" id="ncb-${n}" value="${n}">${n}%</label>`).join('');
+
+  function syncControls() {
+    for (const k of ['parts', 'paint', 'labour', 'od', 'vd']) if (document.activeElement !== $('#' + k)) $('#' + k).value = S[k];
+    $('#kind-' + S.kind).checked = true;
+    $('#age').value = S.age;
+    $('#cc-' + S.cc).checked = true;
+    $('#ncb-' + S.ncb).checked = true;
+    $('#zerodep').checked = S.zerodep;
+    $('#ncbp').checked = S.ncbp;
+  }
+
+  function answerHTML(X) {
+    const {P, L, gain, verdict} = X;
+    const yrs = L.rows.length;
+    if (verdict === 'empty') return `<div class="card"><p class="head" id="headline">Enter the estimate</p><p class="why">Add the parts, paint and labour from the garage's estimate.</p></div>`;
+    let head, why, cls = '';
+    if (verdict === 'pay-ded') {
+      head = 'Pay it yourself';
+      why = `The ${esc(inr(P.dedFull))} deductible${S.vd ? 's' : ''} and depreciation take up the whole bill, so a claim would pay nothing.`;
+    } else if (verdict === 'claim') {
+      head = 'Claim it'; cls = ' claim';
+      why = L.total > 0
+        ? `The insurer pays ${esc(r10(P.pays))}; the bonus you lose costs ${esc(r10(L.total))} over ${yrs} renewal${yrs === 1 ? '' : 's'}. Claiming leaves you ${esc(r10(gain))} better off.`
+        : `Your bonus protector keeps your bonus, so claiming saves you the ${esc(r10(P.pays))} the insurer pays.`;
+    } else if (verdict === 'pay') {
+      head = 'Pay it yourself';
+      why = `The insurer would pay ${esc(r10(P.pays))}, but you'd lose ${esc(r10(L.total))} of bonus over the next ${yrs} renewals. Paying saves you ${esc(r10(-gain))}.`;
+    } else {
+      head = 'Close call';
+      why = `The insurer pays ${esc(r10(P.pays))} and you'd lose ${esc(r10(L.total))} of bonus: within ${esc(r10(Math.abs(gain)))} of each other. Paying keeps your record clean.`;
+    }
+    const be = X.breakEven === null ? 'Never' : inr(Math.ceil(X.breakEven / 500) * 500);
+    const payTotal = P.bill, claimTotal = P.own + L.total, max = Math.max(payTotal, claimTotal, 1);
+    const w = n => (n / max * 100).toFixed(2) + '%';
+    return `<div class="card" id="verdict">
+      <p class="head${cls}" id="headline">${head}</p>
+      <p class="why" id="why">${why}</p>
+      <div class="tiles">
+        <div class="t"><span class="k">Insurer pays</span><span class="v" id="tPays">${esc(r10(P.pays))}</span></div>
+        <div class="t"><span class="k">Bonus you'd lose</span><span class="v" id="tLoss">${esc(r10(L.total))}</span></div>
+        <div class="t"><span class="k">Worth claiming above</span><span class="v" id="tBreak">${esc(be)}</span></div>
+      </div>
+      <div class="cmp" aria-label="What each choice costs you">
+        <div class="legend" aria-hidden="true"><span><i class="now"></i>Paid at the garage</span><span><i class="later"></i>Extra premium at renewals</span></div>
+        <div class="crow"><div class="lab"><span>Pay it yourself</span><b id="costPay">${esc(r10(payTotal))}</b></div>
+          <div class="track"><i class="now" style="width:${w(payTotal)}" title="${esc('Paid at the garage ' + r10(payTotal))}"></i></div></div>
+        <div class="crow"><div class="lab"><span>Claim it</span><b id="costClaim">${esc(r10(claimTotal))}</b></div>
+          <div class="track"><i class="now" style="width:${w(P.own)}" title="${esc('Paid at the garage ' + r10(P.own))}"></i>${L.total > 0 ? `<i class="later" style="width:${w(L.total)}" title="${esc('Extra premium at renewals ' + r10(L.total))}"></i>` : ''}</div></div>
+        <p class="small">Claiming: ${esc(r10(P.own))} at the garage${L.total > 0 ? ' + ' + esc(r10(L.total)) + ' more premium over ' + yrs + ' years' : ''}.</p>
+      </div>
+    </div>`;
+  }
+
+  function payListHTML(P) {
+    const partsLabel = S.zerodep ? 'Depreciation on parts (zero-dep cover: none)' : `Depreciation on ${KIND[S.kind]} parts, ${+(P.dParts * 100).toFixed(1)}%`;
+    const paintLabel = S.zerodep ? 'Depreciation on paint (zero-dep cover: none)' : `Depreciation on paint: half the material, taken as a quarter of the bill`;
+    return [
+      `<li><span>Repair bill</span><span>${esc(inr(P.bill))}</span></li>`,
+      `<li><span>${esc(partsLabel)}</span><span>−${esc(inr(P.partsCut))}</span></li>`,
+      `<li><span>${esc(paintLabel)}</span><span>−${esc(inr(P.paintCut))}</span></li>`,
+      `<li><span>Deductible${S.vd ? 's (compulsory + voluntary)' : ', compulsory'}</span><span>−${esc(inr(P.ded))}</span></li>`,
+      `<li class="total"><span>Insurer pays</span><span id="payTotal">${esc(inr(P.pays))}</span></li>`,
+      `<li><span>You pay at the garage</span><span>${esc(inr(P.own))}</span></li>`
+    ].join('');
+  }
+
+  function lossHTML(L) {
+    if (!L.rows.length) return '';
+    return `<thead><tr><th>Renewal</th><th>Bonus if you pay</th><th>If you claim</th><th>Premium before bonus</th><th>Extra, with GST</th></tr></thead><tbody>` +
+      L.rows.map(r => `<tr><td>${r.t === 1 ? 'Next' : 'Year ' + r.t}</td><td>${r.no}%</td><td>${r.yes}%</td><td>${esc(inr(r.base))}</td><td>${esc(inr(r.extra))}</td></tr>`).join('') +
+      `</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td id="lossTotal">${esc(inr(L.total))}</td></tr></tfoot>`;
+  }
+
+  function render() {
+    syncControls();
+    const X = decide(S);
+    $('#answer').innerHTML = answerHTML(X);
+    $('#payList').innerHTML = payListHTML(X.P);
+    $('#lossTable').innerHTML = lossHTML(X.L);
+    $('#lossNote').textContent = S.ncbp
+      ? 'With a bonus protector, one claim a year leaves your bonus as it is. Assumes yours lets it keep growing; some only hold it at today’s level, so check the policy wording.'
+      : `Your own-damage premium before the bonus is about ${inr(X.L.base0)} a year now; it falls as the car's insured value does. The bonus belongs to you, not the car.`;
+    $('#stickyText').textContent = $('#headline').textContent + (X.verdict === 'pay' ? ' · saves ' + r10(-X.gain) : X.verdict === 'claim' ? ' · ' + r10(X.gain) + ' better off' : '');
+    $('#exampleNote').hidden = !isExample();
+    store.set(KEY, S);
+  }
+
+  /* ---------- inputs ---------- */
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('input', e => {
+    const t = e.target;
+    if (['parts', 'paint', 'labour', 'vd'].includes(t.id)) { const v = +t.value; if (t.value === '' || v >= 0) S[t.id] = Math.max(0, v || 0); else return; }
+    else if (t.id === 'od') { const v = +t.value; if (v >= 500) S.od = v; else return; }
+    else if (t.name === 'kind') S.kind = t.value;
+    else if (t.id === 'age') S.age = t.value;
+    else if (t.name === 'cc') S.cc = t.value;
+    else if (t.name === 'ncb') S.ncb = +t.value;
+    else if (t.id === 'zerodep' || t.id === 'ncbp') S[t.id] = t.checked;
+    render();
+  });
+  $('#od').addEventListener('change', () => { $('#od').value = S.od; });
+
+  // Phones: the verdict sits above the form; a bar keeps it in sight while you edit lower down.
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => $('#sticky').classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top < 0))
+      .observe($('#answer'));
+  }
+
+  $('#asof').textContent = R.basis + '. Rules checked ' + new Date(R.as_of + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) + '.';
+  $('#srcList').innerHTML = R.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a> <span class="note">(${esc(s.used_for)})</span></li>`).join('');
+  render();
+}
+</script>
+</body>
+</html>
