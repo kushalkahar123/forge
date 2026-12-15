@@ -52,7 +52,7 @@ FIX = {
 }
 ALWAYS_FIX = {("Tata_Nexon", "CNG", "M")}
 
-EDITION = re.compile(r"\b(DT|Dual Tone|Knight|Dark|Red Dark|Camo|CAMO|Aero Black Edition|Black Edition|Lounge Edition|Edition)\b")
+EDITION = re.compile(r"\b(DT|Dual Tone|Knight|Dark|Red Dark|Camo|Aero Black Edition|Black Edition|Lounge Edition|Edition)\b", re.I)
 DROP_TOKENS = {"cng", "icng", "zng", "diesel", "petrol", "hybrid", "turbo", "mt", "amt", "at", "dca", "dct",
                "cvt", "ivt", "awd", "duo"}
 

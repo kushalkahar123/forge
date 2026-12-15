@@ -83,3 +83,4 @@ Notes: gearbox and years stack on phones; the Brezza automatic case says only th
 
 ## Changelog
 - 2026-12-15: v1 shipped. 16 models, 327 versions, 5 fuels.
+- 2026-12-15: v1.1. Dropped a duplicate dual-tone version (edition names now matched in any case): 326 versions. Expand arrows on the cost settings.

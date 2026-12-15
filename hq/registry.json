@@ -83,6 +83,34 @@
     "Insurer-specific schedules where they differ (paint share, metal at 4-5 years).",
     "Hindi labels."
    ]
+  },
+  {
+   "slug": "car-budget",
+   "name": "Car Budget",
+   "promise": "Enter your take-home pay, the cash you have and how far you drive; see the on-road price you can carry, the full monthly cost, and the cars that fit.",
+   "problem": "First-time buyers in India set their car budget from the EMI a dealer or bank quotes, so fuel, insurance and servicing come as a surprise and the car eats far more of their pay than planned.",
+   "archetype": "Calculator + Shortlist",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 4,
+    "reach": 5,
+    "decision": 5,
+    "data": 4,
+    "build": 4,
+    "money": 3
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/31fDs2mKMdkynUwJWX2CTr",
+   "artifact_slug": "1049d513-0d44-40ea-a71f-c9b1bfbfb209",
+   "built": "2026-12-15",
+   "updated": "2026-12-15",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Count taps on a 'Get loan offers' button.",
+    "City switch for on-road and fuel prices.",
+    "Used cars and resale value.",
+    "More models beyond the 16 shared with Fuel Payback."
+   ]
   }
  ]
 }

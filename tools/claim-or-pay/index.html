@@ -74,7 +74,10 @@ input[type=number],select{font:inherit;font-size:16px;color:var(--ink);backgroun
 .est label{font-size:14px;font-weight:600;display:grid;gap:4px}
 @media(max-width:380px){.est{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.est label:last-child{grid-column:1/-1}}
 .pair{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
-details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
 
 .card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:12px}
 .head{font:700 clamp(32px,4.4vw,46px)/1.02 var(--f-display)}

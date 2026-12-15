@@ -19,8 +19,8 @@ CarWale, Autocar India, Hyundai), plus web search.
 |---|---|---|---|
 | 1 | fuel-payback | Which fuel version of a car (petrol, diesel, CNG, hybrid, electric) pays back its extra price for how far I drive? | done |
 | 2 | claim-or-pay | Should I claim insurance for this repair, or pay myself and keep my no-claim bonus? | done |
-| 3 | car-budget | How much car can I afford on my income, and what will it cost every month? | next |
-| 4 | safe-pick | What is the safest car I can buy within my budget? | queued |
+| 3 | car-budget | How much car can I afford on my income, and what will it cost every month? | done |
+| 4 | safe-pick | What is the safest car I can buy within my budget? | next |
 | 5 | year-end-deals | Which car has the best discount this month, and is a year-end deal worth it? | queued |
 | 6 | ev-fit | Can an electric car handle my driving, and which one fits? | queued |
 | 7 | quote-check | Is my dealer's on-road price quote fair? | queued |
@@ -29,8 +29,9 @@ CarWale, Autocar India, Hyundai), plus web search.
 
 | Time (UTC) | Tool | Link | Result |
 |---|---|---|---|
-| 17:17, 15 Dec | Fuel Payback | https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN | Live. 16 models, 327 versions, 5 fuels; QA 8/8. |
+| 17:17, 15 Dec | Fuel Payback | https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN | Live. 16 models, 327 versions (326 after a dedupe fix at 19:08), 5 fuels; QA 8/8. |
 | 17:24, 15 Dec | Claim or Pay | https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj | Live. IRDAI-style rules, two sources each; QA 8/8. |
+| 19:08, 15 Dec | Car Budget | https://claude.ai/artifact/31fDs2mKMdkynUwJWX2CTr | Live. Pay, cash and km to an on-road price, all running costs counted, 16 models checked; QA 8/8. |
 
 ## Scheduled check-ins
 

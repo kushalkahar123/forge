@@ -1,0 +1,88 @@
+[
+  {
+    "name": "Example: ₹75,000 take-home, ₹2 lakh saved, 800 km a month, petrol",
+    "viewport": "phone",
+    "steps": [],
+    "expect": [
+      {"sel": "#headline", "text": "Up to ₹5.7 lakh on-road"},
+      {"sel": "#why", "contains": "₹15,000 a month, 20% of your take-home"},
+      {"sel": "#tLoan", "text": "₹3.80 lakh"},
+      {"sel": "#tEmi", "text": "₹7,900"},
+      {"sel": "#runLine", "text": "Running costs: ₹7,100 a month"},
+      {"sel": "#fitTitle", "text": "2 petrol models fit"},
+      {"sel": "#fitList li", "count": 2},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Same pay, but a CNG car",
+    "viewport": "pane",
+    "steps": [{"check": "#fuel-C"}],
+    "expect": [
+      {"sel": "#headline", "text": "Up to ₹6.7 lakh on-road"},
+      {"sel": "#fitTitle", "text": "2 CNG models fit"},
+      {"sel": "#fitList", "contains": "Wagon R"},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "Stretched: 30% of take-home on the car",
+    "viewport": "desktop",
+    "steps": [{"check": "#level-30"}],
+    "expect": [
+      {"sel": "#headline", "text": "Up to ₹9.1 lakh on-road"},
+      {"sel": "#tEmi", "text": "₹14,700"},
+      {"sel": "#fitTitle", "text": "10 petrol models fit"},
+      {"sel": "#fitList li", "count": 10}
+    ]
+  },
+  {
+    "name": "Careful: 10% of take-home, nothing new fits",
+    "viewport": "phone",
+    "steps": [{"check": "#level-10"}],
+    "expect": [
+      {"sel": "#headline", "text": "No new petrol car fits yet"},
+      {"sel": "#why", "contains": "Wagon R LXI at ₹5.66 lakh, would cost ₹6,000 a month more"},
+      {"sel": "#fitTitle", "text": "No petrol model fits yet"},
+      {"sel": "#fitList", "contains": "a month over"}
+    ]
+  },
+  {
+    "name": "₹40,000 take-home driving 1,200 km: running costs alone break the budget",
+    "viewport": "phone",
+    "steps": [{"fill": ["#pay", "40000"]}, {"check": "#kmq-1200"}],
+    "expect": [
+      {"sel": "#headline", "text": "No car fits yet"},
+      {"sel": "#why", "contains": "₹8,800 a month before any EMI"},
+      {"sel": "#why", "contains": "more than ₹8,000, your 20% budget"}
+    ]
+  },
+  {
+    "name": "₹30,000 of other EMIs: the bank cap bites",
+    "viewport": "pane",
+    "steps": [{"fill": ["#emis", "30000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Up to ₹5.6 lakh on-road"},
+      {"sel": "#bankLine", "contains": "Capped by what a bank would lend"},
+      {"sel": "#fitTitle", "text": "1 petrol model fits"}
+    ]
+  },
+  {
+    "name": "Electric at 2,000 km a month",
+    "viewport": "desktop",
+    "steps": [{"check": "#fuel-E"}, {"check": "#kmq-2000"}],
+    "expect": [
+      {"sel": "#headline", "text": "Up to ₹7.4 lakh on-road"},
+      {"sel": "#fitTitle", "text": "1 electric model fits"},
+      {"sel": "#fitList", "contains": "Tiago EV"}
+    ]
+  },
+  {
+    "name": "No pay entered",
+    "viewport": "phone",
+    "steps": [{"fill": ["#pay", "0"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Enter your pay"}
+    ]
+  }
+]

@@ -72,7 +72,10 @@ input[type=text],input[type=number],select,textarea{font:inherit;font-size:16px;
 .card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:14px}
 .big{font:700 clamp(28px,4vw,44px)/1 var(--f-display);font-variant-numeric:tabular-nums}
 .ok{color:var(--good)} .miss{color:var(--warn)}
-details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
 
 /* bars: comparisons as HTML rows with a % width */
 .bars{display:grid;gap:6px}

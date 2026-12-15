@@ -83,3 +83,4 @@ Notes: on phones the verdict sits above the form and a bar keeps it in view whil
 
 ## Changelog
 - 2026-12-15: v1 shipped.
+- 2026-12-15: v1.1. Expand arrow on the deductible section.

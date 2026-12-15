@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Budget</title>
+<meta name="claude:search" content="Car Budget is a car affordability calculator for India. Enter your monthly take-home pay, the cash you have for a down payment and how far you drive; it shows the on-road price you can afford, the EMI and the full monthly cost of owning the car (fuel, insurance, servicing), what a bank might lend you instead, and which versions of 16 popular cars fit. Also called a how much car can I afford calculator or 20/4/10 rule calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Noto+Sans:wght@400;500;600&display=swap">
+<style>
+/* Bank-passbook maroon for the field; one series (rupees a month) drawn in the field colour. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#141112);
+  --ink:light-dark(#171214,#f2eef0);
+  --muted:light-dark(#5e565a,#aba2a6);
+  --line:light-dark(#e0d9dc,#30292c);
+  --soft:light-dark(#f6f2f3,#1e191b);
+  --field:light-dark(#6b1f33,#5a1a2b);
+  --on-field:#ffffff;
+  --accent:light-dark(#8c2741,#f08aa3);
+  --on-accent:light-dark(#ffffff,#1a0d12);
+  --bar:light-dark(#8c2741,#e4768f);
+  --good:light-dark(#17703f,#5fd08f);
+  --warn:light-dark(#9a4f00,#f2b25c);
+  --f-display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Noto Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(22px,2.7vw,29px)}
+h3{font-size:18px}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto}
+.note{color:var(--muted);font-size:14px}
+.example{color:var(--muted);font-size:14px}
+.scroll{overflow-x:auto}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px max(5vw,16px);background:var(--field);color:var(--on-field)}
+claude-header .name{font:700 20px/1.1 var(--f-display);text-decoration:none;color:inherit}
+claude-header .promise{font-size:15px;opacity:.88;flex:1 1 220px}
+
+fieldset{border:0;margin:0;padding:0}
+legend,.label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.hint{display:block;font-weight:400;font-size:14px;color:var(--muted);margin-top:2px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label,.chips label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;user-select:none}
+.seg input,.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips label:has(input:checked){background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.seg label:has(input:focus-visible),.chips label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+input[type=number],select{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-height:44px}
+.nw{white-space:nowrap}
+.money{position:relative;display:block}
+.money input{padding-left:1.7em}
+.money::before{content:"₹";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.unit{position:relative;display:block;align-self:start}
+.unit input{padding-right:3.6em}
+.unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);font-size:14px;pointer-events:none}
+
+.top{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.side{position:sticky;top:16px}}
+@media(max-width:899px){.side{order:-1}}
+.inputs{display:grid;gap:18px}
+.pair{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:10px;list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"";flex:none;width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s}
+details[open]>summary::before{transform:rotate(45deg)}
+.adj{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));padding-bottom:8px}
+.adj label{font-size:14px;font-weight:600;display:grid;gap:4px}
+
+.card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:12px}
+.over{font-size:15px;color:var(--muted)}
+.head{font:700 clamp(30px,4.2vw,44px)/1.04 var(--f-display);font-variant-numeric:tabular-nums}
+.why{font-size:17px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .t:last-child{grid-column:1/-1}}
+.t{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.t .k{font-size:13px;color:var(--muted)}
+.t .v{font:700 clamp(20px,2.3vw,25px)/1.1 var(--f-display);font-variant-numeric:tabular-nums}
+.bars{display:grid;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,7.5rem) minmax(0,1fr) minmax(0,5.6rem);gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;border-radius:0 4px 4px 0;background:var(--bar);min-width:2px}
+.bar b{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.small{font-size:15px}
+.bank{border-left:4px solid var(--warn);padding:6px 0 6px 12px;font-size:15px}
+.checks{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:15px}
+.checks li::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--good)}
+.checks li.no::before{background:var(--warn)}
+.checks li.no{color:var(--ink)}
+
+.fits{margin-top:clamp(22px,3vw,36px);display:grid;gap:12px}
+.fit-list{list-style:none;margin:0;padding:0;display:grid;gap:0;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));column-gap:28px}
+.fit-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.fit-list .m{font-weight:600}
+.fit-list .v{color:var(--muted);font-size:14px}
+.fit-list .p{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.fit-list .left{text-align:right;font-size:14px;color:var(--good);font-variant-numeric:tabular-nums}
+.fit-list .left.over{color:var(--warn)}
+#sticky{position:fixed;left:0;right:0;bottom:0;z-index:4;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--field);color:var(--on-field);font-weight:600}
+#sticky a{color:inherit}
+@media(max-width:899px){#sticky.on{display:flex}}
+.how{display:grid;gap:10px;max-width:70ch}
+.how li{margin-bottom:6px}
+footer{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#tool">Car Budget</a>
+  <span class="promise">How much car your pay supports, and what it really costs every month.</span>
+</claude-header>
+
+<main>
+  <section class="band" id="tool" aria-label="Car Budget">
+    <div class="wrap">
+      <div class="top">
+        <form id="f" class="inputs" autocomplete="off">
+          <div class="pair">
+            <div>
+              <label class="label" for="pay">Take-home pay a month<span class="hint">After tax and PF: what reaches your account.</span></label>
+              <span class="money"><input type="number" id="pay" inputmode="numeric" min="0" step="1000"></span>
+            </div>
+            <div>
+              <label class="label" for="emis">EMIs you already pay<span class="hint">Home, personal, card loans. 0 if none.</span></label>
+              <span class="money"><input type="number" id="emis" inputmode="numeric" min="0" step="500"></span>
+            </div>
+          </div>
+          <div>
+            <label class="label" for="down">Cash for the down payment</label>
+            <span class="money"><input type="number" id="down" inputmode="numeric" min="0" step="10000"></span>
+          </div>
+          <fieldset>
+            <legend>How much of your pay can go to the car</legend>
+            <div class="seg" id="levelSeg"></div>
+            <p class="note" id="levelNote" style="margin-top:6px"></p>
+          </fieldset>
+          <fieldset>
+            <legend><label for="km">How far you'll drive a month</label></legend>
+            <div class="pair" style="grid-template-columns:minmax(0,8rem) minmax(0,1fr);gap:8px">
+              <span class="unit"><input type="number" id="km" inputmode="numeric" min="0" max="10000" step="50"><span>km</span></span>
+              <div class="chips" role="group" aria-label="Common distances">
+                <label><input type="radio" name="kmq" id="kmq-500" value="500">500</label>
+                <label><input type="radio" name="kmq" id="kmq-800" value="800">800</label>
+                <label><input type="radio" name="kmq" id="kmq-1200" value="1200">1,200</label>
+                <label><input type="radio" name="kmq" id="kmq-2000" value="2000">2,000</label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Fuel</legend>
+            <div class="seg">
+              <label><input type="radio" name="fuel" id="fuel-P" value="P">Petrol</label>
+              <label><input type="radio" name="fuel" id="fuel-D" value="D">Diesel</label>
+              <label><input type="radio" name="fuel" id="fuel-C" value="C">CNG</label>
+              <label><input type="radio" name="fuel" id="fuel-E" value="E">Electric</label>
+            </div>
+          </fieldset>
+          <div class="pair">
+            <fieldset>
+              <legend>Loan years</legend>
+              <div class="seg">
+                <label><input type="radio" name="yrs" id="yrs-3" value="3">3</label>
+                <label><input type="radio" name="yrs" id="yrs-4" value="4">4</label>
+                <label><input type="radio" name="yrs" id="yrs-5" value="5">5</label>
+                <label><input type="radio" name="yrs" id="yrs-7" value="7">7</label>
+              </div>
+            </fieldset>
+            <div>
+              <label class="label" for="rate">Interest rate</label>
+              <span class="unit"><input type="number" id="rate" inputmode="decimal" min="0" max="25" step="0.05"><span>% a year</span></span>
+            </div>
+          </div>
+          <details id="more">
+            <summary>Parking and cost assumptions</summary>
+            <div class="adj">
+              <label>Parking and tolls a month<span class="money"><input type="number" id="park" inputmode="numeric" min="0" step="100"></span></label>
+              <label>Insurance renewal, % of price a year<input type="number" id="ins" inputmode="decimal" min="0" max="10" step="0.1"></label>
+            </div>
+            <p class="note" id="assumeNote"></p>
+          </details>
+        </form>
+        <div class="side">
+          <p class="example" id="exampleNote">Example: ₹75,000 take-home, ₹2 lakh saved, 800 km a month in a petrol car. Change anything.</p>
+          <div id="answer" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="fits">
+        <h2 id="fitTitle">Cars that fit</h2>
+        <p class="note" id="fitNote"></p>
+        <ul class="fit-list" id="fitList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Monthly cost of a car = EMI on (price − down payment) + fuel for your km + insurance renewal + servicing, tyres and repairs + parking.</li>
+        <li>The tool finds the highest on-road price whose monthly cost fits the share of pay you chose, and no more than a bank would lend (all EMIs within about half your take-home).</li>
+        <li>Each car in the list is checked with its own price and mileage; the most expensive version of each model that fits is shown.</li>
+      </ol>
+      <p class="note" id="assumeHow"></p>
+    </div>
+  </section>
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="note" id="asof" style="margin-top:8px"></p>
+      <ul id="srcList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Independent tool, not affiliated with any bank, carmaker or site named here. It is an estimate, not financial advice; your lender's offer and the dealer's quote decide the real numbers.</p>
+  </div>
+</footer>
+<div id="sticky" aria-hidden="true"><span id="stickyText"></span><a href="#answer">See why</a></div>
+
+<script type="application/json" id="data">{"meta":{"as_of":"2026-12-15","energy":{"P":102.12,"D":95.2,"C":86.98,"E":8.0},"energy_note":"Delhi pump prices on 11 Dec 2026 (petrol, diesel) and IGL's CNG price from 29 Aug 2026","real_world":75,"rate":9.0,"rate_note":"Advertised new-car loan rates start around 7.85 to 8.8% in December 2026, after the RBI's 50 bps repo increase; most borrowers are offered more","foir":50,"insurance_pct":1.5,"service_base":4000,"service_pct":0.8,"ev_service_factor":0.6,"levels":[[10,"Careful","the 20/4/10 rule"],[20,"Moderate",""],[30,"Stretched",""]],"sources":[{"name":"CarDekho model pages (via Fuel Payback)","url":"https://www.cardekho.com/tata/nexon","used_for":"on-road prices in New Delhi and claimed mileage for 16 models"},{"name":"Upstox, car loan rates in December 2026","url":"https://upstox.com/news/personal-finance/loans-and-credit/lowest-car-loan-rates-in-december-2026-what-major-banks-are-offering-after-50-bps-rate-hike/article-204497/","used_for":"bank rates after the December repo increase"},{"name":"BankBazaar, car loan interest rates","url":"https://www.bankbazaar.com/car-loan-interest-rate.html","used_for":"second source for rates: SBI, HDFC, ICICI, Bank of Baroda"},{"name":"Tata Capital, car loan eligibility","url":"https://www.tatacapital.com/blog/loan-for-vehicle/employment-and-car-loan-eligibility/","used_for":"lenders cap all EMIs at roughly 40 to 65% of take-home"},{"name":"SMFG India Credit, how much EMI is safe","url":"https://www.smfgindiacredit.com/knowledge-center/how-much-emi-can-i-afford.aspx","used_for":"second source for the EMI-to-income limit"},{"name":"Cars24, the 20/4/10 rule","url":"https://cars24.com/blog/20-4-10-rule-for-car-buying","used_for":"20% down, 4-year loan, 10% of income"},{"name":"IDFC FIRST Bank, the 20/4/10 rule","url":"https://www.idfcfirst.bank.in/finfirst-blogs/finance/what-is-20-4-10-rule","used_for":"second source; 10% applied to all car costs"},{"name":"Zurich Kotak, yearly car insurance cost","url":"https://www.zurichkotak.com/knowledge-center/car-insurance/yearly-car-insurance-cost-india","used_for":"renewal ranges behind the 1.5%-of-price estimate"},{"name":"Spinny, Swift 5-year service cost","url":"https://www.spinny.com/blog/maruti-suzuki-swift-running-cost/","used_for":"servicing estimate (₹26,960 over 5 years)"},{"name":"Cars24, Nexon running cost","url":"https://www.cars24.com/article/tata-nexon-running-cost/","used_for":"second servicing point (₹28,500 over 5 years)"}]},"cars":[["Tata Nexon","Smart","P","M",867911,17.44],["Tata Nexon","Smart Plus","P","M",960469,17.44],["Tata Nexon","Smart Plus S","P","M",993673,17.44],["Tata Nexon","Smart Plus AMT","P","A",1039245,17.18],["Tata Nexon","Pure Plus","P","M",1053147,17.44],["Tata Nexon","Pure Plus S","P","M",1086351,17.44],["Tata Nexon","Pure Plus PS","P","M",1123089,17.44],["Tata Nexon","Pure Plus AMT","P","A",1124989,17.18],["Tata Nexon","Pure Plus S AMT","P","A",1196279,17.18],["Tata Nexon","Creative","P","M",1216974,17.44],["Tata Nexon","Pure Plus PS AMT","P","A",1226642,17.18],["Tata Nexon","Creative Plus S","P","M",1250278,17.44],["Tata Nexon","Creative AMT","P","A",1297551,17.18],["Tata Nexon","Creative Plus S AMT","P","A",1331155,17.18],["Tata Nexon","Creative DCA","P","A",1360925,17.01],["Tata Nexon","Creative Plus PS CAMO","P","M",1367329,17.44],["Tata Nexon","Fearless Plus PS CAMO","P","M",1476275,17.44],["Tata Nexon","Creative Plus PS CAMO DCA","P","A",1504945,17.01],["Tata Nexon","Fearless Plus PS Dark DCA","P","A",1591062,17.01],["Tata Nexon","Fearless Plus A PS CAMO DCA","P","A",1631093,17.01],["Tata Nexon","Smart Plus Diesel","D","M",1102913,23.23],["Tata Nexon","Smart Plus S Diesel","D","M",1136642,23.23],["Tata Nexon","Pure Plus Diesel","D","M",1258052,23.23],["Tata Nexon","Pure Plus S Diesel","D","M",1292507,23.23],["Tata Nexon","Pure Plus PS Diesel","D","M",1317043,23.23],["Tata Nexon","Pure Plus Diesel AMT","D","A",1334870,24.08],["Tata Nexon","Creative Diesel","D","M",1394260,23.23],["Tata Nexon","Pure Plus PS Diesel AMT","D","A",1395460,24.08],["Tata Nexon","Creative Plus S Diesel","D","M",1425505,23.23],["Tata Nexon","Creative Diesel AMT","D","A",1465868,24.08],["Tata Nexon","Creative Plus S Diesel AMT","D","A",1501622,24.08],["Tata Nexon","Creative Plus PS DT Diesel","D","M",1543785,23.23],["Tata Nexon","Creative Plus PS DT Diesel AMT","D","A",1620802,24.08],["Tata Nexon","Fearless Plus PS DT Diesel","D","M",1658956,23.23],["Tata Nexon","Fearless Plus PS DT Diesel AMT","D","A",1736073,24.08],["Tata Nexon","Smart CNG","C","M",978157,24.0],["Tata Nexon","Smart Plus CNG","C","M",1079883,24.0],["Tata Nexon","Smart Plus S CNG","C","M",1113287,24.0],["Tata Nexon","Pure Plus CNG","C","M",1201379,24.0],["Tata Nexon","Pure Plus S CNG","C","M",1226508,24.0],["Tata Nexon","Pure Plus PS CNG","C","M",1267681,24.0],["Tata Nexon","Creative CNG","C","M",1340189,24.0],["Tata Nexon","Creative Plus S CNG","C","M",1374693,24.0],["Tata Nexon","Creative Plus PS CAMO CNG","C","M",1482009,24.0],["Tata Nexon","Fearless Plus PS CAMO CNG","C","M",1590955,24.0],["Nexon EV","Creative Plus MR","E","A",1370040,9.167],["Nexon EV","Fearless MR","E","A",1453701,9.167],["Nexon EV","Creative 45","E","A",1575565,10.867],["Nexon EV","Fearless 45","E","A",1679942,10.867],["Nexon EV","Empowered 45","E","A",1784619,10.867],["Nexon EV","Empowered Plus A 45","E","A",1925898,10.867],["Tata Punch","Smart","P","M",666989,20.09],["Tata Punch","Pure","P","M",784101,20.09],["Tata Punch","Pure Plus","P","M",841655,20.09],["Tata Punch","Pure Plus S","P","M",880393,20.09],["Tata Punch","Pure Plus AMT","P","A",905949,18.8],["Tata Punch","Adventure","P","M",908063,20.09],["Tata Punch","Pure Plus S AMT","P","A",944687,18.8],["Tata Punch","Adventure S","P","M",946801,20.09],["Tata Punch","Adventure AMT","P","A",972357,18.8],["Tata Punch","Accomplished","P","M",985539,20.09],["Tata Punch","Accomplished AMT","P","A",1049734,18.8],["Tata Punch","Accomplished Plus S","P","M",1063015,20.09],["Tata Punch","Accomplished Plus S AMT","P","A",1127110,18.8],["Tata Punch","Smart CNG","C","M",809837,26.99],["Tata Punch","Pure CNG","C","M",902908,26.99],["Tata Punch","Pure Plus CNG","C","M",960462,26.99],["Tata Punch","Pure Plus S CNG","C","M",999100,26.99],["Tata Punch","Pure Plus CNG AMT","C","A",1024757,26.99],["Tata Punch","Adventure CNG","C","M",1026870,26.99],["Tata Punch","Adventure S CNG","C","M",1065508,26.99],["Tata Punch","Adventure CNG AMT","C","A",1091165,26.99],["Tata Punch","Accomplished CNG","C","M",1104446,26.99],["Tata Punch","Adventure S CNG AMT","C","A",1129803,26.99],["Tata Punch","Accomplished Plus S CNG AMT","C","A",1288676,26.99],["Punch EV","Smart 30","E","A",1053649,9.167],["Punch EV","Smart Plus 30","E","A",1126185,9.167],["Punch EV","Smart Plus 40","E","A",1210147,8.875],["Punch EV","Adventure 40","E","A",1288580,8.875],["Punch EV","Empowered 40","E","A",1367113,8.875],["Punch EV","Empowered Plus S 40","E","A",1398386,8.875],["Tata Tiago","Smart","P","M",534408,19.01],["Tata Tiago","Pure","P","M",620553,19.01],["Tata Tiago","Pure AMT","P","A",663625,19.0],["Tata Tiago","Pure Plus","P","M",663625,19.01],["Tata Tiago","Pure Plus A","P","M",749140,19.01],["Tata Tiago","Pure Plus AMT","P","A",759101,19.0],["Tata Tiago","Creative AMT","P","A",804480,19.0],["Tata Tiago","Pure Plus A AMT","P","A",810014,19.0],["Tata Tiago","Creative Plus","P","M",837684,19.01],["Tata Tiago","Creative","P","M",865354,19.01],["Tata Tiago","Creative Plus AMT","P","A",898558,19.0],["Tata Tiago","Smart CNG","C","M",652857,26.49],["Tata Tiago","Pure CNG","C","M",749140,26.49],["Tata Tiago","Pure CNG AMT","C","A",810014,28.06],["Tata Tiago","Pure Plus CNG","C","M",810014,26.49],["Tata Tiago","Pure Plus A CNG","C","M",860927,26.49],["Tata Tiago","Pure Plus CNG AMT","C","A",870888,28.06],["Tata Tiago","Creative CNG","C","M",916267,26.49],["Tata Tiago","Pure Plus A CNG AMT","C","A",921801,28.06],["Tata Tiago","Creative CNG AMT","C","A",977141,28.06],["Tiago EV","Smart 19 Medium Range","E","A",734153,11.771],["Tiago EV","Pure Plus 19 Medium Range","E","A",915115,11.771],["Tiago EV","Pure Plus 24 Long Range","E","A",1018522,11.875],["Tiago EV","Creative Plus 24 Long Range","E","A",1075245,11.875],["Hyundai Creta","E","P","M",1299706,17.4],["Hyundai Creta","EX","P","M",1430835,17.4],["Hyundai Creta","EX (O)","P","M",1556716,17.4],["Hyundai Creta","S (O)","P","M",1676651,17.4],["Hyundai Creta","EX(O) iVT","P","A",1712408,17.7],["Hyundai Creta","SX","P","M",1774938,17.4],["Hyundai Creta","S (O) iVT","P","A",1845537,17.7],["Hyundai Creta","SX Premium","P","M",1926593,17.4],["Hyundai Creta","King","P","M",2025100,17.4],["Hyundai Creta","SX Premium iVT","P","A",2091906,17.7],["Hyundai Creta","King iVT","P","A",2189999,17.7],["Hyundai Creta","King Turbo DCT","P","A",2331182,18.4],["Hyundai Creta","E Diesel","D","M",1543162,21.8],["Hyundai Creta","EX Diesel","D","M",1674624,21.8],["Hyundai Creta","EX (O) Diesel","D","M",1804213,21.8],["Hyundai Creta","S (O) Diesel","D","M",1935184,21.8],["Hyundai Creta","EX (O) Diesel AT","D","A",1965556,19.1],["Hyundai Creta","S (O) Diesel AT","D","A",2107645,19.1],["Hyundai Creta","SX Premium Diesel","D","M",2182998,21.8],["Hyundai Creta","King Diesel","D","M",2286224,21.8],["Hyundai Creta","King Diesel AT","D","A",2391023,19.1],["Creta Electric","Executive","E","A",1940988,10.0],["Creta Electric","Executive Tech","E","A",2041432,10.0],["Creta Electric","Premium","E","A",2146109,10.0],["Creta Electric","Executive (O) LR","E","A",2149309,9.922],["Creta Electric","Premium HC","E","A",2223078,10.0],["Creta Electric","Excellence","E","A",2286087,10.0],["Creta Electric","Smart (O) LR","E","A",2357180,9.922],["Creta Electric","Excellence HC","E","A",2362328,10.0],["Creta Electric","Smart (O) LR HC","E","A",2390590,9.922],["Creta Electric","Excellence LR","E","A",2580252,9.922],["Creta Electric","Excellence LR HC","E","A",2614262,9.922],["Hyundai Venue","HX 2","P","M",929486,18.5],["Hyundai Venue","HX 2 Turbo","P","M",1029733,18.74],["Hyundai Venue","HX 4","P","M",1044440,18.5],["Hyundai Venue","HX 5","P","M",1105382,18.5],["Hyundai Venue","HX 5 Turbo","P","M",1139786,18.74],["Hyundai Venue","HX 5 Plus","P","M",1190085,18.5],["Hyundai Venue","HX 6","P","M",1239355,18.5],["Hyundai Venue","HX 6T","P","M",1295690,18.5],["Hyundai Venue","HX 5 Turbo DCT","P","A",1295933,20.0],["Hyundai Venue","HX 8 Turbo","P","M",1414009,18.74],["Hyundai Venue","HX 6 Turbo DCT","P","A",1444095,20.0],["Hyundai Venue","HX 8 Turbo DCT","P","A",1538547,20.0],["Hyundai Venue","HX 10 Turbo DCT","P","A",1735867,20.0],["Hyundai Venue","HX 2 Diesel","D","M",1178743,20.99],["Hyundai Venue","HX 5 Diesel","D","M",1353519,20.99],["Hyundai Venue","HX 5 Diesel AT","D","A",1469399,17.9],["Hyundai Venue","HX 7 Diesel","D","M",1573043,20.99],["Hyundai Venue","HX 8 Diesel AT","D","A",1689478,17.9],["Hyundai Venue","HX 10 Diesel AT","D","A",1915675,17.9],["Hyundai Exter","HX2","P","M",642746,19.4],["Hyundai Exter","HX3","P","M",722145,19.4],["Hyundai Exter","HX3 AMT","P","A",792206,19.2],["Hyundai Exter","HX4","P","M",830612,19.4],["Hyundai Exter","HX6","P","M",909195,19.4],["Hyundai Exter","HX4 Plus AMT","P","A",921370,19.2],["Hyundai Exter","HX8","P","M",954574,19.4],["Hyundai Exter","HX6 AMT","P","A",975603,19.2],["Hyundai Exter","HX8 AMT","P","A",1034263,19.2],["Hyundai Exter","HX10 AMT","P","A",1071895,19.2],["Hyundai Exter","HX2 CNG","C","M",797186,27.1],["Hyundai Exter","HX3 CNG","C","M",852194,27.1],["Hyundai Exter","HX4 CNG","C","M",944059,27.1],["Hyundai Exter","HX6 CNG","C","M",1018215,27.1],["Hyundai Exter","HX8 CNG","C","M",1070234,27.1],["Kia Sonet","HTE","P","M",878712,18.4],["Kia Sonet","HTE (O)","P","M",925104,18.4],["Kia Sonet","HTK (O)","P","M",1036891,18.4],["Kia Sonet","HTK (O) Turbo iMT","P","M",1082104,18.4],["Kia Sonet","HTK Plus","P","M",1084557,18.4],["Kia Sonet","HTK Plus (O)","P","M",1132983,18.4],["Kia Sonet","HTK (O) Turbo DCT","P","A",1158537,18.4],["Kia Sonet","HTK Plus (O) Turbo iMT","P","M",1227240,18.4],["Kia Sonet","HTK Plus (O) Turbo DCT","P","A",1323744,18.4],["Kia Sonet","HTX Turbo DCT","P","A",1404623,18.4],["Kia Sonet","GTX Plus Turbo DCT","P","A",1623929,18.4],["Kia Sonet","X-line Turbo DCT","P","A",1639059,18.4],["Kia Sonet","HTE (O) Diesel","D","M",1108007,24.1],["Kia Sonet","HTK (O) Diesel","D","M",1188343,24.1],["Kia Sonet","HTE (O) Diesel AT","D","A",1193243,18.6],["Kia Sonet","HTK Plus Diesel","D","M",1315356,24.1],["Kia Sonet","HTK (O) Diesel AT","D","A",1369655,18.6],["Kia Sonet","HTK Plus (O) Diesel","D","M",1372046,24.1],["Kia Sonet","HTK Plus Diesel AT","D","A",1412800,18.6],["Kia Sonet","HTX Diesel","D","M",1424627,24.1],["Kia Sonet","HTK Plus (O) Diesel AT","D","A",1472090,18.6],["Kia Sonet","HTX Diesel AT","D","A",1517989,18.6],["Kia Sonet","GTX Plus Diesel AT","D","A",1753104,18.6],["Mahindra XUV 3XO","MX1","P","M",936554,18.89],["Mahindra XUV 3XO","REVX M","P","M",1011641,18.89],["Mahindra XUV 3XO","REVX EDGE","P","M",1056842,18.89],["Mahindra XUV 3XO","REVX M (O)","P","M",1066538,18.89],["Mahindra XUV 3XO","REVX EDGE (O)","P","M",1112182,18.89],["Mahindra XUV 3XO","REVX M (O) AT","P","A",1123250,18.89],["Mahindra XUV 3XO","AX5","P","M",1174146,18.89],["Mahindra XUV 3XO","REVX EDGE AT","P","A",1232018,17.96],["Mahindra XUV 3XO","REVX EDGE (O) AT","P","A",1289359,17.96],["Mahindra XUV 3XO","REVX A Turbo","P","M",1352974,20.1],["Mahindra XUV 3XO","AX5 AT","P","A",1431656,17.96],["Mahindra XUV 3XO","AX5 L Turbo","P","M",1445285,20.1],["Mahindra XUV 3XO","AX7 Turbo","P","M",1462880,20.1],["Mahindra XUV 3XO","REVX A Turbo AT","P","A",1481216,18.2],["Mahindra XUV 3XO","AX5 L Turbo AT","P","A",1585435,18.2],["Mahindra XUV 3XO","AX7 L Turbo","P","M",1590069,20.1],["Mahindra XUV 3XO","AX7 Turbo AT","P","A",1591389,18.2],["Mahindra XUV 3XO","AX7 L Turbo AT","P","A",1788872,18.2],["Mahindra XUV 3XO","MX2 diesel","D","M",1136262,20.6],["Mahindra XUV 3XO","REVX EDGE Diesel","D","M",1269083,20.6],["Mahindra XUV 3XO","REVX EDGE (O) Diesel","D","M",1328174,20.6],["Mahindra XUV 3XO","AX5 Diesel","D","M",1412318,20.6],["Mahindra XUV 3XO","REVX EDGE (O) Diesel AMT","D","A",1425081,21.2],["Mahindra XUV 3XO","AX5 Diesel AMT","D","A",1508362,21.2],["Mahindra XUV 3XO","AX7 Diesel","D","M",1608934,20.6],["Mahindra XUV 3XO","AX7 Diesel AMT","D","A",1699751,21.2],["Mahindra XUV 3XO","AX7 L Diesel","D","M",1727841,20.6],["Mahindra XUV 3XO","ZNG MX Edge CNG","C","M",1123250,24.7],["Mahindra XUV 3XO","ZNG REVX Edge (O) CNG","C","M",1254955,24.7],["Mahindra XUV 3XO","ZNG AX5 CNG","C","M",1300827,24.7],["Mahindra XUV 3XO","ZNG REVX A CNG","C","M",1424681,24.7],["Maruti Brezza","LXi Turbo","P","M",846899,20.47],["Maruti Brezza","LXi","P","M",947158,21.09],["Maruti Brezza","VXi Turbo","P","M",973980,20.47],["Maruti Brezza","VXi","P","M",1047877,21.09],["Maruti Brezza","ZXi Turbo","P","M",1116532,19.96],["Maruti Brezza","ZXi","P","M",1233051,20.81],["Maruti Brezza","VXi AT","P","A",1234197,20.17],["Maruti Brezza","ZXi Plus Turbo","P","M",1307635,19.96],["Maruti Brezza","ZXi AT","P","A",1382135,20.17],["Maruti Brezza","ZXi Plus AT","P","A",1577091,20.17],["Maruti Brezza","LXi CNG","C","M",1063372,26.9],["Maruti Brezza","VXi CNG","C","M",1123250,26.9],["Maruti Brezza","ZXi CNG","C","M",1353465,26.9],["Maruti Dzire","LXI","P","M",740725,25.15],["Maruti Dzire","VXI","P","M",849631,25.15],["Maruti Dzire","VXI AMT","P","A",900537,26.13],["Maruti Dzire","ZXI","P","M",963175,25.15],["Maruti Dzire","ZXI AMT","P","A",1013982,26.13],["Maruti Dzire","ZXI Plus","P","M",1040602,25.15],["Maruti Dzire","ZXI Plus AMT","P","A",1091508,26.13],["Maruti Dzire","VXI CNG","C","M",952450,35.63],["Maruti Dzire","Maruti Dzire VXI CNG AMT","C","A",972836,36.47],["Maruti Dzire","ZXI CNG","C","M",1065894,35.63],["Maruti Dzire","Maruti Dzire ZXI CNG AMT","C","A",1084180,36.47],["Maruti Ertiga","Lxi","P","M",1037243,20.51],["Maruti Ertiga","VXi","P","M",1152129,20.51],["Maruti Ertiga","Zxi","P","M",1317492,20.51],["Maruti Ertiga","VXI AT","P","A",1349499,20.3],["Maruti Ertiga","ZXI Plus","P","M",1408283,20.51],["Maruti Ertiga","ZXI AT","P","A",1475210,20.3],["Maruti Ertiga","ZXI Plus AT","P","A",1566002,20.3],["Maruti Ertiga","VXi CNG","C","M",1310141,26.11],["Maruti Ertiga","ZXI CNG","C","M",1436052,26.11],["Maruti Fronx","Sigma","P","M",820772,21.79],["Maruti Fronx","Delta","P","M",916950,21.79],["Maruti Fronx","Delta Plus","P","M",961679,21.79],["Maruti Fronx","Delta AMT","P","A",973390,22.89],["Maruti Fronx","Delta Plus AMT","P","A",1018019,22.89],["Maruti Fronx","Delta Plus Turbo","P","M",1048442,21.5],["Maruti Fronx","Zeta Turbo","P","M",1137541,21.5],["Maruti Fronx","Alpha Turbo","P","M",1275407,21.5],["Maruti Fronx","Zeta Turbo AT","P","A",1325244,20.01],["Maruti Fronx","Alpha Turbo AT","P","A",1424874,20.01],["Maruti Fronx","Sigma CNG","C","M",938479,28.51],["Maruti Fronx","Delta CNG","C","M",1028823,28.51],["Maruti Grand Vitara","Sigma","P","M",1292188,21.11],["Maruti Grand Vitara","Delta","P","M",1453276,21.11],["Maruti Grand Vitara","Delta AT","P","A",1609794,20.58],["Maruti Grand Vitara","Zeta","P","M",1651676,21.11],["Maruti Grand Vitara","Zeta Opt","P","M",1652078,21.11],["Maruti Grand Vitara","Zeta Opt AT","P","A",1808996,20.58],["Maruti Grand Vitara","Zeta AT","P","A",1809194,20.58],["Maruti Grand Vitara","Alpha Opt","P","M",1826340,21.11],["Maruti Grand Vitara","Alpha","P","M",1826752,21.11],["Maruti Grand Vitara","Alpha AT","P","A",1984071,20.58],["Maruti Grand Vitara","Alpha Opt AT","P","A",1984158,20.58],["Maruti Grand Vitara","Alpha AWD AT","P","A",2137189,19.2],["Maruti Grand Vitara","Alpha AWD Opt AT","P","A",2204589,19.2],["Maruti Grand Vitara","Delta CNG","C","M",1558988,26.6],["Maruti Grand Vitara","Zeta CNG","C","M",1750320,26.6],["Maruti Grand Vitara","Delta Plus Hybrid CVT","H","A",1976765,27.97],["Maruti Grand Vitara","Zeta Plus Hybrid CVT","H","A",2131100,27.97],["Maruti Grand Vitara","Zeta Plus Opt Hybrid CVT","H","A",2195917,27.97],["Maruti Grand Vitara","Alpha Plus Hybrid CVT","H","A",2315883,27.97],["Maruti Grand Vitara","Alpha Plus Opt Hybrid CVT","H","A",2320181,27.97],["Maruti Swift","LXi","P","M",667400,26.25],["Maruti Swift","VXi","P","M",779488,26.25],["Maruti Swift","VXi Opt","P","M",809065,26.25],["Maruti Swift","VXi AMT","P","A",830294,25.35],["Maruti Swift","VXi Opt AMT","P","A",859671,25.35],["Maruti Swift","ZXi","P","M",885627,26.25],["Maruti Swift","ZXi AMT","P","A",936434,25.35],["Maruti Swift","ZXi Plus","P","M",961583,26.25],["Maruti Swift","ZXi Plus AMT","P","A",1012389,25.35],["Maruti Swift","VXi CNG","C","M",880647,35.07],["Maruti Swift","Maruti Swift VXi CNG AMT","C","A",905653,35.34],["Maruti Swift","VXi Opt CNG","C","M",910024,35.07],["Maruti Swift","Maruti Swift VXi Opt CNG AMT","C","A",934430,35.34],["Maruti Swift","ZXi CNG","C","M",986586,35.07],["Maruti Swift","Maruti Swift ZXi CNG AMT","C","A",1009692,35.34],["Maruti Wagon R","LXI","P","M",565839,24.35],["Maruti Wagon R","VXI","P","M",629192,24.35],["Maruti Wagon R","VXI AT","P","A",675881,25.19],["Maruti Wagon R","ZXI","P","M",681728,23.56],["Maruti Wagon R","ZXI Plus","P","M",749525,23.56],["Maruti Wagon R","ZXI AT","P","A",751538,24.43],["Maruti Wagon R","ZXI Plus AT","P","A",800231,24.43],["Maruti Wagon R","LXI CNG","C","M",675444,33.47],["Maruti Wagon R","VXI CNG","C","M",755741,33.47],["Toyota Hyryder","S","P","M",1548655,21.12],["Toyota Hyryder","S AT","P","A",1703674,20.58],["Toyota Hyryder","G Opt","P","M",1784850,21.12],["Toyota Hyryder","G Opt AT","P","A",1935281,20.58],["Toyota Hyryder","V","P","M",1961304,21.12],["Toyota Hyryder","V AT","P","A",2104855,20.58],["Toyota Hyryder","V AWD AT","P","A",2224969,19.39],["Toyota Hyryder","S CNG","C","M",1650521,26.6],["Toyota Hyryder","G CNG","C","M",1881128,26.6],["Toyota Hyryder","S HYBRID","H","A",2053761,27.97],["Toyota Hyryder","G Opt HYBRID","H","A",2291203,27.97],["Toyota Hyryder","V HYBRID","H","A",2374413,27.97]]}</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const r100 = n => inr(Math.round(n / 100) * 100);
+  const lakh = n => '₹' + (Math.round(n / 1e3) / 100).toFixed(2) + ' lakh';
+  const lakh1 = n => '₹' + (Math.floor(n / 1e4) / 10).toFixed(1) + ' lakh';
+  const money = n => n >= 1e5 ? lakh(n) : r100(n);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: fine */ } }
+  };
+
+  const D = JSON.parse($('#data').textContent);
+  const M = D.meta;
+  const CARS = D.cars.map(([model, name, fuel, gear, orp, eff]) => ({model, name, fuel, gear, orp, eff}));
+  const FUEL = {P: 'petrol', D: 'diesel', C: 'CNG', E: 'electric', H: 'hybrid'};
+  const KEY = 'car-budget:inputs';
+  const DEF = {pay: 75000, emis: 0, down: 200000, level: 20, km: 800, fuel: 'P', yrs: 5, rate: M.rate, park: 0, ins: M.insurance_pct};
+
+  /* ---------- pure logic ---------- */
+  function emiFactor(rate, yrs) {
+    const r = rate / 1200, n = yrs * 12;
+    return r === 0 ? 1 / n : r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  }
+  const perKm = (fuel, eff) => M.energy[fuel === 'H' ? 'P' : fuel] / (eff * M.real_world / 100) * (fuel === 'E' ? 1.1 : 1);
+  const median = a => { const s = [...a].sort((x, y) => x - y); return s.length ? s[Math.floor((s.length - 1) / 2)] : 0; };
+  const TYPICAL = Object.fromEntries('PDCE'.split('').map(f => [f, median(CARS.filter(c => c.fuel === f).map(c => perKm(c.fuel, c.eff)))]));
+  const svcK = fuel => fuel === 'E' ? M.ev_service_factor : 1;
+  function monthly(price, s, cpk, fuel) {
+    const loan = Math.max(0, price - s.down);
+    const emi = loan * emiFactor(s.rate, s.yrs);
+    const fuelCost = s.km * cpk;
+    const ins = price * s.ins / 100 / 12;
+    const svc = (M.service_base + price * M.service_pct / 100) * svcK(fuel) / 12;
+    return {price, loan, emi, fuel: fuelCost, ins, svc, park: s.park, total: emi + fuelCost + ins + svc + s.park};
+  }
+  // Highest price whose monthly cost fits `budget`: cost(P) = f·max(0, P − down) + a·P + c.
+  function maxPrice(s, budget, cpk, fuel) {
+    const f = emiFactor(s.rate, s.yrs);
+    const a = (s.ins / 100 + M.service_pct / 100 * svcK(fuel)) / 12;
+    const c = s.km * cpk + s.park + M.service_base * svcK(fuel) / 12;
+    if (budget <= c) return 0;
+    const cashOnly = (budget - c) / a;
+    return cashOnly < s.down ? cashOnly : (budget - c + f * s.down) / (f + a);
+  }
+  function bankLimit(s) {
+    const room = s.pay * M.foir / 100 - s.emis;
+    return room > 0 ? room / emiFactor(s.rate, s.yrs) + s.down : s.down;
+  }
+  function plan(s) {
+    const budget = s.pay * s.level / 100;
+    const cpk = TYPICAL[s.fuel];
+    const comfy = maxPrice(s, budget, cpk, s.fuel);
+    const bank = bankLimit(s);
+    const price = Math.min(comfy, bank);
+    const m = monthly(price, s, cpk, s.fuel);
+    const bankM = monthly(bank, s, cpk, s.fuel);
+    // Cars: the dearest version of each model (in this fuel) whose own monthly cost fits.
+    const pool = CARS.filter(c => c.fuel === s.fuel);
+    const rows = pool.map(c => ({c, m: monthly(c.orp, s, perKm(c.fuel, c.eff), c.fuel)}));
+    const ok = rows.filter(r => r.m.total <= budget && r.c.orp <= bank);
+    const best = new Map();
+    for (const r of ok) { const b = best.get(r.c.model); if (!b || r.c.orp > b.c.orp) best.set(r.c.model, r); }
+    const fits = [...best.values()].sort((x, y) => y.c.orp - x.c.orp);
+    const near = fits.length ? [] : [...rows].sort((x, y) => x.m.total - y.m.total).filter((r, i, a) => a.findIndex(z => z.c.model === r.c.model) === i).slice(0, 4);
+    return {budget, cpk, comfy, bank, price, m, bankM, fits, near};
+  }
+
+  /* ---------- state ---------- */
+  const saved = store.get(KEY, {});
+  const S = {...DEF, ...saved};
+  for (const k of ['pay', 'emis', 'down', 'park']) S[k] = Math.max(0, +S[k] || 0);
+  S.km = Math.min(10000, Math.max(0, +S.km || 0));
+  S.rate = Math.min(25, Math.max(0, +S.rate || M.rate));
+  S.ins = Math.min(10, Math.max(0, +S.ins || M.insurance_pct));
+  if (![3, 4, 5, 7].includes(+S.yrs)) S.yrs = 5; S.yrs = +S.yrs;
+  if (!M.levels.some(l => l[0] === +S.level)) S.level = 20; S.level = +S.level;
+  if (!'PDCE'.includes(S.fuel) || S.fuel.length !== 1) S.fuel = 'P';
+  const isExample = () => Object.keys(DEF).every(k => S[k] === DEF[k]);
+
+  /* ---------- render ---------- */
+  $('#levelSeg').innerHTML = M.levels.map(([p, n]) => `<label><input type="radio" name="level" id="level-${p}" value="${p}">${esc(n)}, ${p}%</label>`).join('');
+
+  function syncControls() {
+    for (const k of ['pay', 'emis', 'down', 'km', 'rate', 'park', 'ins']) if (document.activeElement !== $('#' + k)) $('#' + k).value = S[k];
+    $('#level-' + S.level).checked = true;
+    $$('input[name=kmq]').forEach(i => { i.checked = +i.value === S.km; });
+    $('#fuel-' + S.fuel).checked = true;
+    $('#yrs-' + S.yrs).checked = true;
+    const lv = M.levels.find(l => l[0] === S.level);
+    $('#levelNote').textContent = `Every car cost, EMI included, within ${S.level}% of take-home: ${inr(S.pay * S.level / 100)} a month.` + (lv[2] ? ` This is ${lv[2]}.` : '');
+  }
+
+  function answerHTML(P) {
+    if (S.pay <= 0) return `<div class="card"><p class="head" id="headline">Enter your pay</p><p class="why">Add your monthly take-home pay to see what fits.</p></div>`;
+    const m = P.m;
+    if (P.price < 50000) {
+      return `<div class="card"><p class="head" id="headline">No car fits yet</p>
+        <p class="why" id="why">Running a ${esc(FUEL[S.fuel])} car for ${S.km.toLocaleString('en-IN')} km a month costs about ${esc(r100(S.km * P.cpk + M.service_base * svcK(S.fuel) / 12 + S.park))} a month before any EMI: more than ${esc(inr(P.budget))}, your ${S.level}% budget. Try CNG or electric, fewer km, or a higher share.</p></div>`;
+    }
+    if (!P.fits.length && P.near.length) {
+      const c = P.near[0];
+      return `<div class="card" id="verdict"><p class="over">With ${esc(lakh(S.down))} down and a ${S.yrs}-year loan at ${esc(S.rate)}%</p>
+        <p class="head" id="headline">No new ${esc(FUEL[S.fuel])} car fits yet</p>
+        <p class="why" id="why">At ${S.level}% of your pay you can carry about ${esc(lakh1(P.price))} on-road. The closest, the ${esc(c.c.model)} ${esc(c.c.name)} at ${esc(lakh(c.c.orp))}, would cost ${esc(r100(c.m.total - P.budget))} a month more. Try CNG, fewer km, a bigger down payment or a higher share.</p></div>`;
+    }
+    const capped = P.bank < P.comfy;
+    const rows = [['Fuel', m.fuel], ['Insurance', m.ins], ['Servicing', m.svc]].concat(S.park ? [['Parking', m.park]] : []);
+    const max = Math.max(...rows.map(r => r[1]), 1);
+    const n = S.yrs * 12, interest = m.emi * n - m.loan;
+    const downShare = S.down / P.price * 100;
+    const share = m.total / S.pay * 100;
+    const checks = [
+      [downShare >= 20, `Down payment ${Math.min(100, Math.round(downShare))}% of the price (20% or more)`],
+      [S.yrs <= 4, `${S.yrs}-year loan (4 or fewer keeps interest down)`],
+      [share <= 10, `Car costs ${Math.round(share)}% of take-home (10% or less)`]
+    ];
+    const bankLine = capped
+      ? `<p class="bank" id="bankLine">Capped by what a bank would lend: your EMIs can't go above about half your take-home, ${esc(inr(S.pay * M.foir / 100))}.</p>`
+      : `<p class="bank" id="bankLine">A bank may lend you enough for ${esc(lakh1(P.bank))}. That car would cost ${esc(r100(P.bankM.total))} a month, ${Math.round(P.bankM.total / S.pay * 100)}% of your take-home.</p>`;
+    return `<div class="card" id="verdict">
+      <p class="over">With ${esc(lakh(S.down))} down and a ${S.yrs}-year loan at ${esc(S.rate)}%</p>
+      <p class="head" id="headline">Up to ${esc(lakh1(P.price))} <span class="nw">on-road</span></p>
+      <p class="why" id="why">For a typical ${esc(FUEL[S.fuel])} car, that keeps every car cost within ${esc(r100(m.total))} a month, ${Math.round(share)}% of your take-home.</p>
+      <div class="tiles">
+        <div class="t"><span class="k">Loan</span><span class="v" id="tLoan">${esc(money(m.loan))}</span></div>
+        <div class="t"><span class="k">EMI</span><span class="v" id="tEmi">${esc(r100(m.emi))}</span></div>
+        <div class="t"><span class="k">Interest over the loan</span><span class="v" id="tInt">${esc(money(interest))}</span></div>
+      </div>
+      <p class="small" id="runLine" style="font-weight:600">Running costs: ${esc(r100(m.total - m.emi))} a month</p>
+      <div class="bars" aria-label="Running costs a month">
+        ${rows.map(([k, v]) => `<div class="bar"><span>${esc(k)}</span><i style="width:${(v / max * 100).toFixed(2)}%"></i><b>${esc(r100(v))}</b></div>`).join('')}
+      </div>
+      ${bankLine}
+      <ul class="checks" aria-label="The 20/4/10 rule">${checks.map(([ok, t]) => `<li class="${ok ? 'ok' : 'no'}">${ok ? '' : 'Over: '}${esc(t)}</li>`).join('')}</ul>
+    </div>`;
+  }
+
+  function fitsHTML(P) {
+    if (P.fits.length) return P.fits.slice(0, 10).map(r => `<li><span class="m">${esc(r.c.model)}</span><span class="p">${esc(lakh(r.c.orp))}</span>
+      <span class="v">${esc(r.c.name)}${r.c.gear === 'A' && r.c.fuel !== 'E' ? ', automatic' : ''}</span><span class="left">${esc(r100(r.m.total))} a month</span></li>`).join('');
+    return P.near.map(r => `<li><span class="m">${esc(r.c.model)}</span><span class="p">${esc(lakh(r.c.orp))}</span>
+      <span class="v">${esc(r.c.name)}</span><span class="left over">${esc(r100(r.m.total - P.budget))} a month over</span></li>`).join('');
+  }
+
+  function render() {
+    syncControls();
+    const P = plan(S);
+    $('#answer').innerHTML = answerHTML(P);
+    const fuelWord = FUEL[S.fuel];
+    $('#fitTitle').textContent = P.fits.length ? `${P.fits.length} ${fuelWord} model${P.fits.length === 1 ? ' fits' : 's fit'}` : `No ${fuelWord} model fits yet`;
+    $('#fitNote').textContent = P.fits.length
+      ? `The dearest version of each that keeps the monthly cost within ${inr(P.budget)}, from 16 popular models. Each is checked with its own mileage, so frugal cars can stretch past the headline price.`
+      : `Closest ${fuelWord} options and how far over your ${inr(P.budget)} a month they run.`;
+    $('#fitList').innerHTML = S.pay > 0 ? fitsHTML(P) : '';
+    $('#stickyText').textContent = $('#headline').textContent;
+    $('#exampleNote').hidden = !isExample();
+    store.set(KEY, S);
+  }
+
+  /* ---------- inputs ---------- */
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('input', e => {
+    const t = e.target;
+    const num = (k, lo, hi) => { const v = +t.value; if (t.value !== '' && v >= lo && v <= hi) { S[k] = v; return true; } return t.value === '' && lo === 0 ? (S[k] = 0, true) : false; };
+    if (['pay', 'emis', 'down', 'park'].includes(t.id)) { if (!num(t.id, 0, 1e9)) return; }
+    else if (t.id === 'km') { if (!num('km', 0, 10000)) return; }
+    else if (t.id === 'rate') { if (!num('rate', 0, 25)) return; }
+    else if (t.id === 'ins') { if (!num('ins', 0, 10)) return; }
+    else if (t.name === 'kmq') S.km = +t.value;
+    else if (t.name === 'level') S.level = +t.value;
+    else if (t.name === 'fuel') S.fuel = t.value;
+    else if (t.name === 'yrs') S.yrs = +t.value;
+    render();
+  });
+  for (const id of ['pay', 'emis', 'down', 'km', 'rate', 'park', 'ins']) $('#' + id).addEventListener('change', () => { $('#' + id).value = S[id]; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => $('#sticky').classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#answer'));
+  }
+
+  const assume = `Fuel: Delhi prices, ${M.real_world}% of claimed mileage (typical ${'PDCE'.split('').map(f => FUEL[f] + ' ₹' + TYPICAL[f].toFixed(1)).join(', ')} a km). Insurance renewal about ${M.insurance_pct}% of the price a year. Servicing, tyres and repairs ₹${M.service_base.toLocaleString('en-IN')} + ${M.service_pct}% of the price a year (electric ${Math.round(M.ev_service_factor * 100)}% of that). ${M.rate_note}.`;
+  $('#assumeNote').textContent = assume;
+  $('#assumeHow').textContent = assume + ' Not counted: registration and first-year insurance (already in the on-road price), loan processing fees, and resale.';
+  $('#asof').textContent = 'Car prices are on-road in New Delhi as of ' + new Date(M.as_of + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) + '; ' + M.energy_note + '.';
+  $('#srcList').innerHTML = M.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a> <span class="note">(${esc(s.used_for)})</span></li>`).join('');
+  render();
+}
+</script>
+</body>
+</html>
