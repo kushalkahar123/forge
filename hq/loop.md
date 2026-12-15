@@ -1,0 +1,50 @@
+# Forge build loop: 15–16 Dec 2026
+
+Asked by the user at 17:00 UTC on 15 Dec 2026: keep building new tools for 8 hours, until
+**01:00 UTC on 16 Dec**, and carry on after the 5-hour usage limit resets.
+
+Each round:
+1. Ideas the user saved in the HQ inbox (db collection `ideas`, status "new") come first.
+2. Otherwise, the next idea in the queue below.
+3. Run the full Forge pipeline, publish the tool, then update HQ (registry, brief, `src/<slug>/`,
+   this file) and commit to the local repo, so a reset container loses nothing.
+
+Theme of the queue: car-buying decisions in India. These share Right Variant's audience and
+launch communities, and their data comes from sites this environment can read (CarDekho,
+CarWale, Autocar India, Hyundai), plus web search.
+
+## Queue
+
+| # | Slug | Problem | Status |
+|---|---|---|---|
+| 1 | fuel-payback | Which fuel version of a car (petrol, diesel, CNG, hybrid, electric) pays back its extra price for how far I drive? | next |
+| 2 | claim-or-pay | Should I claim insurance for this repair, or pay myself and keep my no-claim bonus? | queued |
+| 3 | car-budget | How much car can I afford on my income, and what will it cost every month? | queued |
+| 4 | safe-pick | What is the safest car I can buy within my budget? | queued |
+| 5 | year-end-deals | Which car has the best discount this month, and is a year-end deal worth it? | queued |
+| 6 | ev-fit | Can an electric car handle my driving, and which one fits? | queued |
+| 7 | quote-check | Is my dealer's on-road price quote fair? | queued |
+
+## Done
+
+| Time (UTC) | Tool | Link | Result |
+|---|---|---|---|
+
+## Scheduled check-ins
+
+One-shot messages into this session (send_later), hourly from 18:05 UTC, with a final
+wrap-up at 01:01 UTC: trig_01RwCwqbhzax63fheUtr34aM, trig_0112VqNvNLFdUKVhCuCXuVtm,
+trig_01YUjLFxkMkjVrZPRwmcHZBW, trig_01LPc9ioy36SLgqbeyoTJQi2, trig_018VTkAP9JdyEy8VGBAsqAPt,
+trig_01UvNKCmgHT26kGqAFrDgb1z, trig_012d1YX475chUiSwho7fa1vG, trig_01Pa5xJ1oy6wcYkPtiaHE5Q1 (end).
+
+## Restoring a fresh container
+
+The git repo lives at `/home/user/forge-repo` (GitHub `kushalkahar123/forge` was not reachable
+from this session). If it is gone, rebuild it from this HQ artifact:
+- `repo/skill/forge/**` → `.claude/skills/forge/**`
+- `repo/README.md`, `repo/CLAUDE.md`, `repo/scripts/package-skill.sh` → same paths;
+  `repo/gitignore.txt` → `.gitignore`
+- `index.html`, `registry.json`, `briefs/`, `loop.md` → `hq/`
+- `src/<slug>/**` → `tools/<slug>/**`, plus `tools/<slug>/index.html` read from the tool's
+  artifact (`artifact_slug` in registry.json) and `tools/<slug>/brief.md` from `briefs/<slug>.md`
+- then `scripts/package-skill.sh`, `git init -b main` and commit.
