@@ -22,8 +22,8 @@ CarWale, Autocar India, Hyundai), plus web search.
 | 3 | car-budget | How much car can I afford on my income, and what will it cost every month? | done |
 | 4 | safe-pick | What is the safest car I can buy within my budget? | done |
 | 5 | year-end-deals | Which car has the best discount this month, and is a year-end deal worth it? | done |
-| 6 | ev-fit | Can an electric car handle my driving, and which one fits? | next |
-| 7 | quote-check | Is my dealer's on-road price quote fair? | queued |
+| 6 | ev-fit | Can an electric car handle my driving, and which one fits? | done |
+| 7 | quote-check | Is my dealer's on-road price quote fair? | next |
 
 ## Done
 
@@ -34,6 +34,7 @@ CarWale, Autocar India, Hyundai), plus web search.
 | 19:08, 15 Dec | Car Budget | https://claude.ai/artifact/31fDs2mKMdkynUwJWX2CTr | Live. Pay, cash and km to an on-road price, all running costs counted, 16 models checked; QA 8/8. |
 | 19:21, 15 Dec | Safe Pick | https://claude.ai/artifact/SJYUNPrZ7yCjWzKgxYhAku | Live. 38 Bharat NCAP ratings, two sources each, Delhi prices; 24 untested models flagged; QA 8/8. |
 | 19:39, 15 Dec | Year-End Deals | https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6 | Live. Reshaped to "is this December deal worth it?": resale gap vs January rise in rupees; 14 brands' January rises, 13 offers from two outlets; QA 9/9. |
+| 19:48, 15 Dec | EV Fit | https://claude.ai/artifact/G9eBAaZHxxiBxAzFAyug4m | Live. 23 EV models, 39 battery options; real range from Autocar India's tests (lower of two where CarDekho also tested), cautious estimates for 8 untested; QA 9/9. |
 
 ## Scheduled check-ins
 

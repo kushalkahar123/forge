@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EV Fit</title>
+<meta name="claude:search" content="EV Fit tells you whether an electric car can handle your driving in India and which one fits. Enter how far you drive on a normal day, your longest day's drive, whether you can charge at home or work, and your on-road budget. It uses real-world range tests instead of claimed range, shows how often you would charge, how many fast-charging stops a long day needs, and ranks every EV on sale within budget. Also called: EV range calculator, which electric car should I buy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* Charge green for the field; range drawn as one-hue bars, numbers in text inks. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1311);
+  --ink:light-dark(#122019,#e9f3ee);
+  --muted:light-dark(#506159,#9db3a8);
+  --line:light-dark(#d9e4de,#24322b);
+  --soft:light-dark(#f1f7f3,#16201b);
+  --field:light-dark(#0f3d2e,#0b2e22);
+  --on-field:#ffffff;
+  --accent:light-dark(#0d7a52,#5fd6a0);
+  --on-accent:light-dark(#ffffff,#062318);
+  --bar:light-dark(#0d7a52,#4cc994);
+  --claim:light-dark(#bfe0cf,#2c5a45);
+  --track:light-dark(#e6eeea,#1f2b25);
+  --warn:light-dark(#9a4f00,#f2b25c);
+  --f-display:"Sora",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(21px,2.6vw,28px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(20px,3.5vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1180px;margin-inline:auto}
+.note{color:var(--muted);font-size:14px}
+.nw{white-space:nowrap}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px max(5vw,16px);background:var(--field);color:var(--on-field)}
+claude-header .name{font:700 20px/1.1 var(--f-display);text-decoration:none;color:inherit}
+claude-header .promise{font-size:15px;opacity:.9;flex:1 1 220px}
+
+fieldset{border:0;margin:0;padding:0}
+legend,.label{display:block;font-weight:600;font-size:15px;margin-bottom:6px;padding:0}
+.seg,.chips{display:flex;flex-wrap:wrap;gap:6px}
+.seg label,.chips label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;user-select:none}
+.seg input,.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chips label:has(input:checked){background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.seg label:has(input:focus-visible),.chips label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-height:44px}
+.money,.km{position:relative;display:block;align-self:start}
+.money input{padding-left:1.7em}
+.money::before{content:"₹";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.km input{padding-right:2.6em}
+.km::after{content:"km";position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.row{display:grid;gap:8px;grid-template-columns:minmax(0,9rem) minmax(0,1fr);align-items:start}
+@media(max-width:420px){.row{grid-template-columns:minmax(0,1fr)}}
+
+.top{display:grid;gap:clamp(18px,3vw,36px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start}.side{position:sticky;top:16px}}
+@media(max-width:899px){.side{order:-1}}
+.inputs{display:grid;gap:18px}
+
+.card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:12px}
+.over{font-size:15px;color:var(--muted)}
+.head{font:700 clamp(28px,4vw,42px)/1.06 var(--f-display)}
+.ver{font-size:15px;color:var(--muted)}
+.why{font-size:17px}
+.tiles{display:grid;gap:10px;grid-template-columns:repeat(3,minmax(0,1fr))}
+@media(max-width:480px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tiles .t:last-child{grid-column:1/-1}}
+.t{background:var(--bg);border-radius:10px;padding:10px 12px;display:grid;gap:2px;align-content:start}
+.t .k{font-size:13px;color:var(--muted)}
+.t .v{font:700 clamp(19px,2.2vw,24px)/1.15 var(--f-display);font-variant-numeric:tabular-nums}
+.t .s{font-size:13px;color:var(--muted)}
+.flag{border-left:4px solid var(--warn);padding:6px 0 6px 12px;font-size:15px}
+.alt{border-left:4px solid var(--accent);padding:6px 0 6px 12px;font-size:15px}
+.small{font-size:15px}
+
+.list{margin-top:clamp(22px,3vw,36px);display:grid;gap:12px}
+.rank{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,440px),1fr));column-gap:32px}
+.rank li{display:grid;grid-template-columns:2rem minmax(0,1fr);gap:4px 10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank .no{font:700 17px/1.35 var(--f-display);color:var(--muted);font-variant-numeric:tabular-nums}
+.rank .top1 .no{color:var(--accent)}
+.rank .nm{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px}
+.rank .nm b{font-weight:600}
+.rank .nm span{font-variant-numeric:tabular-nums;font-weight:600}
+.rank .sub{grid-column:2;color:var(--muted);font-size:14px}
+.rank .fit{grid-column:2;font-size:15px}
+.rank .no-fit{color:var(--warn)}
+.bar{grid-column:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;align-items:center;font-size:14px;margin-top:2px}
+.bar .trk{position:relative;height:10px;border-radius:5px;background:var(--track);overflow:hidden}
+.bar .trk i{position:absolute;left:0;top:0;bottom:0;border-radius:0 5px 5px 0}
+.bar .trk i.c{background:var(--claim)}
+.bar .trk i.r{background:var(--bar)}
+.bar b{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--muted)}
+.key span{display:inline-flex;align-items:center;gap:6px}
+.key i{display:inline-block;width:14px;height:10px;border-radius:3px}
+.key i.r{background:var(--bar)}
+.key i.c{background:var(--claim)}
+#sticky{position:fixed;left:0;right:0;bottom:0;z-index:4;display:none;align-items:center;justify-content:space-between;gap:10px;padding:10px max(5vw,16px) calc(10px + env(safe-area-inset-bottom,0px));background:var(--field);color:var(--on-field);font-weight:600}
+#sticky a{color:inherit}
+@media(max-width:899px){#sticky.on{display:flex}}
+.how{display:grid;gap:10px;max-width:72ch}
+.how li{margin-bottom:6px}
+footer{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#tool">EV Fit</a>
+  <span class="promise">Can an electric car handle your driving, and which one fits? Real-world range, not the brochure.</span>
+</claude-header>
+
+<main>
+  <section class="band" id="tool" aria-label="EV Fit">
+    <div class="wrap">
+      <div class="top">
+        <form id="f" class="inputs" autocomplete="off">
+          <fieldset>
+            <legend><label for="daily">How far you drive on a normal day</label></legend>
+            <div class="row">
+              <span class="km"><input type="number" id="daily" inputmode="numeric" min="0" step="5"></span>
+              <div class="chips" role="group" aria-label="Common daily distances">
+                <label><input type="radio" name="dq" id="dq-20" value="20">20</label>
+                <label><input type="radio" name="dq" id="dq-40" value="40">40</label>
+                <label><input type="radio" name="dq" id="dq-60" value="60">60</label>
+                <label><input type="radio" name="dq" id="dq-100" value="100">100</label>
+                <label><input type="radio" name="dq" id="dq-150" value="150">150</label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><label for="long">Your longest day's drive, at least once a month</label></legend>
+            <div class="row">
+              <span class="km"><input type="number" id="long" inputmode="numeric" min="0" step="10"></span>
+              <div class="chips" role="group" aria-label="Common long-day distances">
+                <label><input type="radio" name="lq" id="lq-100" value="100">100</label>
+                <label><input type="radio" name="lq" id="lq-250" value="250">250</label>
+                <label><input type="radio" name="lq" id="lq-400" value="400">400</label>
+                <label><input type="radio" name="lq" id="lq-600" value="600">600</label>
+              </div>
+            </div>
+            <p class="note" style="margin-top:6px">Mostly highway, both ways if you come back the same day.</p>
+          </fieldset>
+          <fieldset>
+            <legend>Where you can charge</legend>
+            <div class="seg">
+              <label><input type="radio" name="charge" id="charge-home" value="home">At home or work</label>
+              <label><input type="radio" name="charge" id="charge-public" value="public">Only public chargers</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend><label for="budget">Most you'll spend, on-road</label></legend>
+            <div class="row">
+              <span class="money"><input type="number" id="budget" inputmode="numeric" min="0" step="50000"></span>
+              <div class="chips" role="group" aria-label="Common budgets">
+                <label><input type="radio" name="bq" id="bq-1000000" value="1000000">10 lakh</label>
+                <label><input type="radio" name="bq" id="bq-1500000" value="1500000">15 lakh</label>
+                <label><input type="radio" name="bq" id="bq-2000000" value="2000000">20 lakh</label>
+                <label><input type="radio" name="bq" id="bq-2500000" value="2500000">25 lakh</label>
+                <label><input type="radio" name="bq" id="bq-3500000" value="3500000">35 lakh</label>
+              </div>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Seats</legend>
+            <div class="seg">
+              <label><input type="radio" name="seats" id="seats-any" value="any">Any</label>
+              <label><input type="radio" name="seats" id="seats-5" value="5">5 or more</label>
+              <label><input type="radio" name="seats" id="seats-7" value="7">Third row</label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="side">
+          <p class="note" id="exampleNote">Example: 40 km a day, a 250 km day once a month, charging at home, up to ₹20 lakh. Change anything.</p>
+          <div id="answer" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="list">
+        <h2 id="listTitle">Electric cars in your budget</h2>
+        <p class="note" id="listNote"></p>
+        <div class="key" aria-hidden="true"><span><i class="r"></i>Real-world range</span><span><i class="c"></i>Claimed range</span></div>
+        <ol class="rank" id="rankList"></ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap how">
+      <h2>How it works</h2>
+      <ol>
+        <li>Real-world range comes from Autocar India's range tests, which drive each car on fixed city and highway loops. The tested km per kWh is applied to each battery size; where CarDekho also tested a car and got less, the lower figure is used.</li>
+        <li id="estRule"></li>
+        <li>The tool plans like a careful owner: everyday driving between 90% and 20% charge; long days starting full and arriving with 15% left; fast-charging stops from 15% to 80%.</li>
+        <li>On a long day the car mostly runs on the highway, which costs range: Autocar India's Windsor test went 289 km on the highway against 308 km overall, so the tool uses 94% of the overall figure.</li>
+        <li>The pick is the cheapest car that does your long day with the fewest stops. Heat, a full load, hills and fast driving all cut range further.</li>
+      </ol>
+      <p class="note" id="pricesNote"></p>
+    </div>
+  </section>
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="note" id="asof" style="margin-top:8px"></p>
+      <ul id="srcList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Independent tool, not affiliated with any carmaker or site named here. Range depends on how and where you drive; take a long test drive on your own route before you buy.</p>
+  </div>
+</footer>
+<div id="sticky" aria-hidden="true"><span id="stickyText"></span><a href="#answer">See why</a></div>
+
+<script type="application/json" id="data">{"meta":{"as_of":"2026-12-15","median_ratio":0.727,"est_ratio":0.658,"tested_ratio_range":[0.6,0.93],"highway":0.94,"plan":{"daily_from":0.9,"daily_to":0.2,"trip_from":1.0,"trip_to":0.15,"fast_from":0.15,"fast_to":0.8},"prices":"On-road prices in New Delhi from CarDekho on 15 Dec 2026, the cheapest version for each battery size.","sources":[{"name":"Autocar India, every mass-market EV real-world range tested (28 Apr 2026)","url":"https://www.autocarindia.com/auto-features/real-world-range-tested-evs-under-rs-25-lakh-434105","used_for":"tested range for 15 models"},{"name":"Autocar India, MG Windsor vs Tata Nexon EV real-world range","url":"https://www.autocarindia.com/auto-features/mg-windsor-vs-tata-nexon-ev-real-world-range-comparison-437890","used_for":"city and highway range (highway is 94% of the overall figure for the Windsor)"},{"name":"Autocar India, Tata Punch EV real-world range test","url":"https://www.autocarindia.com/auto-features/tata-punch-ev-price-punch-ev-lr-range-real-world-range-test-431307","used_for":"Punch EV tested range"},{"name":"CarDekho, MG Windsor EV vs Tata Punch EV real-world range","url":"https://www.cardekho.com/india-car-news/mg-windsor-ev-vs-tata-punch-ev-real-world-range-comparison-34147.htm","used_for":"second test for the Windsor and Punch EV"},{"name":"CarDekho, Mahindra BE 6 vs XEV 9e real-world range","url":"https://www.cardekho.com/india-car-news/mahindra-be-6-vs-xev-9e-real-world-range-compared-34842.htm","used_for":"second test for the BE 6"},{"name":"CarDekho model pages","url":"https://www.cardekho.com/mg/windsor-ev","used_for":"on-road prices in New Delhi, battery sizes and claimed ranges"}]},"models":[{"n":"Tata Tiago EV","seats":5,"note":"","tests":[["Autocar India",24,275,187]],"v":[["Smart 19 Medium Range",19.2,226,150,734153],["Pure Plus 24 Long Range",24.0,285,187,1018522]]},{"n":"Tata Tigor EV","seats":5,"note":"","tests":[["Autocar India",26,315,190]],"v":[["XE",26.0,315,190,1355280]]},{"n":"MG Comet EV","seats":4,"note":"","tests":[["Autocar India",17.3,230,193]],"v":[["Executive",17.3,230,193,870947]]},{"n":"Citroen e-C3 X","seats":5,"note":"Tested on the earlier eC3 (246 km claimed); the e-C3 X claims 330 km on the same battery.","tests":[["Autocar India",29.2,246,228]],"v":[["Live",29.2,330,228,1273617]]},{"n":"MG Windsor EV","seats":5,"note":"","tests":[["Autocar India",38,332,308],["CarDekho",38,332,260.2]],"v":[["Excite",38.0,332,260,1621932],["Exclusive Pro",52.9,449,362,1960679]]},{"n":"MG ZS EV","seats":5,"note":"","tests":[["Autocar India",50.3,461,339]],"v":[["Executive",50.3,461,339,1943014]]},{"n":"Tata Punch EV","seats":5,"note":"Tested on the earlier 35 kWh Punch EV.","tests":[["Autocar India",35,365,229],["CarDekho",35,365,258.6]],"v":[["Smart 30",30.0,275,196,1053649],["Smart Plus 40",40.0,355,262,1210147]]},{"n":"Tata Nexon EV","seats":5,"note":"","tests":[["Autocar India",45,489,350]],"v":[["Creative Plus MR",30.0,275,233,1370040],["Creative 45",45.0,489,350,1575565]]},{"n":"Kia Carens Clavis EV","seats":7,"note":"","tests":[["Autocar India",51.4,490,364]],"v":[["HTK Plus",42.0,404,297,1964238],["HTX E ER 6Str",51.4,490,364,2348446]]},{"n":"Tata Curvv EV","seats":5,"note":"","tests":[["Autocar India",55,502,365]],"v":[["Accomplished X 55",55.0,502,365,1823610]]},{"n":"Tata Harrier EV","seats":5,"note":"Tested with all-wheel drive; rear-drive versions should go a little further.","tests":[["Autocar India",75,622,401]],"v":[["Adventure 65",65.0,538,348,2351964],["Fearless Plus 75 ACFC",75.0,627,401,2787683]]},{"n":"Hyundai Creta Electric","seats":5,"note":"","tests":[["Autocar India",51.4,473,432]],"v":[["Executive",42.0,420,353,1940988],["Executive (O) LR",51.4,510,432,2149309]]},{"n":"Mahindra BE 6 SPORTEQ","seats":5,"note":"Tested as the BE 6, before the SPORTEQ name.","tests":[["Autocar India",79,682,449],["CarDekho",79,683,506]],"v":[["One 59kWh",59.0,573,335,2049496],["Three 70kWh",70.0,652,398,2433425],["FE 79kWh",79.0,708,449,2590546]]},{"n":"Mahindra XEV 9S","seats":7,"note":"","tests":[["Autocar India",79,679,478]],"v":[["Pack One Above 59kWh 7-Seater",59.0,521,357,2236489],["Pack One Above 79kWh 7-Seater",79.0,679,478,2463001]]},{"n":"VinFast VF7","seats":5,"note":"Tested with all-wheel drive.","tests":[["Autocar India",70.8,510,391]],"v":[["Earth",59.6,438,329,2431699],["Wind",70.0,532,387,2753283]]},{"n":"VinFast VF6","seats":5,"note":"","tests":[],"v":[["Earth",59.6,468,308,1929229]]},{"n":"Maruti e Vitara","seats":5,"note":"","tests":[],"v":[["Delta",49.0,440,290,1708575],["Zeta",61.0,543,357,1891585]]},{"n":"Tata Sierra EV","seats":5,"note":"","tests":[],"v":[["Pure 63 RWD",63.0,566,372,1990933],["Adventure 75 RWD",75.0,665,438,2364292]]},{"n":"Kia Syros EV","seats":5,"note":"","tests":[],"v":[["HTK",42.0,443,291,1427158],["HTK Plus ER",51.4,526,346,1793178]]},{"n":"Mahindra XUV 3XO EV","seats":5,"note":"","tests":[],"v":[["AX5",39.4,456,300,1503645]]},{"n":"BYD Atto 3","seats":5,"note":"","tests":[],"v":[["Dynamic",49.9,468,308,2659553],["Premium",60.5,521,343,3220687]]},{"n":"BYD eMAX 7","seats":7,"note":"","tests":[],"v":[["Premium 6-Seater",55.4,420,276,2859296],["Comfort 6-Seater",71.8,485,319,2951925]]},{"n":"Honda Alpha","seats":5,"note":"","tests":[],"v":[["Core",51.3,502,330,2001391]]}]}</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const lakh = n => '₹' + (Math.round(n / 1e3) / 100).toFixed(2) + ' lakh';
+  const lakhShort = n => '₹' + (+(n / 1e5).toFixed(2)).toString() + ' lakh';
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const money = n => n >= 1e5 ? lakh(n) : inr(Math.round(n / 100) * 100);
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: fine */ } }
+  };
+
+  const D = JSON.parse($('#data').textContent);
+  const M = D.meta, PL = M.plan;
+  const KEY = 'ev-fit:inputs';
+  const DEF = {daily: 40, long: 250, charge: 'home', budget: 2000000, seats: 'any'};
+  const SCALE = 700; // km, so bars compare across cars
+  const ROWS = D.models.flatMap(m => m.v.map(o => ({m, ver: o[0], kwh: o[1], claimed: o[2], real: o[3], price: o[4]})));
+
+  /* ---------- pure logic ---------- */
+  function assess(r, s) {
+    const R = r.real, H = R * M.highway;
+    const daily = s.daily;
+    const window = s.charge === 'home' ? R * (PL.daily_from - PL.daily_to) : R * (PL.fast_to - PL.fast_from);
+    const ok = daily <= R * (PL.trip_from - PL.trip_to);         // the day fits on one full charge
+    const tight = ok && daily > window;
+    const every = ok ? Math.max(1, Math.floor(window / Math.max(daily, 1))) : 0;
+    const first = H * (PL.trip_from - PL.trip_to), leg = H * (PL.fast_to - PL.fast_from);
+    const stops = s.long <= first ? 0 : Math.ceil((s.long - first) / leg);
+    return {r, ok, tight, every, stops};
+  }
+
+  function plan(s) {
+    const seatOk = r => s.seats === 'any' || (s.seats === '7' ? r.m.seats >= 6 : r.m.seats >= 5);
+    const pool = ROWS.filter(seatOk);
+    const inBudget = pool.filter(r => r.price <= s.budget).map(r => assess(r, s));
+    const order = (a, b) => (b.ok - a.ok) || (a.stops - b.stops) || (a.r.price - b.r.price);
+    inBudget.sort(order);
+    const pick = inBudget.find(a => a.ok) || null;
+    // one more stop on long days, same seating or more, for less money
+    const cheaper = pick ? inBudget.filter(a => a.ok && a.stops === pick.stops + 1 && a.r.price < pick.r.price && a.r.m.seats >= Math.min(pick.r.m.seats, 5)).sort((a, b) => a.r.price - b.r.price)[0] : null;
+    const cheapestAny = pool.slice().sort((a, b) => a.price - b.price)[0];
+    const longest = inBudget.slice().sort((a, b) => b.r.real - a.r.real)[0];
+    return {inBudget, pick, cheaper, cheapestAny, longest};
+  }
+
+  /* ---------- rendering ---------- */
+  const S = Object.assign({}, DEF, store.get(KEY, {}));
+  const isExample = () => Object.keys(DEF).every(k => S[k] === DEF[k]);
+  const seatWord = () => S.seats === '7' ? ' with a third row' : '';
+  const carName = r => `${r.m.n}${r.m.v.length > 1 ? ` ${r.kwh} kWh` : ''}`;
+  const stopsText = n => n === 0 ? 'No stop' : `${n} stop${n === 1 ? '' : 's'}`;
+  const everyText = a => a.tight ? 'Every night' : a.every === 1 ? 'Every day' : `Every ${a.every} days`;
+  const tested = r => !r.m.tests.length ? 'estimate, not yet tested' : r.m.tests.length > 1 ? 'two tests, the lower used' : `${r.m.tests[0][0]} test`;
+
+  function syncControls() {
+    const set = (id, v) => { const el = $('#' + id); if (el && document.activeElement !== el) el.value = v; };
+    set('daily', S.daily); set('long', S.long); set('budget', S.budget);
+    for (const n of ['charge', 'seats']) { const el = $(`#${n}-${S[n]}`); if (el) el.checked = true; }
+    document.querySelectorAll('input[name=dq]').forEach(el => { el.checked = +el.value === S.daily; });
+    document.querySelectorAll('input[name=lq]').forEach(el => { el.checked = +el.value === S.long; });
+    document.querySelectorAll('input[name=bq]').forEach(el => { el.checked = +el.value === S.budget; });
+  }
+
+  function answerHTML(P) {
+    const card = (h, w) => `<div class="card"><p class="head" id="headline">${esc(h)}</p><p class="why" id="why">${esc(w)}</p></div>`;
+    if (!(S.daily > 0)) return card('Enter your daily km', 'Add how far you drive on a normal day to see which electric cars fit.');
+    if (!(S.budget > 0)) return card('Enter a budget', 'Add the most you\'ll spend on-road to see which electric cars fit.');
+    if (!P.inBudget.length) {
+      const c = P.cheapestAny;
+      return card(`No EV${seatWord()} within ${lakhShort(S.budget)}`, `The cheapest electric car${seatWord()} on sale is the ${carName(c)} at ${lakh(c.price)} on-road, ${money(c.price - S.budget)} above your budget.`);
+    }
+    if (!P.pick) {
+      const l = P.longest.r;
+      return card('Too far for these EVs', `Even the longest-range electric car within ${lakhShort(S.budget)}, the ${carName(l)}, manages about ${l.real} km in real driving on a full charge, and you drive ${S.daily} km a day.`);
+    }
+    const a = P.pick, r = a.r;
+    const over = a.stops === 0 ? `An EV fits your driving. Cheapest that does it all, within ${lakhShort(S.budget)}:` : `An EV fits, with a charging stop on long days. Best within ${lakhShort(S.budget)}:`;
+    const daily = S.charge === 'home'
+      ? (a.tight ? `At ${S.daily} km a day, charge to full every night` : `At ${S.daily} km a day, charge every ${a.every === 1 ? 'day' : a.every + ' days'}`)
+      : (a.tight ? `At ${S.daily} km a day you'd need a public fast charge every day` : `At ${S.daily} km a day, fast-charge every ${a.every === 1 ? 'day' : a.every + ' days'}`);
+    const long = a.stops === 0 ? `your ${S.long} km day needs no stop` : `your ${S.long} km day needs ${a.stops} fast-charging stop${a.stops === 1 ? '' : 's'}`;
+    const why = `About ${r.real} km in real driving (${r.claimed} km claimed). ${daily}; ${long}.`;
+    const lines = [];
+    if (P.cheaper) {
+      const c = P.cheaper.r;
+      lines.push(`<p class="alt" id="cheaperLine">Accept ${P.cheaper.stops === 1 ? 'one stop' : P.cheaper.stops + ' stops'} on long days and the ${esc(carName(c))} does it for ${esc(lakh(c.price))}, ${esc(money(r.price - c.price))} less.</p>`);
+    }
+    if (!r.m.tests.length) lines.push(`<p class="flag" id="estFlag">Nobody has published a real-world range test of the ${esc(r.m.n)} yet, so its range is a cautious estimate: ${Math.round(M.est_ratio * 100)}% of the claimed figure.</p>`);
+    else if (r.m.note) lines.push(`<p class="small" id="carNote">${esc(r.m.note)}</p>`);
+    if (S.charge === 'public' && a.every <= 3) lines.push(`<p class="flag" id="publicFlag">That's a public fast charge ${a.every === 1 ? 'every day' : `every ${a.every} days`}. Without home or work charging, an EV is hard work at this distance.</p>`);
+    const ver = `${r.ver}, ${r.kwh} kWh · ${r.m.seats} seats`;
+    return `<div class="card" id="verdict">
+      <p class="over">${esc(over)}</p>
+      <p class="head" id="headline">${esc(r.m.n)}</p>
+      <p class="ver" id="pickVer">${esc(ver)}</p>
+      <p class="why" id="why">${esc(why)}</p>
+      <div class="tiles">
+        <div class="t"><span class="k">Real-world range</span><span class="v" id="tReal">${r.real} km</span><span class="s">${r.claimed} km claimed</span></div>
+        <div class="t"><span class="k">${S.charge === 'home' ? 'Charge' : 'Fast-charge'}</span><span class="v" id="tEvery">${esc(everyText(a))}</span><span class="s">at ${S.daily} km a day</span></div>
+        <div class="t"><span class="k">Long day</span><span class="v" id="tStops">${esc(stopsText(a.stops))}</span><span class="s">${S.long} km, mostly highway</span></div>
+      </div>
+      <p class="small" id="priceLine">From ${esc(lakh(r.price))} on-road · ${esc(tested(r))}</p>
+      ${lines.join('')}
+    </div>`;
+  }
+
+  function rowHTML(a, i, pick) {
+    const r = a.r;
+    const pc = Math.min(100, r.claimed / SCALE * 100), pr = Math.min(100, r.real / SCALE * 100);
+    const fit = !a.ok ? `<span class="fit no-fit">Can't do ${S.daily} km on a charge</span>`
+      : `<span class="fit">${esc(S.charge === 'home' ? 'Charge' : 'Fast-charge')} ${esc(everyText(a).toLowerCase())} · long day: ${esc(stopsText(a.stops).toLowerCase())}</span>`;
+    return `<li class="${a === pick ? 'top1' : ''}"><span class="no">${i + 1}</span>
+      <div class="nm"><b>${esc(carName(r))}</b><span>${esc(lakh(r.price))}</span></div>
+      <span class="sub">${esc(r.ver)} · ${r.m.seats} seats · ${esc(tested(r))}</span>
+      <div class="bar"><span class="trk" role="img" aria-label="${r.real} km real of ${r.claimed} km claimed"><i class="c" style="width:${pc.toFixed(1)}%"></i><i class="r" style="width:${pr.toFixed(1)}%"></i></span><b>${r.real} of ${r.claimed} km</b></div>
+      ${fit}</li>`;
+  }
+
+  function render() {
+    syncControls();
+    const P = plan(S);
+    $('#answer').innerHTML = answerHTML(P);
+    const n = P.inBudget.length, valid = S.daily > 0 && S.budget > 0;
+    $('#listTitle').textContent = valid ? (n ? `${n} electric car${n === 1 ? '' : 's'}${seatWord()} within ${lakhShort(S.budget)}` : `No electric car${seatWord()} within ${lakhShort(S.budget)}`) : 'Electric cars in your budget';
+    $('#listNote').textContent = n && valid ? 'Best fit first: cars that do your normal day, then fewest stops on your long day, then price. One line per battery size, priced on-road in New Delhi for its cheapest version.' : '';
+    $('#rankList').innerHTML = valid ? P.inBudget.map((a, i) => rowHTML(a, i, P.pick)).join('') : '';
+    $('#stickyText').textContent = valid && P.pick ? `Pick: ${carName(P.pick.r)}` : $('#headline').textContent;
+    $('#exampleNote').hidden = !isExample();
+    store.set(KEY, S);
+  }
+
+  /* ---------- inputs ---------- */
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('input', e => {
+    const t = e.target;
+    const num = (lo, hi) => { const v = +t.value; return t.value === '' || !(v >= lo && v <= hi) ? null : v; };
+    if (t.id === 'daily' || t.id === 'long') { const v = num(0, 5000); if (v === null) return; S[t.id] = v; }
+    else if (t.id === 'budget') { const v = num(0, 1e9); if (v === null) return; S.budget = v; }
+    else if (t.name === 'dq') S.daily = +t.value;
+    else if (t.name === 'lq') S.long = +t.value;
+    else if (t.name === 'bq') S.budget = +t.value;
+    else if (t.name === 'charge' || t.name === 'seats') S[t.name] = t.value;
+    render();
+  });
+  for (const id of ['daily', 'long', 'budget']) $('#' + id).addEventListener('change', () => { $('#' + id).value = S[id]; });
+
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => $('#sticky').classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#answer'));
+  }
+
+  const pct = x => Math.round(x * 100) + '%';
+  $('#estRule').textContent = `Tested cars managed between ${pct(M.tested_ratio_range[0])} and ${pct(M.tested_ratio_range[1])} of their claimed range (${pct(M.median_ratio)} in the middle). Cars nobody has tested yet get ${pct(M.est_ratio)}, the figure only a quarter of tested cars fell below, and are marked as estimates.`;
+  $('#pricesNote').textContent = M.prices;
+  $('#asof').textContent = 'Prices and claimed ranges as of ' + new Date(M.as_of + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) + '. Range tests from Autocar India (April 2026) and CarDekho.';
+  $('#srcList').innerHTML = M.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a> <span class="note">(${esc(s.used_for)})</span></li>`).join('');
+  render();
+}
+</script>
+</body>
+</html>

@@ -167,6 +167,34 @@
     "Count taps on 'Ask the dealer for the build month' as a lead.",
     "Reuse each March for financial-year-end deals."
    ]
+  },
+  {
+   "slug": "ev-fit",
+   "name": "EV Fit",
+   "promise": "Enter your normal day, your longest day, where you can charge and your budget; see the cheapest EV that handles it on tested range, how often you'd charge, how many stops a long day needs, and every EV in budget ranked.",
+   "problem": "Buyers in India weighing an electric car can't tell whether one will cope with their daily driving and long days, because brochures quote claimed ranges that real driving reaches only 60 to 93% of, and the gap differs by car.",
+   "archetype": "Fit check + Ranker",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 4,
+    "reach": 4,
+    "decision": 5,
+    "data": 4,
+    "build": 4,
+    "money": 4
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/G9eBAaZHxxiBxAzFAyug4m",
+   "artifact_slug": "7aadf0ac-4398-43fa-b6bd-43b870341c96",
+   "built": "2026-12-15",
+   "updated": "2026-12-15",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Add range tests for the e Vitara, Sierra EV and Syros EV as they appear.",
+    "Fast-charging time per car for the long-day stops.",
+    "Link to Fuel Payback for EV vs petrol running cost.",
+    "Count taps on 'Book a test drive' for the pick."
+   ]
   }
  ]
 }

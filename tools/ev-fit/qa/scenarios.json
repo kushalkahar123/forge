@@ -1,0 +1,98 @@
+[
+  {
+    "name": "Example: 40 km a day, a 250 km day, home charging, ₹20 lakh",
+    "viewport": "phone",
+    "steps": [],
+    "expect": [
+      {"sel": "#headline", "text": "Tata Nexon EV"},
+      {"sel": "#tReal", "text": "350 km"},
+      {"sel": "#tEvery", "text": "Every 6 days"},
+      {"sel": "#tStops", "text": "No stop"},
+      {"sel": "#cheaperLine", "contains": "Tata Tiago EV 24 kWh does it for ₹10.19 lakh, ₹5.57 lakh less"},
+      {"sel": "#listTitle", "text": "22 electric cars within ₹20 lakh"},
+      {"sel": "#rankList li", "count": 22},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "A 600 km day: the best car needs two stops",
+    "viewport": "pane",
+    "steps": [{"check": "#lq-600"}],
+    "expect": [
+      {"sel": "#headline", "text": "Mahindra XUV 3XO EV"},
+      {"sel": "#tStops", "text": "2 stops"},
+      {"sel": "#estFlag", "contains": "cautious estimate: 66% of the claimed figure"},
+      {"sel": "#cheaperLine", "contains": "Tata Punch EV 40 kWh"},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "₹10 lakh: one stop in a Comet",
+    "viewport": "phone",
+    "steps": [{"check": "#bq-1000000"}],
+    "expect": [
+      {"sel": "#headline", "text": "MG Comet EV"},
+      {"sel": "#tStops", "text": "1 stop"},
+      {"sel": "#listTitle", "text": "2 electric cars within ₹10 lakh"},
+      {"sel": "#cheaperLine", "contains": "Accept 2 stops on long days and the Tata Tiago EV 19.2 kWh does it for ₹7.34 lakh"}
+    ]
+  },
+  {
+    "name": "Third row within ₹25 lakh",
+    "viewport": "desktop",
+    "steps": [{"check": "#bq-2500000"}, {"check": "#seats-7"}],
+    "expect": [
+      {"sel": "#headline", "text": "Mahindra XEV 9S"},
+      {"sel": "#tReal", "text": "357 km"},
+      {"sel": "#listTitle", "text": "4 electric cars with a third row within ₹25 lakh"},
+      {"sel": "#cheaperLine", "contains": "Kia Carens Clavis EV 42 kWh does it for ₹19.64 lakh"}
+    ]
+  },
+  {
+    "name": "Public chargers only, 100 km a day",
+    "viewport": "phone",
+    "steps": [{"check": "#charge-public"}, {"check": "#dq-100"}],
+    "expect": [
+      {"sel": "#headline", "text": "Tata Nexon EV"},
+      {"sel": "#tEvery", "text": "Every 2 days"},
+      {"sel": "#publicFlag", "contains": "an EV is hard work at this distance"}
+    ]
+  },
+  {
+    "name": "150 km a day on ₹10 lakh",
+    "viewport": "phone",
+    "steps": [{"check": "#bq-1000000"}, {"check": "#dq-150"}],
+    "expect": [
+      {"sel": "#headline", "text": "MG Comet EV"},
+      {"sel": "#tEvery", "text": "Every night"},
+      {"sel": "#rankList", "contains": "Can't do 150 km on a charge"}
+    ]
+  },
+  {
+    "name": "400 km a day: too far",
+    "viewport": "pane",
+    "steps": [{"check": "#bq-1000000"}, {"fill": ["#daily", "400"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Too far for these EVs"},
+      {"sel": "#why", "contains": "the MG Comet EV, manages about 193 km"}
+    ]
+  },
+  {
+    "name": "No third-row EV within ₹10 lakh",
+    "viewport": "phone",
+    "steps": [{"check": "#bq-1000000"}, {"check": "#seats-7"}],
+    "expect": [
+      {"sel": "#headline", "text": "No EV with a third row within ₹10 lakh"},
+      {"sel": "#why", "contains": "Kia Carens Clavis EV 42 kWh at ₹19.64 lakh"},
+      {"sel": "#rankList li", "count": 0}
+    ]
+  },
+  {
+    "name": "No daily km yet",
+    "viewport": "phone",
+    "steps": [{"fill": ["#daily", "0"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Enter your daily km"}
+    ]
+  }
+]
