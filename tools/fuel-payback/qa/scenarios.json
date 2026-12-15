@@ -1,0 +1,87 @@
+[
+  {
+    "name": "Example: Nexon Smart Plus manual, 1,000 km a month, 5 years",
+    "viewport": "phone",
+    "steps": [],
+    "expect": [
+      {"sel": "#headline", "text": "CNG saves ₹59,100"},
+      {"sel": "#why", "contains": "The Nexon Smart Plus CNG costs ₹1.19 lakh more than the Nexon Smart Plus petrol and pays that back in 3 years 4 months."},
+      {"sel": "#tBreak", "contains": "700 km"},
+      {"sel": ".opt", "count": 4},
+      {"sel": ".opt[data-fuel=C] .nums", "contains": "Cheapest"},
+      {"sel": ".opt[data-fuel=E] .pb", "contains": "after you sell"},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Highway commuter: 2,500 km a month, electric wins",
+    "viewport": "pane",
+    "steps": [{"check": "#kmq-2500"}],
+    "expect": [
+      {"sel": "#headline", "text": "Electric saves ₹5.70 lakh"},
+      {"sel": "#tPay", "text": "2 years 1 month"},
+      {"sel": "#why", "contains": "Nexon EV Creative Plus MR"},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "City runabout: Swift at 500 km a month, petrol stays cheapest",
+    "viewport": "phone",
+    "steps": [{"select": ["#car", "swift"]}, {"check": "#kmq-500"}],
+    "expect": [
+      {"sel": "#headline", "text": "Petrol is cheapest"},
+      {"sel": "#why", "contains": "It needs 900 km a month to pay that back within 5 years."},
+      {"sel": "#tPay", "text": "9 years"},
+      {"sel": ".opt", "count": 2}
+    ]
+  },
+  {
+    "name": "Hybrid buyer: Grand Vitara automatic, 1,500 km a month, 7 years",
+    "viewport": "desktop",
+    "steps": [{"select": ["#car", "grandvitara"]}, {"check": "#gear-A"}, {"check": "#kmq-1500"}, {"check": "#yrs-7"}],
+    "expect": [
+      {"sel": "#headline", "text": "Petrol is cheapest"},
+      {"sel": "#why", "contains": "Grand Vitara Delta Plus Hybrid CVT costs ₹3.67 lakh more"},
+      {"sel": ".opt[data-fuel=C]", "contains": "No CNG version with an automatic gearbox."},
+      {"sel": "#ladderTitle", "text": "Cost over 7 years"},
+      {"sel": "#tBreak", "contains": "2,500 km"}
+    ]
+  },
+  {
+    "name": "Only fast chargers nearby: CNG beats electric at 2,500 km",
+    "viewport": "pane",
+    "steps": [{"check": "#kmq-2500"}, {"click": "#costs summary"}, {"check": "#ep-3"}],
+    "expect": [
+      {"sel": "#headline", "contains": "CNG saves"},
+      {"sel": ".opt[data-fuel=E] .nums", "contains": "₹8,800 a month"},
+      {"sel": ".opt[data-fuel=E] .nums", "notContains": "Cheapest"}
+    ]
+  },
+  {
+    "name": "CNG at ₹120 a kg: pays back only after you sell",
+    "viewport": "phone",
+    "steps": [{"click": "#costs summary"}, {"fill": ["#pC", "120"]}],
+    "expect": [
+      {"sel": ".opt[data-fuel=C] .pb", "contains": "after you sell"},
+      {"sel": "#headline", "text": "Petrol is cheapest"}
+    ]
+  },
+  {
+    "name": "Picking a different EV version updates its row",
+    "viewport": "desktop",
+    "steps": [{"select": ["#pick-E", "Creative 45"]}],
+    "expect": [
+      {"sel": ".opt[data-fuel=E] .nums", "contains": "45 kWh, 489 km claimed"},
+      {"sel": "#pick-E", "visible": true}
+    ]
+  },
+  {
+    "name": "Brezza automatic: only the petrol has one",
+    "viewport": "phone",
+    "steps": [{"select": ["#car", "brezza"]}, {"check": "#gear-A"}],
+    "expect": [
+      {"sel": "#headline", "contains": "Only the petrol comes with an automatic"},
+      {"sel": ".opt[data-fuel=C]", "contains": "No CNG version"}
+    ]
+  }
+]

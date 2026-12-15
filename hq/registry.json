@@ -1,25 +1,60 @@
 {
-  "tools": [
-    {
-      "slug": "right-variant",
-      "name": "Right Variant",
-      "promise": "Tell it your fuel, gearbox, budget and must-haves; get the one Creta variant to buy, what you skip, and the next step up worth paying for.",
-      "problem": "Buyers who have settled on the Hyundai Creta can't tell which of its 38 variants is the cheapest one with the features they want, so they overpay for a higher trim or miss a feature.",
-      "archetype": "Finder + Comparator",
-      "verdict": "BUILD",
-      "scores": {"pain": 4, "reach": 5, "decision": 5, "data": 3, "build": 4, "money": 3},
-      "status": "Live",
-      "url": "https://claude.ai/artifact/AFzSJb5PMWTnFxnGuCKw97",
-      "artifact_slug": "4afa0e9c-6da4-447a-8d52-f6638fc6dfae",
-      "built": "2026-12-15",
-      "updated": "2026-12-15",
-      "data_as_of": "2026-12-15",
-      "next": [
-        "Share the link in two buyer communities and note which must-haves people pick.",
-        "Add a 'Get the on-road quote' button that only counts taps, to test the money hook.",
-        "Add the next two models by search interest (same page, new data file).",
-        "City on-road prices (Mumbai, Bengaluru, Pune, Hyderabad, Chennai)."
-      ]
-    }
-  ]
+ "tools": [
+  {
+   "slug": "right-variant",
+   "name": "Right Variant",
+   "promise": "Tell it your fuel, gearbox, budget and must-haves; get the one Creta variant to buy, what you skip, and the next step up worth paying for.",
+   "problem": "Buyers who have settled on the Hyundai Creta can't tell which of its 38 variants is the cheapest one with the features they want, so they overpay for a higher trim or miss a feature.",
+   "archetype": "Finder + Comparator",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 4,
+    "reach": 5,
+    "decision": 5,
+    "data": 3,
+    "build": 4,
+    "money": 3
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/AFzSJb5PMWTnFxnGuCKw97",
+   "artifact_slug": "4afa0e9c-6da4-447a-8d52-f6638fc6dfae",
+   "built": "2026-12-15",
+   "updated": "2026-12-15",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Share the link in two buyer communities and note which must-haves people pick.",
+    "Add a 'Get the on-road quote' button that only counts taps, to test the money hook.",
+    "Add the next two models by search interest (same page, new data file).",
+    "City on-road prices (Mumbai, Bengaluru, Pune, Hyderabad, Chennai)."
+   ]
+  },
+  {
+   "slug": "fuel-payback",
+   "name": "Fuel Payback",
+   "promise": "Pick a car and your monthly km; see which fuel version costs least over the years you keep it, when the extra pays back, and the km a month it needs.",
+   "problem": "Buyers can't tell whether the CNG, diesel, hybrid or electric version of a car earns back its higher price at the distance they actually drive.",
+   "archetype": "Calculator + Comparator",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 4,
+    "reach": 5,
+    "decision": 5,
+    "data": 4,
+    "build": 4,
+    "money": 3
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN",
+   "artifact_slug": "bc096eab-276d-402e-b5cb-04df73c5b7a1",
+   "built": "2026-12-15",
+   "updated": "2026-12-15",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Add a 'Get on-road quotes for this version' tap counter to test the lead hook.",
+    "City presets for fuel and on-road prices (Mumbai, Bengaluru, Pune, Hyderabad).",
+    "Optional servicing and resale line per fuel, off by default.",
+    "More EV pairs: XUV 3XO EV, Curvv and Curvv EV, Windsor vs Hector."
+   ]
+  }
+ ]
 }
