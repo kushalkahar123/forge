@@ -1,0 +1,11 @@
+# QA output, re-created by qa.cjs
+**/qa/*.png
+**/qa/report.json
+
+# Raw page downloads used to rebuild a tool's data
+raw/
+
+__pycache__/
+*.pyc
+node_modules/
+.DS_Store

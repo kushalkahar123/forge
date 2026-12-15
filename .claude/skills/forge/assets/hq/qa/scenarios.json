@@ -1,0 +1,108 @@
+[
+  {
+    "name": "Seeded inbox: newest first, forged idea links to its tool, counts add up",
+    "viewport": "desktop",
+    "expect": [
+      {"sel": "#ideas li", "count": 3},
+      {"sel": "#ideas li:first-child .text", "text": "finding the right variant of the car"},
+      {"sel": "#ideas li[data-id=\"f1\"] .meta", "contains": "Forged into Right Variant"},
+      {"sel": "#ideas li[data-id=\"f1\"] .meta a", "count": 1},
+      {"sel": "#ideas li[data-id=\"a2\"] .pill", "text": "Parked"},
+      {"sel": "#ideaCount", "text": "1 new idea"},
+      {"sel": "#summary", "contains": "1 live tool · 1 idea waiting · last change 15 Dec 2026"},
+      {"sel": "#toolList .tool", "count": 1},
+      {"sel": "#toolList .tool .facts", "contains": "BUILD, 24/30"}
+    ]
+  },
+  {
+    "name": "Save a new idea",
+    "viewport": "phone",
+    "steps": [
+      {"fill": ["#ideaText", "Which electricity tariff saves most with a rooftop solar setup"]},
+      {"click": "#saveIdea"}, {"wait": 200}
+    ],
+    "expect": [
+      {"sel": "#ideas li", "count": 4},
+      {"sel": "#ideas li:first-child .text", "text": "Which electricity tariff saves most with a rooftop solar setup"},
+      {"sel": "#formNote", "contains": "Saved."},
+      {"sel": "#ideaCount", "text": "2 new ideas"}
+    ]
+  },
+  {
+    "name": "Empty idea is not saved",
+    "viewport": "phone",
+    "steps": [{"click": "#saveIdea"}, {"wait": 150}],
+    "expect": [
+      {"sel": "#ideas li", "count": 3},
+      {"sel": "#formNote", "contains": "Write the idea first"}
+    ]
+  },
+  {
+    "name": "Park, then bring back",
+    "viewport": "pane",
+    "steps": [
+      {"click": "#ideas li[data-id=\"a1\"] button[data-act=park]"}, {"wait": 150},
+      {"click": "#ideas li[data-id=\"a2\"] button[data-act=unpark]"}, {"wait": 150}
+    ],
+    "expect": [
+      {"sel": "#ideas li[data-id=\"a1\"] .pill", "text": "Parked"},
+      {"sel": "#ideas li[data-id=\"a2\"] .pill", "text": "New"},
+      {"sel": "#ideaCount", "text": "1 new idea"}
+    ]
+  },
+  {
+    "name": "Delete needs a second tap",
+    "viewport": "phone",
+    "steps": [
+      {"click": "#ideas li[data-id=\"a2\"] button[data-act=delete]"}, {"wait": 100}
+    ],
+    "expect": [
+      {"sel": "#ideas li[data-id=\"a2\"] button[data-act=delete]", "text": "Tap again to delete"},
+      {"sel": "#ideas li", "count": 3}
+    ]
+  },
+  {
+    "name": "Second tap deletes",
+    "viewport": "phone",
+    "steps": [
+      {"click": "#ideas li[data-id=\"a2\"] button[data-act=delete]"}, {"wait": 100},
+      {"click": "#ideas li[data-id=\"a2\"] button[data-act=delete]"}, {"wait": 200}
+    ],
+    "expect": [
+      {"sel": "#ideas li", "count": 2},
+      {"sel": "#ideas li[data-id=\"a2\"]", "count": 0}
+    ]
+  },
+  {
+    "name": "Brief opens from the tool card",
+    "viewport": "desktop",
+    "steps": [{"click": "#toolList .tool button[data-act=brief]"}, {"wait": 300}],
+    "expect": [
+      {"sel": "#toolList pre.brief", "visible": true},
+      {"sel": "#toolList pre.brief", "contains": "Right Variant: Forge brief"},
+      {"sel": "#toolList .tool button[data-act=brief]", "text": "Hide the brief"}
+    ]
+  },
+  {
+    "name": "Signed out: inbox explains itself, tools still show",
+    "viewport": "phone",
+    "init": "window.FORGE_MOCK_OFF = true;",
+    "expect": [
+      {"sel": "#ideaForm", "visible": false},
+      {"sel": "#ideaState", "contains": "signed in to Claude"},
+      {"sel": "#toolList .tool", "count": 1},
+      {"sel": "#summary", "text": "1 live tool · last change 15 Dec 2026"}
+    ]
+  },
+  {
+    "name": "Read-only viewer: a refused write locks the inbox",
+    "viewport": "phone",
+    "init": "window.FORGE_MOCK_FAIL = 'invalid_argument';",
+    "steps": [{"fill": ["#ideaText", "test idea"]}, {"click": "#saveIdea"}, {"wait": 150}],
+    "expect": [
+      {"sel": "#formNote", "contains": "read this inbox but not change it"},
+      {"sel": "#ideas button[data-act=park]", "count": 0},
+      {"sel": "#ideas button[data-act=copy]", "count": 3}
+    ]
+  }
+]

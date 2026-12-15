@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge HQ</title>
+<meta name="claude:search" content="Forge HQ is a private control room for a personal tool-building workflow. An inbox saves raw ideas and problems; each one is later framed into a problem statement, scored, built into a small single-page web tool and published. The page lists every tool with its promise, verdict and scores, status, data date, next steps and full brief, and explains the seven-step pipeline and the phrases that start it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#f4f5f3,#111315);
+  --card:light-dark(#ffffff,#181b1e);
+  --ink:light-dark(#14171b,#ebeef0);
+  --muted:light-dark(#596067,#a2a9af);
+  --line:light-dark(#dcdfdb,#2b3035);
+  --accent:light-dark(#0b7357,#52cf9f);
+  --on-accent:light-dark(#ffffff,#07140f);
+  --live:light-dark(#0b7357,#52cf9f);
+  --draft:light-dark(#5a6168,#a2a9af);
+  --parked:light-dark(#8a5d00,#e6b453);
+  --killed:light-dark(#a3261c,#f08a80);
+  --f-body:"IBM Plex Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(28px,3.6vw,40px);letter-spacing:-.01em}
+h2{font-size:clamp(22px,2.4vw,28px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+ul,ol{margin:0;padding:0}
+code,kbd{font:500 .92em/1.4 var(--f-mono)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(22px,3.6vw,44px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1120px;margin-inline:auto}
+.note{color:var(--muted);font-size:14px}
+[hidden]{display:none!important}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:12px max(5vw,16px);background:var(--card);border-bottom:1px solid var(--line)}
+claude-header .name{font-weight:700;font-size:19px;text-decoration:none;color:inherit}
+claude-header .promise{color:var(--muted);font-size:15px;flex:1 1 220px}
+
+.top{display:grid;gap:6px}
+.top .sum{color:var(--muted)}
+.grid{display:grid;gap:24px;align-items:start;margin-top:22px}
+@media(min-width:960px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr);gap:32px}}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,24px);display:grid;gap:14px}
+.panel>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+
+/* inbox */
+#ideaForm{display:grid;gap:10px}
+#ideaForm label{font-weight:600}
+textarea{width:100%;min-height:96px;resize:vertical;font:16px/1.5 var(--f-body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+textarea:focus{border-color:var(--accent);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 25%,transparent)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:9px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:var(--on-accent);font:600 15px/1.2 var(--f-body);cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--muted)}
+.btn:disabled{opacity:.55;cursor:default}
+.btn.danger[data-armed]{border-color:var(--killed);color:var(--killed)}
+#ideas{list-style:none;display:grid;gap:0}
+.idea{display:grid;gap:8px;padding:14px 0;border-top:1px solid var(--line)}
+.idea .text{white-space:pre-wrap;overflow-wrap:anywhere}
+.idea .meta{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;color:var(--muted);font-size:14px}
+.idea .btn{min-height:40px;padding:7px 12px;font-size:14px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:var(--c,var(--draft))}
+.pill::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.new,.pill.Live,.pill.forged{--c:var(--live)}
+.pill.parked,.pill.Parked{--c:var(--parked)}
+.pill.Killed{--c:var(--killed)}
+.state{color:var(--muted);font-size:15px}
+
+/* tools */
+#toolList{display:grid;gap:16px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,2.4vw,22px);display:grid;gap:12px}
+.tool .head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.tool h3 a{text-decoration-thickness:2px}
+.tool .promise{font-size:17px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px 18px;margin:0}
+.facts div{display:grid;gap:1px}
+.facts dt{color:var(--muted);font-size:13px}
+.facts dd{margin:0;font-weight:600}
+.scores{font-size:14px;color:var(--muted)}
+.scores b{color:var(--ink);font-weight:600}
+.tool details summary{cursor:pointer;font-weight:600;min-height:40px;display:flex;align-items:center}
+.tool .next{padding-left:20px;display:grid;gap:4px}
+pre.brief{margin:6px 0 0;padding:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font:500 13px/1.55 var(--f-mono);max-height:70vh;overflow:auto}
+
+/* how */
+.steps{display:grid;gap:12px;padding-left:22px}
+.steps li::marker{font-weight:700;color:var(--accent)}
+.steps b{font-weight:700}
+.cmds{display:grid;gap:0;margin:0}
+.cmds div{display:grid;gap:2px 20px;padding:12px 0;border-top:1px solid var(--line)}
+@media(min-width:700px){.cmds div{grid-template-columns:minmax(0,300px) minmax(0,1fr)}}
+.cmds dt{font:500 15px/1.4 var(--f-mono);overflow-wrap:anywhere}
+.cmds dd{margin:0;color:var(--muted)}
+footer{color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#top">Forge HQ</a>
+  <span class="promise">Every idea, every tool, and what to build next.</span>
+</claude-header>
+
+<main id="top">
+  <section class="band">
+    <div class="wrap">
+      <div class="top">
+        <h1>Your tools and ideas</h1>
+        <p class="sum" id="summary">Loading…</p>
+      </div>
+
+      <div class="grid">
+        <section class="panel" id="inbox" aria-labelledby="inboxTitle">
+          <header><h2 id="inboxTitle">Idea inbox</h2><span class="note" id="ideaCount"></span></header>
+          <form id="ideaForm" autocomplete="off">
+            <label for="ideaText">A raw idea, or a problem you keep running into</label>
+            <textarea id="ideaText" maxlength="2000" placeholder="e.g. I never know which phone plan is cheapest for how much data I actually use" disabled></textarea>
+            <div class="row">
+              <button type="submit" class="btn" id="saveIdea" disabled>Save idea</button>
+              <span class="note" id="formNote" aria-live="polite">Connecting to your inbox…</span>
+            </div>
+          </form>
+          <p class="note">When you're ready, tell Claude <b>forge my next idea</b>. It takes the newest idea here, turns it into a problem statement and builds the tool.</p>
+          <p class="state" id="ideaState" aria-live="polite"></p>
+          <ul id="ideas"></ul>
+        </section>
+
+        <section id="tools" aria-labelledby="toolsTitle">
+          <h2 id="toolsTitle" style="margin-bottom:14px">Tools</h2>
+          <p class="state" id="toolState">Loading the tool list…</p>
+          <div id="toolList"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="how" aria-labelledby="howTitle" style="padding-top:0">
+    <div class="wrap panel">
+      <h2 id="howTitle">How a raw idea becomes a tool</h2>
+      <ol class="steps">
+        <li><b>Frame.</b> Your words become a problem card: who has the problem, when it bites, what they do today and why that fails, and a one-line promise.</li>
+        <li><b>Filter.</b> Six scores out of 5: pain, reach, decision, data, build and money. Build it, reshape it into something smaller, or kill it and get two better angles.</li>
+        <li><b>Design.</b> One question, one answer: the inputs, the logic, the result and the moment it pays off. Three real users become the test cases.</li>
+        <li><b>Source.</b> Real, dated data, checked against a second source. Gaps are marked, never invented.</li>
+        <li><b>Build.</b> One fast page that works on a phone, in light and dark.</li>
+        <li><b>Prove.</b> Automated checks at three screen sizes, plus the three users' scenarios. Nothing ships with a failure.</li>
+        <li><b>Ship.</b> A private link you can share, a brief with a launch kit and a money check, and an entry here.</li>
+      </ol>
+      <h3 style="margin-top:8px">What to say to Claude</h3>
+      <dl class="cmds">
+        <div><dt>/forge &lt;your idea&gt;</dt><dd>The whole pipeline: from raw idea to a live link.</dd></div>
+        <div><dt>forge my next idea</dt><dd>Takes the newest idea from this inbox and marks it forged.</dd></div>
+        <div><dt>frame: &lt;your idea&gt;</dt><dd>Just the problem card and the verdict. Nothing is built.</dd></div>
+        <div><dt>plan: &lt;your idea&gt;</dt><dd>Problem card, verdict and the tool's blueprint, ready to build later.</dd></div>
+        <div><dt>forge these: &lt;idea&gt;; &lt;idea&gt;; &lt;idea&gt;</dt><dd>Scores and ranks several ideas, then builds the best one.</dd></div>
+        <div><dt>update right-variant: &lt;change&gt;</dt><dd>Changes a live tool (new data, a feature, feedback from users) and republishes it at the same link.</dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Private to you unless you share it. Ideas are saved with this page; tools are listed from registry.json and their briefs from the briefs folder.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const https = u => typeof u === 'string' && /^https:\/\//.test(u) ? u : null;
+  const day = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}); };
+  const plural = (n, one, many) => n + ' ' + (n === 1 ? one : many);
+  async function copyText(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      t.remove();
+    }
+    if (btn) { const was = btn.textContent; btn.textContent = ok ? 'Copied' : 'Copy failed'; setTimeout(() => { btn.textContent = was; }, 1600); }
+  }
+
+  // ---------------- tools (registry.json + briefs/<slug>.md) ----------------
+  let TOOLS = [];
+  let toolsLoaded = false;
+  const SCORE = [['pain', 'Pain'], ['reach', 'Reach'], ['decision', 'Decision'], ['data', 'Data'], ['build', 'Build'], ['money', 'Money']];
+
+  function toolCard(t) {
+    const url = https(t.url);
+    const s = t.scores || {};
+    const total = SCORE.reduce((a, [k]) => a + (Number(s[k]) || 0), 0);
+    const scores = SCORE.filter(([k]) => s[k] != null).map(([k, l]) => `${l} <b>${esc(s[k])}</b>`).join(' · ');
+    const next = Array.isArray(t.next) && t.next.length ? `<details><summary>Next (${t.next.length})</summary><ul class="next">${t.next.map(n => `<li>${esc(n)}</li>`).join('')}</ul></details>` : '';
+    const slug = /^[a-z0-9-]+$/.test(t.slug || '') ? t.slug : '';
+    return `<article class="tool" data-slug="${esc(slug)}">
+      <div class="head"><h3>${url ? `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(t.name)}</a>` : esc(t.name)}</h3><span class="pill ${esc(t.status)}">${esc(t.status || 'Draft')}</span></div>
+      ${t.promise ? `<p class="promise">${esc(t.promise)}</p>` : ''}
+      ${t.problem ? `<p class="note">${esc(t.problem)}</p>` : ''}
+      <dl class="facts">
+        <div><dt>Verdict</dt><dd>${esc(t.verdict || '–')}${total ? ', ' + total + '/30' : ''}</dd></div>
+        <div><dt>Kind of tool</dt><dd>${esc(t.archetype || '–')}</dd></div>
+        <div><dt>Shipped</dt><dd>${esc(day(t.built) || '–')}</dd></div>
+        <div><dt>Data as of</dt><dd>${esc(day(t.data_as_of) || '–')}</dd></div>
+      </dl>
+      ${scores ? `<p class="scores">${scores}</p>` : ''}
+      ${next}
+      <div class="row">${url ? `<a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open the tool</a>` : ''}${slug ? `<button type="button" class="btn ghost" data-act="brief" aria-expanded="false">Read the brief</button>` : ''}</div>
+      <pre class="brief" hidden></pre>
+    </article>`;
+  }
+
+  function renderTools() {
+    const live = TOOLS.filter(t => t.status === 'Live');
+    $('#toolState').textContent = TOOLS.length ? '' : 'No tools yet. Your first forged idea will appear here.';
+    $('#toolState').hidden = !!TOOLS.length;
+    $('#toolList').innerHTML = TOOLS.map(toolCard).join('');
+    renderSummary();
+    return live;
+  }
+
+  async function loadTools() {
+    try {
+      const r = await fetch('registry.json', {cache: 'no-cache'});
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      TOOLS = (Array.isArray(j.tools) ? j.tools : []).filter(t => t && typeof t === 'object' && t.name);
+      toolsLoaded = true;
+      renderTools();
+      renderIdeas();
+    } catch (e) {
+      $('#toolState').textContent = "Couldn't load the tool list.";
+      renderSummary();
+    }
+  }
+
+  $('#toolList').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act=brief]');
+    if (!b) return;
+    const card = b.closest('.tool');
+    const pre = card.querySelector('pre.brief');
+    const open = pre.hidden;
+    pre.hidden = !open;
+    b.setAttribute('aria-expanded', String(open));
+    b.textContent = open ? 'Hide the brief' : 'Read the brief';
+    if (open && !pre.dataset.loaded) {
+      pre.textContent = 'Loading…';
+      try {
+        const r = await fetch('briefs/' + encodeURIComponent(card.dataset.slug) + '.md', {cache: 'no-cache'});
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        pre.textContent = await r.text();
+        pre.dataset.loaded = '1';
+      } catch (err) { pre.textContent = "Couldn't load this brief."; }
+    }
+  });
+
+  // ---------------- idea inbox (db: ideas/<id> = {text, at, status, tool?}) ----------------
+  let db = null;
+  let ideas = [];
+  let ideasLoaded = false;
+  let readOnly = false;
+  const rows = new Map();
+  const busy = new Set();
+
+  function setFormNote(t) { $('#formNote').textContent = t; }
+  function setState(t) { $('#ideaState').textContent = t; $('#ideaState').hidden = !t; }
+
+  function renderSummary() {
+    const live = TOOLS.filter(t => t.status === 'Live').length;
+    const parts = [];
+    if (toolsLoaded) parts.push(plural(live, 'live tool', 'live tools'));
+    if (ideasLoaded) parts.push(plural(ideas.filter(i => i.status === 'new').length, 'idea waiting', 'ideas waiting'));
+    const last = TOOLS.map(t => t.updated || t.built).filter(Boolean).sort().pop();
+    if (last) parts.push('last change ' + day(last));
+    $('#summary').textContent = parts.length ? parts.join(' · ') : 'Loading…';
+  }
+
+  function rowFor(id) {
+    let li = rows.get(id);
+    if (!li) {
+      li = document.createElement('li');
+      li.className = 'idea';
+      li.dataset.id = id;
+      li.innerHTML = '<p class="text"></p><div class="meta"></div><div class="row actions"></div>';
+      rows.set(id, li);
+    }
+    return li;
+  }
+
+  function patchRow(li, d) {
+    const text = String(d.text || '');
+    const status = ['new', 'forged', 'parked'].includes(d.status) ? d.status : 'new';
+    const tool = d.tool ? TOOLS.find(t => t.slug === d.tool) : null;
+    const textEl = li.querySelector('.text');
+    if (textEl.textContent !== text) textEl.textContent = text;
+    const label = status === 'forged' ? 'Forged' : status === 'parked' ? 'Parked' : 'New';
+    const toolBit = status === 'forged' && d.tool ? ' into ' + (tool && https(tool.url) ? `<a href="${esc(tool.url)}" target="_blank" rel="noopener">${esc(tool.name)}</a>` : esc(tool ? tool.name : d.tool)) : '';
+    const meta = `<span class="pill ${status}">${label}</span>${toolBit ? `<span>${toolBit}</span>` : ''}<span>${esc(day(d.at))}</span>`;
+    const metaEl = li.querySelector('.meta');
+    if (metaEl.innerHTML !== meta) metaEl.innerHTML = meta;
+    const acts = li.querySelector('.actions');
+    const key = status + '|' + readOnly;
+    if (acts.dataset.key !== key) {
+      acts.dataset.key = key;
+      const btns = [`<button type="button" class="btn ghost" data-act="copy">Copy for Claude</button>`];
+      if (!readOnly && status === 'new') btns.push(`<button type="button" class="btn ghost" data-act="park">Park</button>`);
+      if (!readOnly && status === 'parked') btns.push(`<button type="button" class="btn ghost" data-act="unpark">Back to new</button>`);
+      if (!readOnly) btns.push(`<button type="button" class="btn ghost danger" data-act="delete">Delete</button>`);
+      acts.innerHTML = btns.join('');
+    }
+    acts.querySelectorAll('button').forEach(b => { if (b.dataset.act !== 'copy') b.disabled = busy.has(li.dataset.id); });
+  }
+
+  function renderIdeas() {
+    const list = $('#ideas');
+    const keep = new Set(ideas.map(i => i.id));
+    for (const [id, li] of rows) if (!keep.has(id)) { li.remove(); rows.delete(id); }
+    ideas.forEach((d, i) => {
+      const li = rowFor(d.id);
+      patchRow(li, d);
+      const at = list.children[i];
+      if (at !== li) list.insertBefore(li, at || null);
+    });
+    const n = ideas.filter(i => i.status === 'new').length;
+    $('#ideaCount').textContent = ideasLoaded ? (n ? plural(n, 'new idea', 'new ideas') : '') : '';
+    if (ideasLoaded) setState(ideas.length ? '' : 'No ideas yet. Write the first one above: a sentence is enough.');
+    renderSummary();
+  }
+
+  async function retry(fn) {
+    try { return await fn(); } catch (e) {
+      if (e && e.code === 'unavailable') { await new Promise(r => setTimeout(r, 400 + Math.random() * 600)); return fn(); }
+      throw e;
+    }
+  }
+
+  function writeError(e) {
+    const c = e && e.code;
+    if (c === 'invalid_argument' || c === 'not_granted') { readOnly = true; $('#ideaText').disabled = true; $('#saveIdea').disabled = true; renderIdeas(); return 'You can read this inbox but not change it.'; }
+    if (c === 'quota_exceeded') return 'The inbox is full. Delete a few old ideas, then try again.';
+    if (c === 'resource_exhausted') return 'Too many changes at once. Wait a moment, then try again.';
+    return "Couldn't save that. Try again in a moment.";
+  }
+
+  function inboxOff() {
+    $('#ideaForm').hidden = true;
+    setFormNote('');
+    setState('The inbox opens on the published page when you are signed in to Claude. You can also give Claude an idea directly: /forge followed by your idea.');
+    $('#ideaCount').textContent = '';
+  }
+
+  async function startInbox() {
+    const waiting = setTimeout(() => { if (!db) setFormNote("Your inbox isn't reachable yet."); }, 10000);
+    let got = null;
+    try { const cl = window.claude; got = cl && typeof cl.use === 'function' ? await cl.use('db') : null; } catch (e) { got = null; }
+    clearTimeout(waiting);
+    if (!got) { inboxOff(); return; }
+    db = got;
+    $('#ideaText').disabled = false;
+    $('#saveIdea').disabled = false;
+    setFormNote('');
+    setState('Loading your ideas…');
+    const slow = setTimeout(() => { if (!ideasLoaded) setState(ideas.length ? 'These may be out of date: your saved ideas can’t be reached right now.' : 'Your saved ideas can’t be reached right now. They will appear when the connection is back.'); }, 10000);
+    db.collection('ideas').orderBy('at', 'desc').limit(300).onSnapshot(snap => {
+      ideas = snap.docs.map(d => Object.assign({id: d.id}, d.data()));
+      if (!snap.metadata.fromCache) { ideasLoaded = true; clearTimeout(slow); }
+      renderIdeas();
+    }, err => {
+      clearTimeout(slow);
+      ideasLoaded = true;
+      setState(err && err.code === 'revoked' ? 'The inbox is no longer connected on this page.' : "Couldn't load your ideas.");
+    });
+  }
+
+  $('#ideaForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const box = $('#ideaText');
+    const text = box.value.trim();
+    if (!db || readOnly) return;
+    if (!text) { setFormNote('Write the idea first: a sentence is enough.'); box.focus(); return; }
+    $('#saveIdea').disabled = true;
+    setFormNote('Saving…');
+    try {
+      await retry(() => db.collection('ideas').add({text: text.slice(0, 2000), at: new Date().toISOString(), status: 'new'}));
+      box.value = '';
+      setFormNote('Saved. Tell Claude “forge my next idea” when you’re ready.');
+    } catch (err) { setFormNote(writeError(err)); }
+    finally { if (!readOnly) $('#saveIdea').disabled = false; }
+  });
+
+  const armed = new Map();
+  $('#ideas').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]');
+    if (!b) return;
+    const li = b.closest('.idea');
+    const id = li.dataset.id;
+    const d = ideas.find(i => i.id === id);
+    if (!d) return;
+    const act = b.dataset.act;
+    if (act === 'copy') return copyText('/forge ' + String(d.text || ''), b);
+    if (!db || readOnly || busy.has(id)) return;
+    if (act === 'delete' && !b.hasAttribute('data-armed')) {
+      b.setAttribute('data-armed', '');
+      b.textContent = 'Tap again to delete';
+      clearTimeout(armed.get(id));
+      armed.set(id, setTimeout(() => { b.removeAttribute('data-armed'); b.textContent = 'Delete'; }, 4000));
+      return;
+    }
+    busy.add(id);
+    patchRow(li, d);
+    try {
+      const ref = db.doc('ideas/' + id);
+      if (act === 'park') await retry(() => ref.update({status: 'parked'}));
+      else if (act === 'unpark') await retry(() => ref.update({status: 'new'}));
+      else if (act === 'delete') { clearTimeout(armed.get(id)); await retry(() => ref.delete()); }
+    } catch (err) { setState(writeError(err)); }
+    finally { busy.delete(id); const cur = ideas.find(i => i.id === id); if (cur && rows.get(id)) patchRow(rows.get(id), cur); }
+  });
+
+  loadTools();
+  startInbox();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TOOL_NAME}}</title>
+<meta name="claude:search" content="{{TWO_TO_FOUR_SENTENCES: what the tool is, what a person does in it, how it looks, other names for it. Under 600 characters.}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- Pick type from the subject. Any Google Font; keep the fallbacks in --f-display and --f-body. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family={{DISPLAY_FONT}}:wght@600;700&family={{BODY_FONT}}:wght@400;500;600&display=swap">
+<style>
+/* Forge tool shell. Replace the colour tokens with the subject's own colours:
+   one dominant field, one support, one sharp accent. Light and dark both. */
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#111214);
+  --ink:light-dark(#121316,#f1f1f3);
+  --muted:light-dark(#5b5e66,#a3a6ae);
+  --line:light-dark(#dfe1e6,#2c2e34);
+  --soft:light-dark(#f3f4f6,#1a1b1f);
+  --field:light-dark(#{{DOMINANT}},#{{DOMINANT_NIGHT}});
+  --on-field:light-dark(#ffffff,#ffffff);
+  --accent:light-dark(#{{ACCENT}},#{{ACCENT_NIGHT}});
+  --on-accent:light-dark(#ffffff,#111214);
+  --good:light-dark(#17703f,#5fd08f);
+  --warn:light-dark(#9a5b00,#f2b25c);
+  --f-display:"{{DISPLAY_FONT_NAME}}",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"{{BODY_FONT_NAME}}",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:12px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.6vw,48px)}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:19px}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.note{color:var(--muted);font-size:14px}
+.example{color:var(--muted);font-size:14px}
+pre,.scroll{overflow-x:auto}
+
+/* header: <claude-header> on claude.ai, a plain row elsewhere */
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:12px max(5vw,16px);background:var(--field);color:var(--on-field)}
+claude-header .name{font:700 20px/1.1 var(--f-display);text-decoration:none;color:inherit}
+claude-header .promise{font-size:15px;opacity:.85;flex:1 1 220px}
+
+/* inputs */
+fieldset{border:0;margin:0;padding:0}
+legend,.label{display:block;font-weight:600;font-size:15px;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label,.chips label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;user-select:none}
+.seg input,.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label:has(input:checked){background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.seg label:has(input:focus-visible),.chips label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+input[type=range]{width:100%;min-height:44px;accent-color:var(--accent)}
+input[type=text],input[type=number],select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-height:44px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:10px 18px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 15px var(--f-body);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+
+/* answer */
+.card{background:var(--soft);border-radius:var(--r);padding:clamp(16px,3vw,28px);display:grid;gap:14px}
+.big{font:700 clamp(28px,4vw,44px)/1 var(--f-display);font-variant-numeric:tabular-nums}
+.ok{color:var(--good)} .miss{color:var(--warn)}
+details>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+
+/* bars: comparisons as HTML rows with a % width */
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:12px;border-radius:0 6px 6px 0;background:var(--field)}
+.bar b{font-variant-numeric:tabular-nums;font-weight:600}
+
+footer{color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#tool">{{TOOL_NAME}}</a>
+  <span class="promise">{{PROMISE_ONE_LINE}}</span>
+</claude-header>
+
+<main>
+  <section class="band" id="tool" aria-label="{{TOOL_NAME}}">
+    <div class="wrap">
+      <!-- The tool is the picture: inputs and the answer, open mid-use on a labelled example. -->
+      <form id="f" autocomplete="off">
+        <!-- inputs with stable ids -->
+      </form>
+      <p class="example" id="exampleNote">Example: {{what the example inputs are}}. Change anything.</p>
+      <div id="answer" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="band" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <!-- method in three lines; a person could check it by hand -->
+    </div>
+  </section>
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="note" id="asof"></p>
+      <ul id="srcList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>{{DISCLAIMER: e.g. Independent tool, not affiliated with any brand named here. Figures can change; confirm before you pay.}}</p>
+  </div>
+</footer>
+
+<script type="application/json" id="data">{{DATA_JSON: fill with scripts/inline_data.py, which writes every < as \u003c}}</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const inr = n => '₹' + Math.round(n).toLocaleString('en-IN');
+  const lakh = n => '₹' + (n / 1e5).toFixed(2).replace(/\.?0+$/, '') + ' lakh';
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: fine */ } }
+  };
+  async function copyText(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      t.remove();
+    }
+    if (btn) { const was = btn.textContent; btn.textContent = ok ? 'Copied' : 'Select and copy manually'; setTimeout(() => { btn.textContent = was; }, 1800); }
+    return ok;
+  }
+
+  const D = JSON.parse($('#data').textContent);
+
+  function renderSources(meta) {
+    $('#asof').textContent = (meta.basis ? meta.basis + '. ' : '') + 'Data as of ' + new Date(meta.as_of + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) + '.';
+    $('#srcList').innerHTML = (meta.sources || []).map(s =>
+      `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a>${s.used_for ? ' <span class="note">(' + esc(s.used_for) + ')</span>' : ''}</li>`).join('');
+  }
+
+  const S = store.get('{{slug}}:inputs', { /* example inputs */ });
+
+  function render() {
+    // read S, compute with small pure functions, write #answer with esc() on every value from data
+    store.set('{{slug}}:inputs', S);
+  }
+
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('input', () => { /* update S from controls */ render(); });
+  renderSources(D.meta || {});
+  render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+[
+  {
+    "name": "Example buyer: petrol automatic, up to 16 lakh, sunroof + rear camera + auto AC + cruise",
+    "viewport": "phone",
+    "steps": [],
+    "expect": [
+      {
+        "sel": "#pickCard .plate .txt",
+        "text": "S(O) IVT"
+      },
+      {
+        "sel": "#pickCard .price .big",
+        "text": "₹15.71 lakh"
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "₹2.98 lakh less than the top King iVT"
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "SX Premium iVT, +₹2.13 lakh"
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "S(O) (1.5 petrol, manual) has all your must-haves for ₹14.26 lakh, ₹1.45 lakh less"
+      },
+      {
+        "sel": "#ladderTitle",
+        "text": "All 7 petrol automatic variants"
+      },
+      {
+        "sel": ".vrow",
+        "count": 7
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": true
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "This is the worked example."
+      }
+    ]
+  },
+  {
+    "name": "Highway buyer: diesel manual, no budget limit, must have ADAS",
+    "viewport": "pane",
+    "steps": [
+      {
+        "check": "#fuel-diesel"
+      },
+      {
+        "check": "#gear-manual"
+      },
+      {
+        "click": "#clearBtn"
+      },
+      {
+        "check": "#m-adas"
+      },
+      {
+        "fill": [
+          "#budget",
+          "21"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#budgetOut",
+        "text": "No limit"
+      },
+      {
+        "sel": "#pickCard .plate .txt",
+        "text": "KING DIESEL"
+      },
+      {
+        "sel": "#pickCard .price .big",
+        "text": "₹18.95 lakh"
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "This is the top trim for this engine and gearbox."
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": false
+      },
+      {
+        "sel": "#pickCard",
+        "notContains": "worked example"
+      }
+    ]
+  },
+  {
+    "name": "First-car buyer: any engine, 12.5 lakh, wants wireless CarPlay",
+    "viewport": "phone",
+    "steps": [
+      {
+        "check": "#fuel-any"
+      },
+      {
+        "check": "#gear-any"
+      },
+      {
+        "click": "#clearBtn"
+      },
+      {
+        "check": "#m-wcarplay"
+      },
+      {
+        "fill": [
+          "#budget",
+          "12.5"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#budgetOut",
+        "text": "Up to ₹12.5 lakh"
+      },
+      {
+        "sel": "#pickCard .plate .txt",
+        "text": "EX"
+      },
+      {
+        "sel": "#pickCard .price .big",
+        "text": "₹12.12 lakh"
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "EX(O), +₹1.08 lakh"
+      },
+      {
+        "sel": "#ladderTitle",
+        "text": "All 26 Creta variants"
+      }
+    ]
+  },
+  {
+    "name": "Impossible ask: manual gearbox with paddle shifters",
+    "viewport": "phone",
+    "steps": [
+      {
+        "check": "#gear-manual"
+      },
+      {
+        "click": "#moreSum"
+      },
+      {
+        "check": "#m-paddles"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#pickCard",
+        "contains": "No exact match"
+      },
+      {
+        "sel": "#pickCard h3",
+        "text": "No petrol manual Creta has paddle shifters."
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "S(O) iVT (1.5 petrol, CVT automatic) at ₹15.71 lakh"
+      },
+      {
+        "sel": "#moreSum",
+        "text": "More features (1 picked)"
+      }
+    ]
+  },
+  {
+    "name": "Stretch: 13 lakh budget but wants a 360° camera",
+    "viewport": "pane",
+    "steps": [
+      {
+        "check": "#gear-any"
+      },
+      {
+        "click": "#clearBtn"
+      },
+      {
+        "check": "#m-cam360"
+      },
+      {
+        "fill": [
+          "#budget",
+          "13"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#pickCard",
+        "contains": "Over budget"
+      },
+      {
+        "sel": "#pickCard .plate .txt",
+        "text": "SX PREMIUM"
+      },
+      {
+        "sel": "#pickCard .price .big",
+        "text": "₹16.39 lakh"
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "₹3.39 lakh over your budget"
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "the nearest is EX at ₹12.12 lakh, without 360° camera"
+      }
+    ]
+  },
+  {
+    "name": "Unclear data is flagged: diesel automatic with ADAS and paddle shifters",
+    "viewport": "phone",
+    "steps": [
+      {
+        "check": "#fuel-diesel"
+      },
+      {
+        "click": "#clearBtn"
+      },
+      {
+        "check": "#m-adas"
+      },
+      {
+        "click": "#moreSum"
+      },
+      {
+        "check": "#m-paddles"
+      },
+      {
+        "fill": [
+          "#budget",
+          "21"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#pickCard h3",
+        "text": "No diesel automatic Creta has level-2 ADAS and paddle shifters together."
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "Possibly King Diesel AT"
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "King iVT (1.5 petrol, CVT automatic) at ₹18.69 lakh"
+      }
+    ]
+  },
+  {
+    "name": "Compare from the ladder: tap SX Premium iVT",
+    "viewport": "desktop",
+    "steps": [
+      {
+        "click": ".vrow[data-id=\"sx-premium-ivt\"]"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#cmp",
+        "contains": "SX Premium iVT costs ₹2.13 lakh more than S(O) iVT."
+      },
+      {
+        "sel": "#cmp",
+        "contains": "Adds: 360° camera, ventilated front seats"
+      },
+      {
+        "sel": ".vrow[data-id=\"sx-premium-ivt\"]",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "name": "Back to the example resets everything",
+    "viewport": "phone",
+    "steps": [
+      {
+        "check": "#fuel-diesel"
+      },
+      {
+        "click": "#clearBtn"
+      },
+      {
+        "fill": [
+          "#budget",
+          "21"
+        ]
+      },
+      {
+        "click": "#exampleBtn"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#pickCard .plate .txt",
+        "text": "S(O) IVT"
+      },
+      {
+        "sel": "#budgetOut",
+        "text": "Up to ₹16 lakh"
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": true
+      }
+    ]
+  }
+]

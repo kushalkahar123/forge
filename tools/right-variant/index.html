@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Right Variant</title>
+<meta name="claude:search" content="Right Variant is a car variant finder for the Hyundai Creta in India. Pick petrol or diesel, manual or automatic, a budget and the features you must have, and it shows the cheapest of the 38 variants with all of them, what you skip and the next variant worth paying for. Below sit a price ladder of every variant and a trim-by-trim guide. Like a car buying guide or variant comparison tool.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1115);
+  --ink:light-dark(#15171a,#eef0f3);
+  --muted:light-dark(#596069,#a3a9b2);
+  --line:light-dark(#dde0e6,#2a2e36);
+  --soft:light-dark(#f2f4f7,#181b21);
+  --plate:light-dark(#1446a0,#3d70d9);
+  --on-plate:#ffffff;
+  --accent:light-dark(#d23f1b,#ff7b52);
+  --on-accent:light-dark(#ffffff,#15171a);
+  --good:light-dark(#16703f,#62d394);
+  --warn:light-dark(#985700,#f2b25c);
+  --f-display:"Barlow Semi Condensed","Arial Narrow",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Barlow",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--f-display);line-height:1.05;margin:0;text-wrap:balance;font-weight:700}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(26px,3vw,34px)}
+h3{font-size:21px}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+ul,ol{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.note{color:var(--muted);font-size:14px}
+.soft{background:var(--soft)}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;padding:12px max(5vw,16px);background:var(--plate);color:var(--on-plate)}
+claude-header .name{font:700 21px/1.1 var(--f-display);text-decoration:none;color:inherit;letter-spacing:.01em}
+claude-header .promise{font-size:15px;opacity:.88;flex:1 1 240px}
+
+.intro{display:grid;gap:8px;margin-bottom:22px}
+.intro .meta{color:var(--muted);font-size:15px}
+.layout{display:grid;gap:22px;align-items:start}
+#answer{order:1}
+#f{order:2}
+@media(min-width:900px){
+  .layout{grid-template-columns:minmax(0,390px) minmax(0,1fr);gap:36px}
+  #f{order:1}
+  #answer{order:2;position:sticky;top:16px}
+}
+
+/* inputs */
+#f{display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:8px}
+legend,.label{font-weight:600;font-size:15px;padding:0;margin-bottom:8px}
+.seg,.chips{display:flex;flex-wrap:wrap;gap:8px}
+.seg label,.chips label{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 15px;border:1px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;font-size:15px;user-select:none;line-height:1.2}
+.seg input,.chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.chips label:has(input:checked){background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:600}
+.seg label:has(input:focus-visible),.chips label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
+.budget{display:grid;gap:4px}
+.budget output{font:700 22px/1.1 var(--f-display)}
+input[type=range]{width:100%;min-height:44px;margin:0;accent-color:var(--plate)}
+.scale{display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+details.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--plate)}
+details.more[open]>summary{margin-bottom:8px}
+.row-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px var(--f-body);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+
+/* answer */
+.card{background:var(--soft);border-radius:16px;padding:clamp(18px,3vw,30px);display:grid;gap:16px}
+.lbl{font-weight:600;color:var(--muted);font-size:15px}
+.plate{display:inline-flex;align-items:stretch;max-width:100%;border:3px solid #15171a;border-radius:10px;background:#ffffff;color:#15171a;box-shadow:0 3px 0 rgba(0,0,0,.18);overflow:hidden;justify-self:start}
+.plate .ind{display:flex;align-items:flex-end;justify-content:center;background:#1446a0;color:#fff;font:700 12px/1 var(--f-body);letter-spacing:.04em;padding:0 7px 7px;min-width:38px}
+.plate .txt{font:700 clamp(28px,5.6vw,46px)/1.02 var(--f-display);padding:10px 16px 9px;text-transform:uppercase;letter-spacing:.02em;overflow-wrap:anywhere}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.big{font:700 clamp(32px,4.6vw,46px)/1 var(--f-display);font-variant-numeric:tabular-nums}
+.spec{color:var(--muted)}
+.ticks{display:flex;flex-wrap:wrap;gap:6px 14px}
+.ticks li{display:flex;gap:6px;align-items:baseline}
+.ticks li::before{content:"✓";color:var(--good);font-weight:700}
+.ticks li.unsure::before{content:"?";color:var(--warn)}
+.save{border-top:1px solid var(--line);padding-top:14px}
+.save b{color:var(--good)}
+.step{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:6px}
+.step h3{font-size:20px}
+.alt{color:var(--ink)}
+.alt b,.warnline b{font-weight:600}
+.warnline{color:var(--warn)}
+.empty{display:grid;gap:12px}
+
+/* ladder */
+#ladder .head{display:grid;gap:6px;margin-bottom:16px}
+.bars{display:grid;gap:4px}
+.vrow{display:grid;grid-template-columns:minmax(0,13.5rem) minmax(0,1fr) 4.6rem;gap:10px;align-items:center;width:100%;min-height:44px;padding:6px 10px;border:1px solid transparent;border-radius:10px;background:transparent;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vrow:hover{background:var(--soft)}
+.vrow .n{display:flex;flex-direction:column;line-height:1.2}
+.vrow .n span{font-weight:600}
+.vrow .n small{color:var(--muted);font-size:13px}
+.vrow i{display:block;height:14px;border-radius:0 7px 7px 0;background:var(--line)}
+.vrow.fit i{background:var(--plate)}
+.vrow.pick{border-color:var(--accent);background:var(--soft)}
+.vrow.pick i{background:var(--accent)}
+.vrow b{font:600 17px var(--f-display);text-align:right;font-variant-numeric:tabular-nums}
+.vrow[aria-expanded=true]{background:var(--soft)}
+.cmp{margin:2px 0 10px;padding:14px 16px;border-left:3px solid var(--plate);background:var(--soft);border-radius:0 10px 10px 0;display:grid;gap:6px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:14px}
+.legend span::before{content:"";display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;background:var(--line)}
+.legend .lf::before{background:var(--plate)}
+.legend .lp::before{background:var(--accent)}
+@media(max-width:600px){.vrow{grid-template-columns:minmax(0,1fr) 4.2rem;row-gap:4px}.vrow i{grid-column:1/-1;grid-row:2}}
+
+/* trims */
+.steps{display:grid;gap:0;counter-reset:t}
+.steps li{display:grid;grid-template-columns:minmax(0,12rem) minmax(0,1fr);gap:6px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.steps h3 small{display:block;font:500 15px var(--f-body);color:var(--muted);margin-top:4px}
+.steps p{max-width:70ch}
+@media(max-width:700px){.steps li{grid-template-columns:minmax(0,1fr)}}
+.std{margin-top:14px;max-width:70ch}
+
+.how{display:grid;gap:14px;max-width:72ch}
+.how li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px}
+.how li b{font:700 22px/1 var(--f-display);color:var(--plate)}
+#srcList{display:grid;gap:8px;margin-top:12px}
+footer{color:var(--muted);font-size:14px;display:grid;gap:6px}
+
+#pickbar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px max(16px,env(safe-area-inset-left,0px)) calc(10px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);font-weight:600;border:0;width:100%;font-family:inherit;font-size:16px;cursor:pointer;text-align:left}
+#pickbar.on{display:flex}
+@media(min-width:900px){#pickbar.on{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<claude-header>
+  <a class="name" href="#tool">Right Variant</a>
+  <span class="promise">The cheapest Creta with everything you actually want.</span>
+</claude-header>
+
+<main>
+  <section class="band" id="tool" aria-label="Variant finder">
+    <div class="wrap">
+      <div class="intro">
+        <h1>Which Creta variant should you buy?</h1>
+        <p class="meta" id="introMeta">38 variants, 7 trims. Prices as of 15 Dec 2026, ex-showroom Delhi.</p>
+      </div>
+      <div class="layout">
+        <form id="f" autocomplete="off" aria-label="What you need">
+          <fieldset>
+            <legend>Fuel</legend>
+            <div class="seg">
+              <label><input type="radio" name="fuel" id="fuel-any" value="any">Any</label>
+              <label><input type="radio" name="fuel" id="fuel-petrol" value="petrol">Petrol</label>
+              <label><input type="radio" name="fuel" id="fuel-diesel" value="diesel">Diesel</label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Gearbox</legend>
+            <div class="seg">
+              <label><input type="radio" name="gear" id="gear-any" value="any">Any</label>
+              <label><input type="radio" name="gear" id="gear-manual" value="manual">Manual</label>
+              <label><input type="radio" name="gear" id="gear-auto" value="auto">Automatic</label>
+            </div>
+          </fieldset>
+          <div class="budget">
+            <label class="label" for="budget">Budget, ex-showroom</label>
+            <output id="budgetOut" for="budget">Up to ₹16 lakh</output>
+            <input type="range" id="budget" min="11" max="21" step="0.25" value="16" aria-describedby="budgetOut">
+            <div class="scale" aria-hidden="true"><span>₹11 lakh</span><span>No limit</span></div>
+          </div>
+          <fieldset>
+            <legend>Must-haves</legend>
+            <div class="chips" id="chipsTop"></div>
+            <details class="more" id="moreBox">
+              <summary id="moreSum">More features</summary>
+              <div class="chips" id="chipsMore"></div>
+            </details>
+          </fieldset>
+          <div class="row-actions">
+            <button type="button" class="btn ghost" id="clearBtn">Clear must-haves</button>
+            <button type="button" class="btn ghost" id="exampleBtn">Back to the example</button>
+          </div>
+          <p class="note" id="exampleNote">Example: petrol automatic up to ₹16 lakh, with a sunroof, rear camera, automatic climate control and cruise control. Change anything.</p>
+        </form>
+        <div id="answer" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band soft" id="ladder">
+    <div class="wrap">
+      <div class="head">
+        <h2 id="ladderTitle">Every variant</h2>
+        <p class="legend"><span class="lp">Your pick</span><span class="lf">Has all your must-haves</span><span>Misses something</span></p>
+        <p class="note">Bars show the ex-showroom price in lakh. Tap a variant to compare it with your pick. Dual-tone (DT) versions cost ₹15,000 more and are hidden unless you ask for dual-tone paint.</p>
+      </div>
+      <div class="bars" id="bars"></div>
+    </div>
+  </section>
+
+  <section class="band" id="trims">
+    <div class="wrap">
+      <h2>What each trim adds</h2>
+      <ol class="steps" id="steps" style="margin-top:18px"></ol>
+      <p class="std note" id="std"></p>
+    </div>
+  </section>
+
+  <section class="band soft" id="how">
+    <div class="wrap">
+      <h2>How it works</h2>
+      <ol class="how" style="margin-top:18px">
+        <li><b>1</b><p>Every Creta on sale is listed with its December 2026 ex-showroom price, and each trim's features come from a variant-by-variant table published on 15 Dec 2026.</p></li>
+        <li><b>2</b><p>Variants that lack any of your must-haves, or don't match your fuel, gearbox or budget, drop out. The cheapest one left is your pick; on a tie, the better mileage wins.</p></li>
+        <li><b>3</b><p>Paddle shifters and the electronic parking brake depend on the gearbox. Where the source is unclear (King turbo DCT and diesel automatic), the tool says to check with the dealer instead of guessing.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band" id="sources">
+    <div class="wrap">
+      <h2>Sources</h2>
+      <p class="note" id="asof" style="margin-top:10px"></p>
+      <ul id="srcList"></ul>
+    </div>
+  </section>
+</main>
+
+<footer class="band soft">
+  <div class="wrap">
+    <p>Independent tool, not affiliated with Hyundai or any site named here. Prices and features change, and on-road figures are estimates; confirm with your dealer before you book.</p>
+  </div>
+</footer>
+
+<button type="button" id="pickbar" aria-controls="answer"></button>
+
+<script type="application/json" id="data">{"meta":{"model":"Hyundai Creta","as_of":"2026-12-15","price_basis":"Ex-showroom, New Delhi, December 2026","onroad_basis":"On-road New Delhi (CarDekho estimate, Dec 2026)","engines":{"petrol":"1.5 petrol, 115 PS, 144 Nm","turbo":"1.5 turbo petrol, 160 PS, 253 Nm","diesel":"1.5 diesel, 116 PS, 250 Nm"},"gears":{"MT":"6-speed manual","iVT":"CVT automatic (iVT)","DCT":"7-speed DCT automatic","AT":"6-speed automatic"},"editions":{"Knight":"All-black styling: black alloys, skid plates, emblems and roof rails, black interior with brass inserts.","Lounge":"King plus an 11.6-inch rear-seat entertainment screen, Lounge seat pattern, embossed headrests, Golden Bronze colour option and black 18-inch alloys (launched Sept 2026)."},"sources":[{"name":"CarDekho: 2026 Hyundai Creta variant-wise features explained (15 Dec 2026)","url":"https://www.cardekho.com/news/general/2026-hyundai-creta-variants-explained-which-one-gives-you-the-most-for-your-money-37113.htm","used_for":"Features of each trim; engine outputs"},{"name":"CarDekho: Hyundai Creta variants and prices (Dec 2026)","url":"https://www.cardekho.com/hyundai/creta/variants.htm","used_for":"Ex-showroom and on-road prices of all 38 variants; mileage"},{"name":"CarWale: Hyundai Creta price (Dec 2026)","url":"https://www.carwale.com/hyundai-cars/creta/","used_for":"Cross-check of base, top and automatic price ranges"},{"name":"V3Cars and Cars24: December 2026 Creta price revision","url":"https://www.cars24.com/news/auto/2026-hyundai-creta-gets-a-price-hike-december-2026/","used_for":"Cross-check of 9 variant prices"},{"name":"Business Today / Hyundai press release: Lounge Edition (Sept 2026)","url":"https://www.businesstoday.in/auto/story/hyundai-creta-gets-new-lounge-edition-prices-start-at-rs19-21-lakh-554618-2026-09-10","used_for":"What the Lounge Edition adds"}]},"trims":["E","EX","EX(O)","S(O)","SX","SX Premium","King"],"standard":["USB-C charging front and rear","Tilt and telescopic steering","Four power windows","Driver seat height adjust","60:40 split rear seat","Rear AC vents","Keyless entry","Six airbags","Electronic stability control","ABS with EBD","Hill-start assist","Tyre pressure monitor","Disc brakes on all four wheels","3-point belts for every seat","ISOFIX child-seat mounts","Anti-theft alarm","Rear parking sensors"],"features":[{"id":"sunroof","label":"Panoramic sunroof","group":"Comfort","popular":true,"by":[0,0,1,1,1,1,1],"note":[null,null,null,null,"voice-enabled","voice-enabled","voice-enabled"]},{"id":"rearcam","label":"Rear camera","group":"Safety","popular":true,"by":[0,0,1,1,1,1,1]},{"id":"cam360","label":"360° camera","group":"Safety","popular":true,"by":[0,0,0,0,0,1,1],"hint":"With blind view monitor"},{"id":"adas","label":"Level-2 ADAS","group":"Safety","popular":true,"by":[0,0,0,0,0,0,1],"hint":"Lane keep, auto braking, adaptive cruise"},{"id":"vent","label":"Ventilated front seats","group":"Comfort","popular":true,"by":[0,0,0,0,0,1,1]},{"id":"autoac","label":"Automatic climate control","group":"Comfort","popular":true,"by":[0,0,0,1,1,1,1],"hint":"Dual-zone"},{"id":"wcharge","label":"Wireless phone charger","group":"Tech","popular":true,"by":[0,0,0,0,1,1,1]},{"id":"cruise","label":"Cruise control","group":"Comfort","popular":true,"by":[0,0,0,1,1,1,1],"note":[null,null,null,null,null,null,"adaptive"]},{"id":"alloys","label":"Alloy wheels","group":"Looks","popular":true,"by":[0,0,0,1,1,1,1],"note":[null,null,null,"17-inch","17-inch","17-inch","18-inch"]},{"id":"ledhead","label":"LED headlamps","group":"Looks","popular":true,"by":[0,0,1,1,1,1,1]},{"id":"wcarplay","label":"Wireless Android Auto & CarPlay","group":"Tech","popular":true,"by":[0,1,1,1,1,1,1],"note":[null,null,null,null,"via adapter","via adapter","via adapter"]},{"id":"powerseat","label":"Powered driver seat","group":"Comfort","popular":true,"by":[0,0,0,0,0,1,1],"note":[null,null,null,null,null,null,"with memory"]},{"id":"bose","label":"Bose 8-speaker audio","group":"Tech","popular":true,"by":[0,0,0,0,0,1,1],"hint":"With centre speaker and subwoofer"},{"id":"connected","label":"Connected car (Bluelink)","group":"Tech","popular":true,"by":[0,0,0,0,1,1,1],"hint":"App control, OTA updates, Alexa"},{"id":"touch","label":"Touchscreen","group":"Tech","popular":false,"by":[0,1,1,1,1,1,1],"note":[null,"8-inch","8-inch","8-inch","10.25-inches","10.25-inches","10.25-inches"]},{"id":"bigscreen","label":"10.25-inch touchscreen","group":"Tech","popular":false,"by":[0,0,0,0,1,1,1]},{"id":"digicluster","label":"10.25-inch digital cluster","group":"Tech","popular":false,"by":[0,0,0,0,1,1,1]},{"id":"pushstart","label":"Push-button start","group":"Comfort","popular":false,"by":[0,1,1,1,1,1,1]},{"id":"leather","label":"Leatherette seats","group":"Comfort","popular":false,"by":[0,0,0,0,0,1,1],"hint":"SX has semi-leatherette"},{"id":"ambient","label":"Ambient lighting","group":"Comfort","popular":false,"by":[0,0,0,0,1,1,1]},{"id":"frontsensors","label":"Front parking sensors","group":"Safety","popular":false,"by":[0,0,0,0,0,1,1]},{"id":"rearwiper","label":"Rear wiper and defogger","group":"Safety","popular":false,"by":[0,0,0,1,1,1,1]},{"id":"dashcam","label":"Dashcam","group":"Safety","popular":false,"by":[0,0,0,1,1,1,1]},{"id":"drl","label":"LED DRLs and tail lamps","group":"Looks","popular":false,"by":[0,0,1,1,1,1,1]},{"id":"roofrails","label":"Roof rails","group":"Looks","popular":false,"by":[0,0,0,1,1,1,1]},{"id":"recline","label":"Reclining rear seat","group":"Comfort","popular":false,"by":[0,0,0,1,1,1,1]},{"id":"rainwipers","label":"Rain-sensing wipers","group":"Safety","popular":false,"by":[0,0,0,0,0,0,1]},{"id":"autodim","label":"Auto-dimming mirror","group":"Safety","popular":false,"by":[0,0,0,0,0,0,1]},{"id":"copower","label":"Powered co-driver seat","group":"Comfort","popular":false,"by":[0,0,0,0,0,0,1]},{"id":"epb","label":"Electronic parking brake with auto-hold","group":"Comfort","popular":false,"by":[0,0,0,1,0,1,1],"cond":{"S(O)":["iVT","AT"],"SX Premium":["iVT"],"King":["iVT"]},"unsure":{"King":["DCT","AT"]},"hint":"Automatics only"},{"id":"paddles","label":"Paddle shifters","group":"Tech","popular":false,"by":[0,0,0,1,0,1,1],"cond":{"S(O)":["iVT","AT"],"SX Premium":["iVT"],"King":["iVT"]},"unsure":{"King":["DCT","AT"]},"hint":"Automatics only"},{"id":"dualtone","label":"Dual-tone paint","group":"Looks","popular":false,"by":[0,0,0,0,0,0,0],"hint":"Variants marked DT"},{"id":"rse","label":"Rear-seat entertainment screen","group":"Tech","popular":false,"by":[0,0,0,0,0,0,0],"hint":"11.6-inch, Lounge Edition"}],"variants":[{"id":"e","name":"E","trim":"E","edition":null,"dt":false,"engine":"petrol","gear":"MT","price":1095700,"onroad":1299706,"kmpl":17.4},{"id":"ex","name":"EX","trim":"EX","edition":null,"dt":false,"engine":"petrol","gear":"MT","price":1211700,"onroad":1430835,"kmpl":17.4},{"id":"e-diesel","name":"E Diesel","trim":"E","edition":null,"dt":false,"engine":"diesel","gear":"MT","price":1269000,"onroad":1543162,"kmpl":21.8},{"id":"ex-o","name":"EX (O)","trim":"EX(O)","edition":null,"dt":false,"engine":"petrol","gear":"MT","price":1319200,"onroad":1556716,"kmpl":17.4},{"id":"ex-diesel","name":"EX Diesel","trim":"EX","edition":null,"dt":false,"engine":"diesel","gear":"MT","price":1381000,"onroad":1674624,"kmpl":21.8},{"id":"s-o","name":"S (O)","trim":"S(O)","edition":null,"dt":false,"engine":"petrol","gear":"MT","price":1425700,"onroad":1676651,"kmpl":17.4},{"id":"s-o-knight","name":"S (O) Knight","trim":"S(O)","edition":"Knight","dt":false,"engine":"petrol","gear":"MT","price":1439200,"onroad":1691733,"kmpl":17.4},{"id":"ex-o-ivt","name":"EX(O) iVT","trim":"EX(O)","edition":null,"dt":false,"engine":"petrol","gear":"iVT","price":1454700,"onroad":1712408,"kmpl":17.7},{"id":"ex-o-diesel","name":"EX (O) Diesel","trim":"EX(O)","edition":null,"dt":false,"engine":"diesel","gear":"MT","price":1488200,"onroad":1804213,"kmpl":21.8},{"id":"sx","name":"SX","trim":"SX","edition":null,"dt":false,"engine":"petrol","gear":"MT","price":1509400,"onroad":1774938,"kmpl":17.4},{"id":"sx-dt","name":"SX DT","trim":"SX","edition":null,"dt":true,"engine":"petrol","gear":"MT","price":1524400,"onroad":1792340,"kmpl":17.4},{"id":"s-o-ivt","name":"S (O) iVT","trim":"S(O)","edition":null,"dt":false,"engine":"petrol","gear":"iVT","price":1570700,"onroad":1845537,"kmpl":17.7},{"id":"s-o-diesel","name":"S (O) Diesel","trim":"S(O)","edition":null,"dt":false,"engine":"diesel","gear":"MT","price":1599700,"onroad":1935184,"kmpl":21.8},{"id":"s-o-knight-diesel","name":"S (O) Knight Diesel","trim":"S(O)","edition":"Knight","dt":false,"engine":"diesel","gear":"MT","price":1618200,"onroad":1956847,"kmpl":21.8},{"id":"ex-o-diesel-at","name":"EX (O) Diesel AT","trim":"EX(O)","edition":null,"dt":false,"engine":"diesel","gear":"AT","price":1623200,"onroad":1965556,"kmpl":19.1},{"id":"sx-premium","name":"SX Premium","trim":"SX Premium","edition":null,"dt":false,"engine":"petrol","gear":"MT","price":1639200,"onroad":1926593,"kmpl":17.4},{"id":"sx-premium-dt","name":"SX Premium DT","trim":"SX Premium","edition":null,"dt":true,"engine":"petrol","gear":"MT","price":1654200,"onroad":1944795,"kmpl":17.4},{"id":"king","name":"King","trim":"King","edition":null,"dt":false,"engine":"petrol","gear":"MT","price":1727800,"onroad":2025100,"kmpl":17.4},{"id":"king-dt","name":"King DT","trim":"King","edition":null,"dt":true,"engine":"petrol","gear":"MT","price":1742800,"onroad":2045002,"kmpl":17.4},{"id":"s-o-diesel-at","name":"S (O) Diesel AT","trim":"S(O)","edition":null,"dt":false,"engine":"diesel","gear":"AT","price":1744700,"onroad":2107645,"kmpl":19.1},{"id":"sx-premium-ivt","name":"SX Premium iVT","trim":"SX Premium","edition":null,"dt":false,"engine":"petrol","gear":"iVT","price":1783700,"onroad":2091906,"kmpl":17.7},{"id":"sx-premium-ivt-dt","name":"SX Premium iVT DT","trim":"SX Premium","edition":null,"dt":true,"engine":"petrol","gear":"iVT","price":1798700,"onroad":2110708,"kmpl":17.7},{"id":"sx-premium-diesel","name":"SX Premium Diesel","trim":"SX Premium","edition":null,"dt":false,"engine":"diesel","gear":"MT","price":1807700,"onroad":2182998,"kmpl":21.8},{"id":"sx-premium-dt-diesel","name":"SX Premium DT Diesel","trim":"SX Premium","edition":null,"dt":true,"engine":"diesel","gear":"MT","price":1822700,"onroad":2202425,"kmpl":21.8},{"id":"king-ivt","name":"King iVT","trim":"King","edition":null,"dt":false,"engine":"petrol","gear":"iVT","price":1868800,"onroad":2189999,"kmpl":17.7},{"id":"king-knight-ivt","name":"King Knight iVT","trim":"King","edition":"Knight","dt":false,"engine":"petrol","gear":"iVT","price":1883300,"onroad":2206728,"kmpl":17.7},{"id":"king-ivt-dt","name":"King iVT DT","trim":"King","edition":null,"dt":true,"engine":"petrol","gear":"iVT","price":1883800,"onroad":2207101,"kmpl":17.7},{"id":"king-diesel","name":"King Diesel","trim":"King","edition":null,"dt":false,"engine":"diesel","gear":"MT","price":1895300,"onroad":2286224,"kmpl":21.8},{"id":"king-knight-ivt-dt","name":"King Knight iVT DT","trim":"King","edition":"Knight","dt":true,"engine":"petrol","gear":"iVT","price":1897000,"onroad":2222239,"kmpl":17.7},{"id":"king-diesel-dt","name":"King Diesel DT","trim":"King","edition":null,"dt":true,"engine":"diesel","gear":"MT","price":1910300,"onroad":2304951,"kmpl":21.8},{"id":"king-lounge-edition-ivt","name":"King Lounge Edition iVT","trim":"King","edition":"Lounge","dt":false,"engine":"petrol","gear":"iVT","price":1921700,"onroad":2221365,"kmpl":17.7},{"id":"king-lounge-edition-ivt-dt","name":"King Lounge Edition iVT DT","trim":"King","edition":"Lounge","dt":true,"engine":"petrol","gear":"iVT","price":1936700,"onroad":2238567,"kmpl":17.7},{"id":"king-diesel-at","name":"King Diesel AT","trim":"King","edition":null,"dt":false,"engine":"diesel","gear":"AT","price":1983300,"onroad":2391023,"kmpl":19.1},{"id":"king-turbo-dct","name":"King Turbo DCT","trim":"King","edition":null,"dt":false,"engine":"turbo","gear":"DCT","price":1991300,"onroad":2331182,"kmpl":18.4},{"id":"king-diesel-at-dt","name":"King Diesel AT DT","trim":"King","edition":null,"dt":true,"engine":"diesel","gear":"AT","price":1998300,"onroad":2409150,"kmpl":19.1},{"id":"king-turbo-dct-dt","name":"King Turbo DCT DT","trim":"King","edition":null,"dt":true,"engine":"turbo","gear":"DCT","price":2006300,"onroad":2346484,"kmpl":18.4},{"id":"king-lounge-edition-diesel-at","name":"King Lounge Edition Diesel AT","trim":"King","edition":"Lounge","dt":false,"engine":"diesel","gear":"AT","price":2033200,"onroad":2420395,"kmpl":19.1},{"id":"king-lounge-edition-diesel-at-dt","name":"King Lounge Edition Diesel AT DT","trim":"King","edition":"Lounge","dt":true,"engine":"diesel","gear":"AT","price":2048200,"onroad":2438122,"kmpl":19.1}]}</script>
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const lakhShort = n => (Math.round(n / 1e3) / 100).toFixed(2);
+  const lakh = n => '₹' + lakhShort(n) + ' lakh';
+  // lower-case a label for mid-sentence use, keeping acronyms and brand names
+  const lc = s => /^[A-Z][A-Z0-9]|^Bose\b/.test(s) ? s : s.charAt(0).toLowerCase() + s.slice(1);
+  const andList = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* storage blocked: fine */ } }
+  };
+  async function copyText(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      t.remove();
+    }
+    if (btn) { const was = btn.textContent; btn.textContent = ok ? 'Copied' : 'Copy failed: select the text instead'; setTimeout(() => { btn.textContent = was; }, 1800); }
+  }
+
+  const D = JSON.parse($('#data').textContent);
+  const TR = D.trims;
+  const FEAT = D.features;
+  const FI = Object.fromEntries(FEAT.map(f => [f.id, f]));
+  const V = D.variants;
+  const GEAR = {MT: 'manual', iVT: 'CVT automatic', DCT: '7-speed DCT automatic', AT: 'automatic'};
+  const ENG = {petrol: '1.5 petrol', turbo: '1.5 turbo petrol', diesel: '1.5 diesel'};
+  const MAXB = 21;
+  const EXAMPLE = {fuel: 'petrol', gear: 'auto', budget: 16, must: ['sunroof', 'rearcam', 'autoac', 'cruise']};
+  const KEY = 'right-variant:creta:v1';
+
+  const vname = v => v.name.replace(/ \(O\)/g, '(O)');
+  const fuelOf = v => v.engine === 'diesel' ? 'diesel' : 'petrol';
+  const isAuto = v => v.gear !== 'MT';
+  const plain = v => !v.dt && !v.edition;
+  const powertrain = v => ENG[v.engine] + ', ' + GEAR[v.gear];
+  const PT = {'petrol MT': 'petrol manual', 'petrol iVT': 'petrol CVT', 'turbo DCT': 'turbo petrol DCT', 'diesel MT': 'diesel manual', 'diesel AT': 'diesel automatic'};
+  const pt = v => PT[v.engine + ' ' + v.gear] || powertrain(v);
+  const money = n => Math.abs(n) < 1e5 ? '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN') : lakh(Math.abs(n));
+  const noteOf = (id, v) => { const f = FI[id]; const n = f && f.note && f.note[TR.indexOf(v.trim)]; return n ? f.label + ' (' + n + ')' : (f ? f.label : id); };
+
+  // 1 = has it, 0 = doesn't, 2 = source unclear for this gearbox
+  function has(v, id) {
+    if (id === 'dualtone') return v.dt ? 1 : 0;
+    if (id === 'rse') return v.edition === 'Lounge' ? 1 : 0;
+    const f = FI[id];
+    if (!f || !f.by[TR.indexOf(v.trim)]) return 0;
+    if (f.cond) {
+      if ((f.cond[v.trim] || []).includes(v.gear)) return 1;
+      if (f.unsure && (f.unsure[v.trim] || []).includes(v.gear)) return 2;
+      return 0;
+    }
+    return 1;
+  }
+  const meets = (v, must) => must.every(id => has(v, id) === 1);
+  const missing = (v, must) => must.filter(id => has(v, id) !== 1);
+  const byPrice = (a, b) => a.price - b.price || (plain(b) - plain(a)) || (b.kmpl - a.kmpl);
+  const cheapest = list => list.slice().sort(byPrice)[0];
+  const label = id => FI[id].label;
+
+  // what b has that a doesn't, most-wanted first
+  function gains(a, b) {
+    return FEAT.filter(f => has(b, f.id) === 1 && has(a, f.id) !== 1)
+      .sort((x, y) => (y.popular ? 1 : 0) - (x.popular ? 1 : 0)).map(f => f.label);
+  }
+  const list = (arr, n = 6) => arr.length <= n ? arr.join(', ') : arr.slice(0, n).join(', ') + ' and ' + (arr.length - n) + ' more';
+
+  function pool(st) {
+    return V.filter(v => (st.fuel === 'any' || fuelOf(v) === st.fuel) && (st.gear === 'any' || (st.gear === 'auto') === isAuto(v)));
+  }
+
+  function solve(st) {
+    const P = pool(st), must = st.must;
+    const budget = st.budget >= MAXB ? Infinity : st.budget * 1e5;
+    const fits = P.filter(v => meets(v, must));
+    const pick = cheapest(fits.filter(v => v.price <= budget));
+    const r = {P, fits, pick, must, budget};
+    if (!pick) {
+      r.over = cheapest(fits);
+      const within = P.filter(v => v.price <= budget);
+      r.near = within.slice().sort((a, b) => missing(a, must).length - missing(b, must).length || TR.indexOf(b.trim) - TR.indexOf(a.trim) || byPrice(a, b))[0];
+      if (!fits.length) r.elsewhere = cheapest(V.filter(v => meets(v, must)));
+      r.unsureFits = P.filter(v => must.every(id => has(v, id) > 0) && v.price <= budget);
+      return r;
+    }
+    const same = V.filter(v => v.engine === pick.engine && v.gear === pick.gear && plain(v));
+    const ti = TR.indexOf(pick.trim);
+    r.up = same.filter(v => TR.indexOf(v.trim) > ti).sort((a, b) => TR.indexOf(a.trim) - TR.indexOf(b.trim) || byPrice(a, b))[0];
+    r.top = same.slice().sort((a, b) => b.price - a.price)[0];
+    const alt = cheapest(V.filter(v => meets(v, must) && v.price <= budget));
+    if (alt && alt.price < pick.price && (alt.engine !== pick.engine || alt.gear !== pick.gear)) r.alt = alt;
+    r.editions = V.filter(v => v.trim === pick.trim && v.engine === pick.engine && v.gear === pick.gear && v.edition && !v.dt);
+    return r;
+  }
+
+  // ---------- state ----------
+  let S = Object.assign({}, EXAMPLE, store.get(KEY, {}));
+  S.must = (S.must || []).filter(id => FI[id]);
+  if (!['any', 'petrol', 'diesel'].includes(S.fuel)) S.fuel = 'any';
+  if (!['any', 'manual', 'auto'].includes(S.gear)) S.gear = 'any';
+  S.budget = Math.min(MAXB, Math.max(11, Number(S.budget) || 16));
+  let open = null;
+
+  // ---------- controls ----------
+  const chip = f => `<label title="${esc(f.hint || '')}"><input type="checkbox" id="m-${esc(f.id)}" value="${esc(f.id)}">${esc(f.label)}</label>`;
+  $('#chipsTop').innerHTML = FEAT.filter(f => f.popular).map(chip).join('');
+  $('#chipsMore').innerHTML = FEAT.filter(f => !f.popular).map(chip).join('');
+
+  const isExample = () => JSON.stringify({fuel: S.fuel, gear: S.gear, budget: S.budget, must: [...S.must].sort()}) === JSON.stringify({...EXAMPLE, must: [...EXAMPLE.must].sort()});
+  function syncControls() {
+    $('#fuel-' + S.fuel).checked = true;
+    $('#gear-' + S.gear).checked = true;
+    $('#budget').value = S.budget;
+    $$('#f input[type=checkbox]').forEach(c => { c.checked = S.must.includes(c.value); });
+    const extra = FEAT.filter(f => !f.popular && S.must.includes(f.id)).length;
+    $('#moreSum').textContent = 'More features' + (extra ? ' (' + extra + ' picked)' : '');
+    if (extra) $('#moreBox').open = true;
+    $('#exampleNote').hidden = !isExample();
+  }
+  function budgetText(b) { return b >= MAXB ? 'No limit' : 'Up to ₹' + (Number.isInteger(b) ? b : b.toFixed(2).replace(/0$/, '')) + ' lakh'; }
+
+  // ---------- answer ----------
+  function plateHTML(v) { return `<div class="plate" role="img" aria-label="${esc('Creta ' + vname(v))}"><span class="ind">IND</span><span class="txt">${esc(vname(v))}</span></div>`; }
+  function priceHTML(v) {
+    return `<p class="price"><span class="big">${lakh(v.price)}</span><span class="note">ex-showroom Delhi${v.onroad ? ', about ' + esc(lakh(v.onroad)) + ' on-road' : ''}</span></p>
+      <p class="spec">${esc(powertrain(v))}, ${esc(v.kmpl)} km/l claimed${v.edition ? ', ' + esc(v.edition) + ' edition' : ''}${v.dt ? ', dual-tone paint' : ''}</p>`;
+  }
+
+  function renderAnswer(r) {
+    const el = $('#answer');
+    const must = r.must;
+    if (r.pick) {
+      const v = r.pick;
+      const unsure = must.filter(id => has(v, id) === 2);
+      const ticks = must.length
+        ? `<div><p class="lbl">Has all ${must.length} of your must-haves</p><ul class="ticks">${must.map(id => `<li${has(v, id) === 2 ? ' class="unsure"' : ''}>${esc(noteOf(id, v))}</li>`).join('')}</ul></div>`
+        : `<p class="note">No must-haves picked, so this is simply the cheapest ${esc(r.P.length < V.length ? 'match for your fuel and gearbox' : 'Creta')}. Tap features below to narrow it down.</p>`;
+      let save = '';
+      if (r.top && r.top.id !== v.id && r.top.price > v.price) {
+        const skip = gains(v, r.top);
+        save = `<p class="save"><b>${money(r.top.price - v.price)} less</b> than the top ${esc(vname(r.top))}.${skip.length ? ' You skip: ' + esc(list(skip.map(lc))) + '.' : ''}</p>`;
+      } else if (r.top && r.top.id === v.id) save = `<p class="save">This is the top trim for this engine and gearbox.</p>`;
+      let up = '';
+      if (r.up) {
+        const g = gains(v, r.up);
+        up = `<div class="step"><p class="lbl">Worth a look if you can stretch</p><h3>${esc(vname(r.up))}, +${money(r.up.price - v.price)}</h3><p>Adds ${esc(list(g.map(lc), 7))}.</p></div>`;
+      }
+      const alt = r.alt ? `<p class="alt">Cheaper with a different engine or gearbox: <b>${esc(vname(r.alt))}</b> (${esc(powertrain(r.alt))}) has all your must-haves for ${lakh(r.alt.price)}, ${money(v.price - r.alt.price)} less.</p>` : '';
+      const eds = r.editions && r.editions.length ? `<p class="note">Also sold as ${r.editions.map(e => esc(vname(e)) + ' (+' + esc(money(e.price - v.price)) + ')').join(', ')}: ${esc([...new Set(r.editions.map(e => D.meta.editions[e.edition]))].join(' '))}</p>` : '';
+      const uns = unsure.length ? `<p class="warnline">Check with the dealer: the source doesn't say whether this gearbox gets ${esc(andList(unsure.map(label).map(lc)))}.</p>` : '';
+      const ex = isExample() ? '<p class="note">This is the worked example. Change the fuel, gearbox, budget or must-haves to get your own answer.</p>' : '';
+      el.innerHTML = `<article class="card" id="pickCard">${ex}<p class="lbl">Your variant</p>${plateHTML(v)}${priceHTML(v)}${ticks}${uns}${save}${up}${alt}${eds}
+        <div class="row-actions"><button type="button" class="btn" id="copyBtn">Copy summary</button></div></article>`;
+      $('#copyBtn').onclick = e => copyText(summary(r), e.currentTarget);
+      $('#pickbar').innerHTML = `<span>Your pick: ${esc(vname(v))}, ${lakh(v.price)}</span><span aria-hidden="true">View ↑</span>`;
+      return;
+    }
+    // nothing fits
+    let body = '';
+    if (r.over) {
+      const nearTxt = r.near ? `<p>Within your budget, the nearest is <b>${esc(vname(r.near))}</b> at ${lakh(r.near.price)}, without ${esc(andList(missing(r.near, must).map(label).map(lc)))}.</p>` : '';
+      body = `<p class="lbl">Over budget</p>${plateHTML(r.over)}${priceHTML(r.over)}
+        <p class="warnline">This is the cheapest variant with all your must-haves: <b>${money(r.over.price - r.budget)}</b> over your budget.</p>${nearTxt}`;
+      $('#pickbar').innerHTML = `<span>Cheapest fit: ${esc(vname(r.over))}, ${lakh(r.over.price)}</span><span aria-hidden="true">View ↑</span>`;
+    } else {
+      const never = must.filter(id => !r.P.some(v => has(v, id) === 1));
+      const which = never.length ? andList(never.map(label).map(lc)) : andList(must.map(label).map(lc)) + ' together';
+      const where = r.elsewhere ? `<p>With a different engine or gearbox you can have them all: <b>${esc(vname(r.elsewhere))}</b> (${esc(powertrain(r.elsewhere))}) at ${lakh(r.elsewhere.price)}.</p>` : `<p>No Creta has all of these together. Try dropping one.</p>`;
+      const uns = r.unsureFits && r.unsureFits.length ? `<p class="warnline">Possibly ${esc(vname(cheapest(r.unsureFits)))}: the source doesn't say whether its gearbox gets every item, so check with the dealer.</p>` : '';
+      body = `<p class="lbl">No exact match</p><h3>No ${esc(poolName(S))} Creta has ${esc(which)}.</h3>${uns}${where}`;
+      $('#pickbar').innerHTML = `<span>No exact match</span><span aria-hidden="true">View ↑</span>`;
+    }
+    el.innerHTML = `<article class="card empty" id="pickCard">${body}</article>`;
+  }
+
+  function summary(r) {
+    const v = r.pick;
+    const parts = [`Creta variant pick: ${vname(v)} (${powertrain(v)}) at ${lakh(v.price)} ex-showroom Delhi, Dec 2026.`];
+    if (r.must.length) parts.push('Has: ' + r.must.map(label).join(', ') + '.');
+    if (r.up) parts.push(`Next step up: ${vname(r.up)} at ${lakh(r.up.price)}.`);
+    parts.push('Confirm features and price with the dealer.');
+    return parts.join(' ');
+  }
+
+  // ---------- ladder ----------
+  function poolName(st) {
+    const f = st.fuel === 'any' ? '' : st.fuel;
+    const g = st.gear === 'any' ? '' : st.gear === 'auto' ? 'automatic' : 'manual';
+    return [f, g].filter(Boolean).join(' ') || 'single';
+  }
+  function renderLadder(r) {
+    const showDT = r.must.includes('dualtone');
+    const rows = r.P.filter(v => showDT || !v.dt).slice().sort(byPrice);
+    const max = Math.max(...V.map(v => v.price));
+    const pickId = r.pick ? r.pick.id : r.over ? r.over.id : null;
+    const pn = poolName(S);
+    $('#ladderTitle').textContent = pn === 'single' ? 'All ' + rows.length + ' Creta variants' : 'All ' + rows.length + ' ' + pn + ' variants';
+    $('#bars').innerHTML = rows.map(v => {
+      const ok = r.must.length ? r.must.filter(id => has(v, id) === 1).length : 0;
+      const fit = meets(v, r.must);
+      const cls = 'vrow' + (fit ? ' fit' : '') + (v.id === pickId ? ' pick' : '');
+      const sub = (r.must.length ? (fit ? 'all ' + r.must.length + ' must-haves' : ok + ' of ' + r.must.length + ' must-haves') + ', ' : '') + pt(v);
+      return `<button type="button" class="${cls}" data-id="${esc(v.id)}" aria-expanded="${open === v.id}"><span class="n"><span>${esc(vname(v))}${v.id === pickId ? ' · your pick' : ''}</span><small>${esc(sub)}</small></span><i style="width:${(v.price / max * 100).toFixed(1)}%"></i><b>${lakhShort(v.price)}</b></button>`
+        + (open === v.id ? `<div class="cmp" id="cmp">${compareHTML(v, r)}</div>` : '');
+    }).join('');
+  }
+  function compareHTML(v, r) {
+    const p = r.pick || r.over;
+    if (!p || p.id === v.id) return `<p>${esc(vname(v))}: ${esc(powertrain(v))}, ${esc(v.kmpl)} km/l claimed. Has ${esc(list(FEAT.filter(f => f.popular && has(v, f.id) === 1).map(f => lc(f.label)), 8)) || 'the standard kit'}.</p>`;
+    const plus = gains(p, v), minus = gains(v, p);
+    const d = v.price - p.price;
+    return `<p><b>${esc(vname(v))}</b> costs ${money(d)} ${d >= 0 ? 'more' : 'less'} than ${esc(vname(p))}.</p>`
+      + (plus.length ? `<p>Adds: ${esc(list(plus.map(lc), 10))}.</p>` : '')
+      + (minus.length ? `<p>Loses: ${esc(list(minus.map(lc), 10))}.</p>` : '')
+      + (!plus.length && !minus.length ? '<p>Same features; the difference is the engine, gearbox or paint.</p>' : '');
+  }
+
+  // ---------- trims ----------
+  function renderTrims() {
+    $('#steps').innerHTML = TR.map((t, i) => {
+      const vs = V.filter(v => v.trim === t);
+      const lo = Math.min(...vs.map(v => v.price)), hi = Math.max(...vs.map(v => v.price));
+      const prev = i ? V.find(v => v.trim === TR[i - 1] && plain(v)) : null;
+      const cur = vs.find(plain) || vs[0];
+      const pts = [...new Set(vs.map(pt))];
+      const cq = f => { const g = (f.cond && f.cond[t]) || []; return !f.cond || g.includes('MT') ? '' : g.length === 1 && g[0] === 'iVT' ? ' (CVT only)' : ' (automatics only)'; };
+      const add = i ? FEAT.filter(f => f.by[i] && !f.by[i - 1]).map(f => lc(f.label) + cq(f)) : [];
+      const chg = [];
+      if (i) FEAT.forEach(f => { const a = f.note && f.note[i - 1], b = f.note && f.note[i]; if (f.by[i] && f.by[i - 1] && b && b !== a && f.id !== 'touch') chg.push(lc(f.label) + ' (' + b + ')'); });
+      const txt = i ? 'Adds ' + andList(add) + '.' + (chg.length ? ' Changes: ' + andList(chg) + '.' : '') : 'The base trim: everything listed below as standard, with halogen projector headlamps and 16-inch steel wheels.';
+      return `<li><h3>${esc(t)}<small>${lakhShort(lo)}–${lakhShort(hi)} lakh</small></h3><p>${esc(txt)} <span class="note">Sold as ${esc(pts.join(', '))}.</span></p></li>`;
+    }).join('');
+    $('#std').textContent = 'Standard on every Creta: ' + D.standard.map(lc).join(', ') + '.';
+  }
+
+  function renderSources() {
+    const m = D.meta;
+    $('#asof').textContent = m.price_basis + '. On-road figures: ' + m.onroad_basis + '. Features as of ' + new Date(m.as_of + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) + '.';
+    $('#srcList').innerHTML = m.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a> <span class="note">${esc(s.used_for)}</span></li>`).join('');
+  }
+
+  function render() {
+    syncControls();
+    $('#budgetOut').textContent = budgetText(S.budget);
+    const r = solve(S);
+    renderAnswer(r);
+    renderLadder(r);
+    store.set(KEY, S);
+  }
+
+  // ---------- events ----------
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('input', e => {
+    const t = e.target;
+    if (t.name === 'fuel') S.fuel = t.value;
+    else if (t.name === 'gear') S.gear = t.value;
+    else if (t.id === 'budget') { S.budget = Number(t.value); $('#budgetOut').textContent = budgetText(S.budget); }
+    else if (t.type === 'checkbox') S.must = $$('#f input[type=checkbox]:checked').map(c => c.value);
+    open = null;
+    render();
+  });
+  $('#clearBtn').addEventListener('click', () => { S.must = []; open = null; render(); });
+  $('#exampleBtn').addEventListener('click', () => { S = {...EXAMPLE, must: [...EXAMPLE.must]}; open = null; render(); });
+  $('#bars').addEventListener('click', e => {
+    const b = e.target.closest('.vrow');
+    if (!b) return;
+    open = open === b.dataset.id ? null : b.dataset.id;
+    renderLadder(solve(S));
+    const nb = $(`.vrow[data-id="${CSS.escape(b.dataset.id)}"]`);
+    if (nb) nb.focus();
+  });
+  $('#pickbar').addEventListener('click', () => { const c = $('#pickCard'); if (c) c.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'}); });
+
+  renderTrims();
+  renderSources();
+  render();
+
+  if ('IntersectionObserver' in window) {
+    const watch = new IntersectionObserver(es => {
+      const vis = es.some(x => x.isIntersecting);
+      $('#pickbar').classList.toggle('on', !vis && window.scrollY > 200);
+    });
+    const hook = () => { const c = $('#answer'); if (c) watch.observe(c); };
+    hook();
+  }
+}
+</script>
+</body>
+</html>
