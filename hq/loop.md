@@ -26,8 +26,14 @@ CarWale, Autocar India, Hyundai), plus web search.
 | 7 | quote-check | Is my dealer's on-road price quote fair? | done |
 | 8 | loan-check | Is this car loan a good deal? (flat-rate quotes, fees, true yearly rate, against bank rates) | done |
 | 9 | used-price | Is this used car's asking price fair? | done |
-| 10 | bh-series | BH-series or state registration: which costs less for me? | next |
+| 10 | bh-series | BH-series or state registration: which costs less for me? | next (research started, see notes below) |
 | 11 | service-cost | What will servicing this car cost over the years I keep it? | queued |
+
+### Notes for #10, BH series (researched 16 Dec, 00:15 UTC)
+- Rule, confirmed by two sources (Autocar India, "BH number plate: eligibility, cost and how to apply"; CarWale news, "MoRTH introduces BH series vehicle number"): two-year tax = invoice price before GST × slab × 1.25 ÷ 15 × 2. Slabs: 8% under ₹10 lakh, 10% for ₹10–20 lakh, 12% above ₹20 lakh; diesel +2 points, electric −2 points. From the 14th year, tax is annual at half the two-year amount. ₹100 a day late fee after 7 days (CarWale).
+- Eligible: defence, central and state government and PSU staff, and private-sector staff whose employer has offices in 4+ states or UTs (Form 60).
+- Third sources for the formula: Bajaj General Insurance and Poonawalla Fincorp blogs (₹15 lakh car at 10%: ₹25,000 every two years).
+- Still needed before building: GST rates to get from ex-showroom to the pre-GST invoice price (GST changed in Sep 2025; check the current rates), and what a state plate costs on a move (road tax in the new state for the remaining years, refund rules in the old one). The state side can reuse Quote Check's road-tax bands (`src/quote-check/data/quote.json`).
 
 ## Done
 
@@ -61,3 +67,6 @@ from this session). If it is gone, rebuild it from this HQ artifact:
 - `src/<slug>/**` → `tools/<slug>/**`, plus `tools/<slug>/index.html` read from the tool's
   artifact (`artifact_slug` in registry.json) and `tools/<slug>/brief.md` from `briefs/<slug>.md`
 - then `scripts/package-skill.sh`, `git init -b main` and commit.
+
+## Loop end
+Stopped building at 00:20 UTC on 16 Dec with about 40 minutes left: BH Series needs the GST and re-registration rules above, more than the time allowed at Forge's two-source standard. The session was idle from about 20:30 to 00:05 UTC (usage limit), so #10 and #11 carry over. At 00:17 UTC all ten tools passed the QA script again: 85 of 85 scenarios, three widths, light and dark, no console errors.
