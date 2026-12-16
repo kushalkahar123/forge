@@ -25,8 +25,8 @@ CarWale, Autocar India, Hyundai), plus web search.
 | 6 | ev-fit | Can an electric car handle my driving, and which one fits? | done |
 | 7 | quote-check | Is my dealer's on-road price quote fair? | done |
 | 8 | loan-check | Is this car loan a good deal? (flat-rate quotes, fees, true yearly rate, against bank rates) | done |
-| 9 | used-price | Is this used car's asking price fair? | next |
-| 10 | bh-series | BH-series or state registration: which costs less for me? | queued |
+| 9 | used-price | Is this used car's asking price fair? | done |
+| 10 | bh-series | BH-series or state registration: which costs less for me? | next |
 | 11 | service-cost | What will servicing this car cost over the years I keep it? | queued |
 
 ## Done
@@ -41,6 +41,7 @@ CarWale, Autocar India, Hyundai), plus web search.
 | 19:48, 15 Dec | EV Fit | https://claude.ai/artifact/G9eBAaZHxxiBxAzFAyug4m | Live. 23 EV models, 39 battery options; real range from Autocar India's tests (lower of two where CarDekho also tested), cautious estimates for 8 untested; QA 9/9. |
 | 20:06, 15 Dec | Quote Check | https://claude.ai/artifact/7nPTyWoKp4o9omrStDGLLL | Live. 16 states' road tax from two sites (4,612 on-road breakdowns), TCS, IRDAI third-party, handling-charge rulings; verdict per line and a dealer message; QA 9/9. |
 | 20:20, 15 Dec | Loan Check | https://claude.ai/artifact/Fb9bYSANhZEa9MWGD2VPLT | Live. Flat, reducing and 0% offers to a true yearly rate (fees, advance EMIs, lost discount), against a bank loan at 8–10% from December 2026 rates; EMI to ask for; QA 9/9. Also finished the launch kits of the EV Fit, Year-End Deals and Quote Check briefs. |
+| 00:13, 16 Dec | Used Price | https://claude.ai/artifact/Qnm5oJ1uJmjKMJw8CYiMzr | Live. 14 cars, 6 cities: 3,592 CarWale and CarDekho listings fitted per car (year, trim, fuel, gearbox, km, owners, city); CarWale's own valuations as the check; QA 9/9. The session was idle from about 20:30 to 00:05 (usage limit). |
 
 ## Scheduled check-ins
 

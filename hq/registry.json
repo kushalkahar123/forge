@@ -251,6 +251,34 @@
     "Insurance or extended warranty bundled into the loan.",
     "Floating-rate, balloon and step-up loans."
    ]
+  },
+  {
+   "slug": "used-price",
+   "name": "Used Price",
+   "promise": "Pick the car, year, trim, fuel, gearbox, km, owners and city, and type the asking price; see the typical price of cars like it listed now, where this one sits, what to offer, and similar cars for sale.",
+   "problem": "Used-car buyers in India see an asking price on a listing or at a dealer and can't tell whether it's fair for the car's year, trim, kilometres, owners and city, because listings for the same car vary by lakhs and the sites' valuation tools don't show their working.",
+   "archetype": "Checker",
+   "verdict": "BUILD",
+   "scores": {
+    "pain": 4,
+    "reach": 5,
+    "decision": 5,
+    "data": 4,
+    "build": 4,
+    "money": 5
+   },
+   "status": "Live",
+   "url": "https://claude.ai/artifact/Qnm5oJ1uJmjKMJw8CYiMzr",
+   "artifact_slug": "c0a5d366-056d-4889-b813-52037c7b1ae3",
+   "built": "2026-12-16",
+   "updated": "2026-12-16",
+   "data_as_of": "2026-12-15",
+   "next": [
+    "Fetch more pages per city (CarWale's stock API) and add the Dzire, Thar, Scorpio and Kwid.",
+    "Show dealer and individual sellers separately.",
+    "Count taps on \"Book an inspection\".",
+    "Refresh monthly; show how the typical price moved."
+   ]
   }
  ]
 }

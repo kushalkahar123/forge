@@ -1,0 +1,97 @@
+[
+  {
+    "name": "Example: 2021 Creta SX (O) diesel automatic asking ₹16.5 lakh in Mumbai",
+    "viewport": "phone",
+    "steps": [],
+    "expect": [
+      {"sel": "#headline", "text": "₹2.10 lakh above the typical price"},
+      {"sel": "#verdict .tag", "contains": "Above the usual range"},
+      {"sel": "#why", "contains": "listed for about ₹14.40 lakh; the middle half ask ₹13.55 lakh to ₹15.31 lakh"},
+      {"sel": "#tTyp", "text": "₹14.40 lakh"},
+      {"sel": "#tRel", "text": "+15%"},
+      {"sel": "#askLine", "contains": "Offer about ₹13.55 lakh"},
+      {"sel": "#simTable tbody tr", "count": 8},
+      {"sel": "#moveTable", "contains": "Delhi against Mumbai"},
+      {"sel": "#srcList li", "count": 3},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "A fair asking price",
+    "viewport": "pane",
+    "steps": [{"fill": ["#ask", "1400000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "A fair asking price"},
+      {"sel": "#verdict .tag", "contains": "In the usual range"},
+      {"sel": "#tRel", "text": "−3%"},
+      {"sel": "#askLine", "contains": "Open at about ₹13.55 lakh"}
+    ]
+  },
+  {
+    "name": "Too cheap: check why",
+    "viewport": "desktop",
+    "steps": [{"fill": ["#ask", "1100000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "₹3.40 lakh below the typical price"},
+      {"sel": "#verdict .tag", "contains": "Below the usual range"},
+      {"sel": "#askLine", "contains": "Have it inspected"}
+    ]
+  },
+  {
+    "name": "No asking price yet",
+    "viewport": "phone",
+    "steps": [{"fill": ["#ask", ""]}],
+    "expect": [
+      {"sel": "#headline", "text": "Typical asking price ₹14.40 lakh"},
+      {"sel": "#tRel", "text": "–"},
+      {"sel": "#askLine", "text": "Enter the asking price to see where it sits."}
+    ]
+  },
+  {
+    "name": "Switching car resets fuel, gearbox and price",
+    "viewport": "pane",
+    "steps": [{"select": ["#car", "swift"]}],
+    "expect": [
+      {"sel": "#carLine", "contains": "Maruti Suzuki Swift, petrol manual"},
+      {"sel": "#headline", "contains": "Typical asking price"},
+      {"sel": "#trim option", "count": 5},
+      {"sel": "#simTable tbody tr", "count": 8}
+    ]
+  },
+  {
+    "name": "Delhi prices sit lower",
+    "viewport": "desktop",
+    "steps": [{"select": ["#city", "Delhi"]}, {"fill": ["#ask", ""]}],
+    "expect": [
+      {"sel": "#carLine", "contains": "in Delhi"},
+      {"sel": "#headline", "contains": "Typical asking price ₹12."}
+    ]
+  },
+  {
+    "name": "Another city uses the six-city average",
+    "viewport": "phone",
+    "steps": [{"select": ["#city", "Other"]}],
+    "expect": [
+      {"sel": "#answer", "contains": "for other cities this uses their average"},
+      {"sel": "#carLine", "notContains": " in "}
+    ]
+  },
+  {
+    "name": "Third owner with high km",
+    "viewport": "pane",
+    "steps": [{"check": "#own-3"}, {"fill": ["#km", "120000"]}],
+    "expect": [
+      {"sel": "#carLine", "contains": "1,20,000 km, 3rd owner or more"},
+      {"sel": "#verdict .tag", "contains": "Above the usual range"}
+    ]
+  },
+  {
+    "name": "Not sure of the trim",
+    "viewport": "desktop",
+    "steps": [{"select": ["#trim", ""]}],
+    "expect": [
+      {"sel": "#carLine", "contains": "2021 Hyundai Creta, diesel automatic"},
+      {"sel": "#tTyp", "contains": "lakh"}
+    ]
+  }
+]
