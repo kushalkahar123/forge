@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Forge design directions</title>
+<meta name="claude:search" content="Three design directions for the Forge car-buying tools, shown side by side as live phone prototypes of the Right Variant tool: Native (iPhone app patterns), Showroom (an online store configurator) and Liquid Glass (a weather-app look). Change a choice in one phone and the others follow. Each direction lists what it is best at, what it costs and its signature interactions, with a desktop screenshot and a recommendation.">
+<meta name="theme-color" content="#f5f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#000);--bg2:light-dark(#f5f5f7,#161617);--card:light-dark(#fff,#1d1d1f);--ink:light-dark(#1d1d1f,#f5f5f7);--ink2:light-dark(#6e6e73,#a1a1a6);--line:light-dark(#d2d2d7,#424245);--link:light-dark(#0066cc,#2997ff);--btn:#0071e3;--green:light-dark(#248a3d,#30d158);--f:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f);letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased;font-optical-sizing:auto}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-weight:600;text-wrap:balance}
+p{text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:var(--link)}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+img{display:block;max-width:100%;height:auto}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px;border-radius:10px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(20px,env(safe-area-inset-left,0px))}
+
+.hero{padding:64px 0 40px;text-align:center}
+.hero h1{font-size:clamp(40px,7vw,64px);line-height:1.05;letter-spacing:-.028em}
+.hero .sub{max-width:720px;margin:16px auto 0;font-size:clamp(19px,2.2vw,22px);line-height:1.42;color:var(--ink2);text-wrap:balance}
+.rec{max-width:720px;margin:26px auto 0;padding:18px 22px;border-radius:20px;background:var(--bg2);font-size:17px;text-align:left}
+.rec b{font-weight:600}
+
+/* three live phones */
+.stage{background:var(--bg2);padding:44px 0 52px}
+.picker{display:flex;justify-content:center;gap:8px;margin:0 auto 22px;padding:0 20px;flex-wrap:wrap}
+.picker button{min-height:44px;padding:8px 14px;border-radius:999px;border:0;background:var(--card);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
+.picker button[aria-current=true]{background:var(--ink);color:var(--bg);box-shadow:none}
+.devs{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(20px,calc(50% - 165px)) 10px;scroll-padding-inline:20px}
+.devs::-webkit-scrollbar{display:none}
+.dev{flex:0 0 min(80vw,330px);scroll-snap-align:center;margin:0;display:grid;gap:18px;align-content:start}
+@media(min-width:1040px){.picker{display:none}.devs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;max-width:1180px;margin:0 auto;padding:6px 20px 10px;overflow:visible}.dev{flex:none}}
+.bezel{padding:10px;border-radius:54px;background:#1d1d1f;box-shadow:inset 0 0 0 1.5px #48484a,0 40px 70px -40px rgba(0,0,0,.55)}
+.scr{position:relative;aspect-ratio:390/844;border-radius:44px;overflow:hidden;background:#000;isolation:isolate}
+.scr iframe{position:absolute;top:0;left:0;width:390px;height:844px;border:0;transform:scale(var(--k,.8));transform-origin:0 0}
+.dev figcaption{display:grid;gap:4px;text-align:center;padding:0 6px}
+.dev figcaption b{font-size:21px;font-weight:600;letter-spacing:-.016em}
+.dev figcaption span{color:var(--ink2);font-size:15px;line-height:1.4;text-wrap:balance}
+.dev .acts{display:flex;justify-content:center;gap:18px;margin-top:6px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 20px;border-radius:999px;border:0;background:var(--btn);color:#fff;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none}
+.lnk{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:var(--link);text-decoration:none}
+.lnk:hover{text-decoration:underline}
+.note{text-align:center;color:var(--ink2);font-size:14px;margin-top:26px;padding:0 20px;text-wrap:balance}
+
+/* one section per direction */
+.dir{padding:88px 0 0}
+.dh{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+.dh .lt{font-size:clamp(40px,6vw,56px);font-weight:600;line-height:1;color:var(--ink2);letter-spacing:-.02em}
+.dh h2{font-size:clamp(36px,5.4vw,56px);line-height:1.05;letter-spacing:-.026em}
+.dh .tag{flex-basis:100%;font-size:clamp(19px,2.2vw,24px);line-height:1.3;color:var(--ink2);font-weight:600;letter-spacing:-.014em;margin-top:6px}
+.dh .tag.mine{color:var(--green)}
+.cols{display:grid;gap:36px;margin-top:36px}
+@media(min-width:860px){.cols{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px}}
+.facts{display:grid;gap:22px}
+.facts h3{font-size:17px;font-weight:600;margin-bottom:4px}
+.facts p{color:var(--ink2)}
+.moves h3{font-size:17px;font-weight:600;margin-bottom:6px}
+.moves li{padding:12px 0;border-top:1px solid var(--line);color:var(--ink2)}
+.moves li b{color:var(--ink);font-weight:600}
+.desk{margin:44px 0 0;display:grid;gap:12px}
+.desk .frame{border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px var(--line),0 30px 60px -40px rgba(0,0,0,.5);background:var(--bg2)}
+.desk figcaption{color:var(--ink2);font-size:14px}
+
+/* whatever you pick */
+.always{margin-top:110px;background:var(--bg2);padding:88px 0}
+.always h2,.after h2,.skills h2{font-size:clamp(32px,4.6vw,48px);line-height:1.08;letter-spacing:-.024em}
+.always .lead,.after .lead,.skills .lead{color:var(--ink2);font-size:19px;margin-top:10px;max-width:700px}
+.agrid{display:grid;gap:40px;margin-top:44px;align-items:start}
+@media(min-width:860px){.agrid{grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:64px}}
+.before{margin:0;display:grid;gap:12px}
+.before img{border-radius:28px;box-shadow:0 0 0 1px var(--line)}
+.before figcaption{color:var(--ink2);font-size:14px}
+.fixes{display:grid;gap:0}
+.fixes li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;padding:16px 0;border-top:1px solid var(--line)}
+.fixes li:first-child{border-top:0;padding-top:0}
+.fixes svg{width:22px;height:22px;margin-top:2px;fill:none;stroke:var(--green);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.fixes b{font-weight:600}
+.fixes p{color:var(--ink2)}
+
+.skills{padding:88px 0 0}
+.sk{display:grid;gap:0;margin-top:32px}
+.sk li{display:grid;gap:2px 24px;padding:16px 0;border-top:1px solid var(--line)}
+@media(min-width:760px){.sk li{grid-template-columns:minmax(0,280px) minmax(0,1fr)}}
+.sk b{font-weight:600}
+.sk small{display:block;color:var(--ink2);font-size:14px}
+.sk p{color:var(--ink2)}
+
+.after{padding:88px 0 96px}
+.steps{display:grid;gap:16px;margin-top:32px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.steps li{padding:22px;border-radius:22px;background:var(--bg2);display:grid;gap:6px;align-content:start}
+.steps b{font-size:19px;font-weight:600;letter-spacing:-.014em}
+.steps p{color:var(--ink2);font-size:16px}
+footer{border-top:1px solid var(--line);padding:28px 0 48px;color:var(--ink2);font-size:14px}
+
+/* full size */
+dialog.full{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#1d1d1f;color:#f5f5f7}
+dialog.full[open]{display:grid;grid-template-rows:auto minmax(0,1fr)}
+dialog.full::backdrop{background:rgba(0,0,0,.6)}
+dialog.full .bar{display:flex;align-items:center;gap:12px;min-height:52px;padding:4px max(8px,env(safe-area-inset-right,0px)) 4px max(18px,env(safe-area-inset-left,0px))}
+dialog.full .bar b{flex:1;font-size:17px;font-weight:600}
+dialog.full .x{min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:none;color:#2997ff;font-size:17px;font-weight:600;cursor:pointer}
+dialog.full iframe{width:100%;height:100%;border:0;background:#fff}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <h1>Pick one look for Forge.</h1>
+  <p class="sub">Three ways to make every Forge tool feel like Apple made it. Each one is a working prototype of Right Variant on its real December 2026 data. Change a choice in one phone and the other two follow.</p>
+  <p class="rec"><b>My pick is A, Native.</b> People open these tools to settle one question, then come back to check it. Nothing is quicker to learn than the patterns they already use on their phone every day, and it fits all ten tools, from a variant picker to a loan check.</p>
+</header>
+
+<section class="stage" aria-label="Live prototypes">
+  <div class="picker" id="picker"><button type="button" data-go="0" aria-current="true">Native</button><button type="button" data-go="1">Showroom</button><button type="button" data-go="2">Liquid Glass</button></div>
+  <div class="devs" id="devs" tabindex="0" aria-label="Prototypes, scroll sideways">
+    <figure class="dev"><div class="bezel"><div class="scr"><iframe src="a-native.html#phone" title="Direction A, Native: live prototype"></iframe></div></div>
+      <figcaption><b>A. Native</b><span>An iPhone app: grouped lists, sheets you flick away, the answer floating while you scroll.</span><span class="acts"><button type="button" class="pill" data-open="a-native.html" data-t="A. Native">Open full size</button><a class="lnk" href="#native">How it works</a></span></figcaption></figure>
+    <figure class="dev"><div class="bezel"><div class="scr"><iframe src="b-showroom.html#phone" title="Direction B, Showroom: live prototype"></iframe></div></div>
+      <figcaption><b>B. Showroom</b><span>A store configurator: every choice is a tile that says what it costs.</span><span class="acts"><button type="button" class="pill" data-open="b-showroom.html" data-t="B. Showroom">Open full size</button><a class="lnk" href="#showroom">How it works</a></span></figcaption></figure>
+    <figure class="dev"><div class="bezel"><div class="scr"><iframe src="c-glass.html#phone" title="Direction C, Liquid Glass: live prototype"></iframe></div></div>
+      <figcaption><b>C. Liquid Glass</b><span>The Weather app: one giant price on a colour field, glass modules, a dock of controls.</span><span class="acts"><button type="button" class="pill" data-open="c-glass.html" data-t="C. Liquid Glass">Open full size</button><a class="lnk" href="#glass">How it works</a></span></figcaption></figure>
+  </div>
+  <p class="note">Scroll inside each phone, tap anything. Open full size to see the layout at your screen's width.</p>
+</section>
+
+<section class="dir wrap" id="native" aria-labelledby="nativeH">
+  <div class="dh"><span class="lt" aria-hidden="true">A</span><h2 id="nativeH">Native</h2><p class="tag mine">Recommended. Feels like Settings, Wallet and the App Store.</p></div>
+  <div class="cols">
+    <div class="facts">
+      <div><h3>What it is</h3><p>An iPhone app in a browser. A large title that tucks into a frosted bar, your Creta in a card with its number plate, then grouped lists: what you need, worth knowing, every variant, every trim. Detail opens in sheets.</p></div>
+      <div><h3>Best at</h3><p>Being learned in no time. Every control is one people use daily, so the tools disappear and the answer stays. Dense facts fit without feeling dense, and the same parts work for a variant picker, a calculator or a checklist.</p></div>
+      <div><h3>What it costs</h3><p>It is quiet. It won't wow on first sight; it wins on the second visit. On a wide screen it reads as an app, not a website.</p></div>
+    </div>
+    <div class="moves"><h3>Signature moves</h3><ul>
+      <li><b>Large title</b> that collapses into a frosted bar as you scroll.</li>
+      <li><b>Segmented controls</b> with a thumb that slides and squeezes when held.</li>
+      <li><b>Prices that roll</b>: only the digits that change move.</li>
+      <li><b>Sheets you can flick away</b>; the page behind shrinks back, like iOS.</li>
+      <li><b>Must-haves in a sheet</b> with the live answer pinned on top.</li>
+      <li><b>An answer capsule</b> rises from the bottom when the card scrolls away.</li>
+    </ul></div>
+  </div>
+  <figure class="desk"><div class="frame"><img src="img/a-desktop.webp" width="2560" height="1600" alt="Direction A on a desktop: a sticky sidebar with fuel, gearbox, budget and must-haves on the left, the Creta card and grouped lists on the right" loading="lazy"></div><figcaption>On a desktop the inputs sit in a sidebar that stays put; the answer and lists fill the right.</figcaption></figure>
+</section>
+
+<section class="dir wrap" id="showroom" aria-labelledby="showH">
+  <div class="dh"><span class="lt" aria-hidden="true">B</span><h2 id="showH">Showroom</h2><p class="tag">Feels like buying an iPhone on apple.com.</p></div>
+  <div class="cols">
+    <div class="facts">
+      <div><h3>What it is</h3><p>A configurator. A big headline, then each choice as a set of tiles. Your Creta stays beside the tiles on a desktop and in a frosted bar on a phone. Below: a black band on why it's the one, a compare table, every variant by price and a gallery of trims.</p></div>
+      <div><h3>Best at</h3><p>Decisions with money attached. Every option shows its price impact before you tap it: "From ₹15.71 lakh", "+₹2.13 lakh". It reads as a product, not a form, and it is strongest on a desktop.</p></div>
+      <div><h3>What it costs</h3><p>A long page, and the store feel can read as selling. Harder to fit to tools that are mostly a calculator, such as the loan or fuel-payback checks.</p></div>
+    </div>
+    <div class="moves"><h3>Signature moves</h3><ul>
+      <li><b>Two-tone questions</b>: "Fuel. Which do you prefer?"</li>
+      <li><b>Tiles that price themselves</b>, including "Included" for features your pick already has.</li>
+      <li><b>A black band</b> with three big numbers: what you save, must-haves met, mileage.</li>
+      <li><b>Compare columns</b> you can switch to any variant, ticks and dashes like apple.com.</li>
+      <li><b>A sideways gallery</b> of trims with paddle buttons and a details sheet.</li>
+      <li><b>Numbered footnotes</b> for prices, on-road estimates and sources.</li>
+    </ul></div>
+  </div>
+  <figure class="desk"><div class="frame"><img src="img/b-desktop.webp" width="2560" height="1600" alt="Direction B on a desktop: a centred headline, a large number-plate summary on the left and choice tiles with prices on the right" loading="lazy"></div><figcaption>On a desktop your Creta stays beside the choices, like the product image in a store.</figcaption></figure>
+</section>
+
+<section class="dir wrap" id="glass" aria-labelledby="glassH">
+  <div class="dh"><span class="lt" aria-hidden="true">C</span><h2 id="glassH">Liquid Glass</h2><p class="tag">Feels like the Weather app and iOS 26.</p></div>
+  <div class="cols">
+    <div class="facts">
+      <div><h3>What it is</h3><p>The answer as one giant number on a colour field. Frosted glass modules below it: you save, step up, also fits, mileage, every variant, every trim. The controls live in a glass dock that grows up from the bottom.</p></div>
+      <div><h3>Best at</h3><p>Being read at a glance. Colour tells you the state before you read a word: blue for petrol, teal for diesel, amber when you are over budget. Price ranges drawn like a ten-day forecast are instantly clear.</p></div>
+      <div><h3>What it costs</h3><p>Hardest to keep readable: white text on moving colour needs care and a solid fallback, glass everywhere drifts into decoration, and it is the heaviest to draw on older phones.</p></div>
+    </div>
+    <div class="moves"><h3>Signature moves</h3><ul>
+      <li><b>A thin 100-point price</b> that rolls when your answer changes.</li>
+      <li><b>The sky drifts</b> to a new colour when you change fuel or go over budget.</li>
+      <li><b>A dock that morphs</b> from a summary pill into the full controls and brings the answer into view.</li>
+      <li><b>Forecast bars</b> for every variant and each trim's price range, on one price scale.</li>
+      <li><b>Frosted sheets</b> for what you skip, what a step up adds and sources.</li>
+    </ul></div>
+  </div>
+  <figure class="desk"><div class="frame"><img src="img/c-desktop.webp" width="2560" height="1600" alt="Direction C on a desktop: a glass controls panel on the left, a giant price and glass modules with price bars on a deep blue colour field" loading="lazy"></div><figcaption>On a desktop the dock becomes a glass panel beside the answer.</figcaption></figure>
+</section>
+
+<section class="always" aria-labelledby="alwaysH">
+  <div class="wrap">
+    <h2 id="alwaysH">Whatever you pick.</h2>
+    <p class="lead">These fixes come with every direction. They answer what the audit found wrong with the tools today.</p>
+    <div class="agrid">
+      <figure class="before"><img src="img/before.webp" width="780" height="1688" alt="Right Variant today on a phone: a blue banner, a condensed headline and the answer written as paragraphs" loading="lazy"><figcaption>Right Variant today: its own banner and fonts, a verdict written as paragraphs, and the controls a long scroll from the answer they change.</figcaption></figure>
+      <ul class="fixes" id="fixes"></ul>
+    </div>
+  </div>
+</section>
+
+<section class="skills wrap" aria-labelledby="skH">
+  <h2 id="skH">Built with these skills.</h2>
+  <p class="lead">The most-used UI and UX skills on GitHub, read in full and applied to every prototype.</p>
+  <ul class="sk" id="sk"></ul>
+</section>
+
+<section class="after wrap" aria-labelledby="afterH">
+  <h2 id="afterH">After you pick.</h2>
+  <p class="lead">The chosen direction becomes the standard for every tool, and for every tool Forge builds next.</p>
+  <ol class="steps" id="steps"></ol>
+</section>
+
+<footer><div class="wrap">Prototypes use Right Variant's data: Hyundai Creta prices as of 15 Dec 2026, ex-showroom Delhi. They share one saved state in your browser, so a change in one shows in the others.</div></footer>
+
+<dialog class="full" id="full" aria-labelledby="fullT"><div class="bar"><b id="fullT">Prototype</b><button type="button" class="x" id="fullX">Done</button></div><iframe id="fullF" title="Prototype, full size"></iframe></dialog>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+
+  const fixes = [
+    ['One family', 'All ten tools and Forge HQ share one type, spacing, set of controls and motion. Each tool keeps a single colour of its own.'],
+    ['The answer stays in view', 'Change a choice and you see the answer change: a floating capsule, a summary that stays put, or a dock.'],
+    ['Verdict first', 'A name, a price and three facts. The reasoning opens on demand instead of filling the screen.'],
+    ['Controls people know', 'Segmented controls, sliders with a live value, checklists and sheets, with 44-point targets throughout.'],
+    ['Motion that explains', 'Numbers roll, answers swap with a short blur, sheets follow your finger and spring back. All of it stops under Reduce Motion.'],
+    ['Trust one tap away', 'Prices carry their date and basis as numbered notes; sources and how it works open in a sheet.'],
+    ['No template tells', 'Out go coloured side bars, cards inside cards, star glyphs and the repeated "Example:" lines.'],
+    ['Accessible by default', 'AA contrast in light and dark, visible focus, screen-reader labels, and Reduce Transparency and Increase Contrast respected.']
+  ];
+  $('#fixes').innerHTML = fixes.map(([b, p]) => `<li>${tick}<div><b>${esc(b)}</b><p>${esc(p)}</p></div></li>`).join('');
+
+  const skills = [
+    ['Frontend design', 'anthropics/skills', 'Commit to one bold direction per prototype and spend the boldness in one place.'],
+    ['UI UX Pro Max', 'nextlevelbuilder/ui-ux-pro-max-skill', 'Liquid Glass only on navigation and controls, with a solid fallback; target sizes, press feedback and contrast rules.'],
+    ['Impeccable', 'pbakaus/impeccable', 'Operate mode: familiar patterns for tools people return to, every state designed, the list of things to refuse.'],
+    ['Apple design and design engineering', 'emilkowalski/skills', 'Springs, press feedback on touch-down, sheets dismissed by velocity, rolling numbers, blur to hide a swap.'],
+    ['Taste', 'Leonxlnx/taste-skill', 'One system: one button pair, one card style, one radius scale, one way to write.'],
+    ['Web interface guidelines', 'vercel-labs/agent-skills', 'Touch handling, tabular numbers, live regions, focus rings, theme colour, reduced motion.'],
+    ['Apple Human Interface Guidelines', 'raintree-technology/apple-hig-skills', 'Content over chrome, system colours, progressive disclosure, as few modal moments as possible.']
+  ];
+  $('#sk').innerHTML = skills.map(([n, r, w]) => `<li><div><b>${esc(n)}</b><small>${esc(r)}</small></div><p>${esc(w)}</p></li>`).join('');
+
+  const steps = [
+    ['A shared kit', 'The pick becomes one set of styles, controls and motion that every tool loads the same way.'],
+    ['Ten tools and HQ', 'Each tool is rebuilt on the kit, keeping its data, its logic and its link.'],
+    ['The forge skill', 'The template and design rules change, so every new tool ships with the new look.'],
+    ['Tested, then live', 'Every tool is checked on a phone, a pane and a desktop, light and dark, then republished at the same link.']
+  ];
+  $('#steps').innerHTML = steps.map(([b, p]) => `<li><b>${esc(b)}</b><p>${esc(p)}</p></li>`).join('');
+
+  // scale each live phone to its frame
+  const fit = () => $$('.scr').forEach(s => s.style.setProperty('--k', s.clientWidth / 390));
+  const ro = new ResizeObserver(fit); $$('.scr').forEach(s => ro.observe(s)); fit();
+
+  // small screens: the picker scrolls the phones and follows them
+  const devs = $('#devs'), cards = $$('.dev', devs), pick = $$('#picker button');
+  const go = i => cards[i].scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'nearest', inline: 'center'});
+  pick.forEach(b => b.addEventListener('click', () => go(+b.dataset.go)));
+  // the picker marks whichever phone shows most
+  const seen = new Map();
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => seen.set(e.target, e.intersectionRatio));
+    let bi = 0, best = -1;
+    cards.forEach((c, i) => { const r = seen.get(c) || 0; if (r > best + .01) { best = r; bi = i; } });
+    pick.forEach((b, j) => b.setAttribute('aria-current', bi === j));
+  }, {root: devs, threshold: [0, .25, .5, .75, 1]});
+  cards.forEach(c => io.observe(c));
+  devs.addEventListener('keydown', e => {
+    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    const i = Math.max(0, pick.findIndex(b => b.getAttribute('aria-current') === 'true'));
+    const n = Math.max(0, Math.min(cards.length - 1, i + (e.key === 'ArrowRight' ? 1 : -1)));
+    if (n !== i) { e.preventDefault(); go(n); }
+  });
+
+  // full size
+  const dlg = $('#full'), frame = $('#fullF');
+  document.addEventListener('click', e => {
+    const b = e.target.closest('[data-open]'); if (!b) return;
+    frame.src = b.dataset.open; frame.title = b.dataset.t + ', full size'; $('#fullT').textContent = b.dataset.t;
+    dlg.showModal(); $('#fullX').focus();
+  });
+  $('#fullX').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('close', () => { frame.src = 'about:blank'; });
+}
+</script>
+</body>
+</html>

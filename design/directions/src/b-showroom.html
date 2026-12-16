@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Right Variant</title>
+<meta name="claude:search" content="Right Variant, Showroom direction: a Hyundai Creta variant finder laid out like a car configurator on a product website. Choose fuel, gearbox, budget and must-have features as tiles that show what each choice costs; your Creta and its price stay in view, then why it is the one, a side-by-side compare, every variant by price and a gallery of trims.">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap">
+<style>
+/*@FXCSS*/
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#fff,#000);
+  --bg2:light-dark(#f5f5f7,#161617);
+  --tile:light-dark(#fff,#1d1d1f);
+  --ink:light-dark(#1d1d1f,#f5f5f7);
+  --ink2:light-dark(#6e6e73,#a1a1a6);
+  --line:light-dark(#d2d2d7,#424245);
+  --edge:light-dark(#86868b,#6e6e73);
+  --link:light-dark(#0066cc,#2997ff);
+  --tint:light-dark(#0071e3,#2997ff);
+  --btn:#0071e3;
+  --green:light-dark(#248a3d,#30d158);
+  --orange:light-dark(#b64400,#ff9f0a);
+  --band:light-dark(#000,#161617);
+  --glass:light-dark(rgba(251,251,253,.8),rgba(22,22,23,.8));
+  --sheet-bg:light-dark(#fff,#1d1d1f);--sheet-ink:var(--ink);--sheet-muted:var(--ink2);
+  --toast-bg:light-dark(rgba(29,29,31,.92),rgba(245,245,247,.94));--toast-ink:light-dark(#fff,#1d1d1f);
+  --seg-track:light-dark(#e8e8ed,#333336);--seg-thumb:light-dark(#fff,#6e6e73);--seg-ink:var(--ink);
+  --f:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  --w:1024px;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.47 var(--f);letter-spacing:-.011em;overflow-x:clip;-webkit-font-smoothing:antialiased;font-optical-sizing:auto;text-rendering:optimizeLegibility}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance;font-weight:600}
+p{text-wrap:pretty}
+ul,ol{margin:0;padding:0;list-style:none}
+a,.link{color:var(--link);text-decoration:none;cursor:pointer}
+a:hover,.link:hover{text-decoration:underline}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+.link{border:0;background:none;padding:10px 0;font-size:17px;text-align:left}
+svg{display:block}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid var(--tint);outline-offset:3px;border-radius:8px}
+.num{font-variant-numeric:tabular-nums}
+.wrap{max-width:var(--w);margin:0 auto;padding:0 max(22px,env(safe-area-inset-left,0px))}
+sup.fn{font-size:.6em;line-height:0;vertical-align:.6em;font-weight:400;margin-left:1px}
+
+/* local nav: frosted, sticky, one action */
+.lnav{position:sticky;top:0;z-index:30;height:52px;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 1px 0 color-mix(in srgb,var(--line) 80%,transparent)}
+.lnav .in{height:100%;display:flex;align-items:center;gap:24px}
+.lnav .name{flex:1;font-size:21px;font-weight:600;letter-spacing:.004em;white-space:nowrap}
+.lnav .links{display:none;gap:24px}
+.lnav .links a{color:var(--ink);font-size:13px;opacity:.85;padding:14px 0;letter-spacing:-.005em}
+.lnav .links a:hover{opacity:1;color:var(--link);text-decoration:none}
+@media(min-width:760px){.lnav .links{display:flex}}
+.pill{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 22px;border-radius:980px;border:0;background:var(--btn);color:#fff;font-size:17px;font-weight:500;cursor:pointer;white-space:nowrap;transition:background-color 160ms var(--ease-out),transform 160ms var(--ease-out)}
+.pill:hover{background:#0077ed}
+.pill.sm{min-height:28px;padding:4px 14px;font-size:13px;font-weight:500}
+.pill.sm::after{content:"";position:absolute;inset:-8px -4px}
+
+/* hero */
+.hero{text-align:center;padding:52px 0 36px}
+.hero h1{font-size:40px;line-height:1.1;letter-spacing:-.022em}
+.hero .sub{margin:12px auto 0;max-width:640px;font-size:19px;line-height:1.42;color:var(--ink2);text-wrap:balance}
+.hero .ex{text-wrap:balance}
+.hero .ex{margin-top:14px;font-size:15px;color:var(--ink2)}
+.hero .link{font-size:15px;padding:12px 0}
+@media(min-width:760px){.hero{padding:76px 0 52px}.hero h1{font-size:56px;line-height:1.07}.hero .sub{font-size:21px}}
+
+/* configurator: your Creta stays in view, choices on the right */
+.config{display:grid;gap:44px;padding-bottom:80px}
+@media(min-width:900px){.config{grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:56px;align-items:start}.sumcol{position:sticky;top:72px}}
+.sum{display:grid;gap:22px}
+.stage{position:relative;display:grid;place-items:center;min-height:190px;padding:28px 18px;border-radius:28px;background:var(--bg2);overflow:hidden}
+@media(min-width:900px){.stage{min-height:290px}}
+.expill{position:absolute;top:14px;left:16px;font-size:12px;font-weight:600;color:var(--ink2);background:var(--tile);padding:4px 10px;border-radius:999px}
+.plate{display:inline-flex;align-items:stretch;max-width:100%;border:2px solid #1d1d1f;border-radius:12px;background:#fff;color:#000;overflow:hidden;box-shadow:0 18px 40px -18px rgba(0,0,0,.45),0 2px 0 rgba(0,0,0,.12)}
+.plate .ind{display:flex;align-items:flex-end;justify-content:center;background:#1446a0;color:#fff;font-size:11px;font-weight:700;letter-spacing:.04em;padding:0 7px 7px;min-width:34px}
+.plate .txt{font-size:clamp(30px,9vw,46px);line-height:1.05;font-weight:700;letter-spacing:.01em;padding:10px 18px 9px;text-transform:uppercase;overflow-wrap:anywhere}
+.nomatch{font-size:28px;font-weight:600;color:var(--ink2)}
+.sum-b{display:grid;gap:4px}
+.kick{font-size:15px;font-weight:600}
+.warn{color:var(--orange)}
+.sum-name{font-size:28px;line-height:1.14;letter-spacing:-.016em}
+.sum-pt{color:var(--ink2)}
+.sum-price{font-size:24px;font-weight:600;letter-spacing:-.01em;margin-top:12px}
+.sum-sub{color:var(--ink2);font-size:15px}
+.has{display:grid;gap:9px;margin-top:16px;padding-top:16px;border-top:1px solid var(--line)}
+.has li{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}
+.has .ic{width:18px;height:18px;flex:none;color:var(--green);stroke-width:2.4;margin-top:1px}
+.sum-none,.sum-near{color:var(--ink2);font-size:15px;margin-top:14px}
+.sum-near b{color:var(--ink);font-weight:600}
+.sum-act{display:flex;align-items:center;gap:22px;flex-wrap:wrap;margin-top:20px}
+
+.steps{display:grid;gap:48px}
+.step{display:grid;gap:14px}
+.step h2{font-size:24px;line-height:1.17;letter-spacing:-.012em;color:var(--ink2)}
+.step h2 b{color:var(--ink);font-weight:600}
+.step .note{color:var(--ink2);font-size:15px;margin-top:-4px}
+.step .acts{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.step .acts .link{font-size:15px}
+.tiles{display:grid;gap:12px}
+.tile{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:62px;padding:14px 18px;border-radius:14px;background:var(--tile);box-shadow:inset 0 0 0 1px var(--edge);cursor:pointer;transition:box-shadow 180ms var(--ease-out),transform 160ms var(--ease-out)}
+@media(hover:hover){.tile:hover{box-shadow:inset 0 0 0 1px var(--ink)}}
+.tile:has(input:checked){box-shadow:inset 0 0 0 2px var(--tint)}
+.tile:active{transform:scale(.985)}
+.tile input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;border-radius:inherit}
+.tile:has(input:focus-visible){outline:2px solid var(--tint);outline-offset:3px}
+.tile .nm{font-size:17px;font-weight:600;line-height:1.25}
+.tile .pr{font-size:14px;color:var(--ink2);text-align:right;white-space:nowrap;transition:color 200ms var(--ease-out)}
+.ftiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ftile{flex-direction:column;align-items:flex-start;justify-content:space-between;min-height:94px;padding:14px 14px 12px 16px}
+.ftile .nm{font-size:15px;padding-right:24px}
+.ftile .pr{text-align:left;font-size:13px;white-space:normal}
+.ftile .pr.inc{color:var(--green)}
+.ftile .tick{position:absolute;top:12px;right:12px;width:20px;height:20px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--edge);display:grid;place-items:center;transition:background-color 180ms var(--ease-out),box-shadow 180ms var(--ease-out)}
+.ftile .tick .ic{width:12px;height:12px;stroke:#fff;stroke-width:3.4;opacity:0;transform:scale(.4);transition:opacity 140ms var(--ease-out),transform 360ms var(--spring-bouncy)}
+.ftile:has(input:checked) .tick{background:var(--tint);box-shadow:none}
+.ftile:has(input:checked) .tick .ic{opacity:1;transform:none}
+.budget{display:grid;gap:6px;padding:18px 18px 12px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--edge)}
+.budget output{font-size:24px;font-weight:600;letter-spacing:-.012em}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(var(--tint),var(--tint)) 0/var(--p) 100% no-repeat,var(--line)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--line)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:var(--tint)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.2);transition:transform 160ms var(--ease-out)}
+input[type=range]::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 3px 8px rgba(0,0,0,.2)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.12)}
+.scale{display:flex;justify-content:space-between;color:var(--ink2);font-size:13px}
+
+/* why this one: the dark band */
+.band{background:var(--band);color:#f5f5f7;padding:84px 0 92px}
+.band-h{font-size:40px;line-height:1.1;letter-spacing:-.022em;max-width:860px}
+.band-h span{color:#86868b}
+.stats{display:grid;gap:36px;margin-top:52px}
+.stat b{display:block;font-size:44px;line-height:1.08;font-weight:600;letter-spacing:-.022em}
+.stat span{display:block;margin-top:8px;color:#a1a1a6;font-size:17px;line-height:1.42;max-width:300px}
+.band-links{display:grid;justify-items:start;gap:2px;margin-top:52px;padding-top:24px;border-top:1px solid #424245}
+.band .link{color:#2997ff;font-size:19px}
+@media(min-width:760px){.band{padding:112px 0 120px}.band-h{font-size:56px;line-height:1.07}.stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:72px}.stat b{font-size:56px}}
+
+/* sections */
+.sec{padding:80px 0}
+.sec.gray{background:var(--bg2)}
+.sec-h{font-size:32px;line-height:1.125;letter-spacing:-.018em}
+.sec-sub{color:var(--ink2);font-size:19px;line-height:1.42;margin-top:10px;max-width:640px}
+@media(min-width:760px){.sec{padding:110px 0}.sec-h{font-size:48px;line-height:1.08}}
+
+/* compare */
+.cmp{--n:2;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:16px;margin-top:44px}
+@media(max-width:699px){.cmp .c3{display:none!important}}
+@media(min-width:700px){.cmp{--n:3;column-gap:28px}}
+.colh{display:grid;gap:8px;justify-items:center;text-align:center;align-content:start;padding-bottom:26px}
+.colh select{-webkit-appearance:none;appearance:none;width:100%;min-height:44px;padding:10px 32px 10px 14px;border-radius:12px;border:1px solid var(--edge);background:var(--tile) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2386868b' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center/14px;color:var(--ink);font:inherit;font-size:16px;font-weight:500;cursor:pointer;margin-bottom:14px}
+.miniplate{display:inline-flex;border:1.5px solid #1d1d1f;border-radius:7px;overflow:hidden;background:#fff;color:#000;font-weight:700;font-size:15px;text-transform:uppercase;box-shadow:0 10px 24px -14px rgba(0,0,0,.5)}
+.miniplate i{font-style:normal;background:#1446a0;color:#fff;font-size:8px;padding:0 4px 3px;display:flex;align-items:flex-end}
+.miniplate span{padding:4px 9px 3px;white-space:nowrap}
+.colh .cn{font-size:19px;line-height:1.2;margin-top:6px}
+.colh .cp{font-size:17px}
+.colh .cs{font-size:14px;color:var(--ink2);line-height:1.35}
+.colh .you{font-size:12px;font-weight:600;color:var(--orange)}
+.crow{grid-column:1/-1;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));column-gap:inherit;padding:16px 0 18px;border-top:1px solid var(--line)}
+.crow .rl{grid-column:1/-1;font-size:14px;color:var(--ink2);margin-bottom:10px}
+.crow .rl.must{color:var(--ink);font-weight:600}
+.crow .cv{display:grid;justify-items:center;text-align:center;font-size:15px;line-height:1.35}
+.crow .cv .ic{width:22px;height:22px;stroke-width:2.2}
+.crow .cv.y .ic{color:var(--ink)}
+.crow .cv.n{color:var(--ink2)}
+.crow .cv.q .ic{color:var(--orange)}
+.crow .same{grid-column:1/-1;font-size:15px;color:var(--ink2);line-height:1.45}
+
+/* every variant */
+.plist{margin-top:40px;border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:minmax(0,1fr) auto 14px;gap:2px 16px;align-items:center;width:100%;padding:16px 2px;border:0;border-bottom:1px solid var(--line);background:none;text-align:left;cursor:pointer;color:var(--ink)}
+.prow .pn{font-size:17px;font-weight:600;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.prow .ps{grid-column:1;font-size:14px;color:var(--ink2)}
+.prow .pp{grid-row:1/3;grid-column:2;font-size:17px}
+.prow>.ic{grid-row:1/3;grid-column:3;color:var(--ink2);width:14px;height:14px;stroke-width:2.6}
+@media(hover:hover){.prow:hover .pn{color:var(--link)}}
+.prow:active{opacity:.6}
+.yp{font-size:13px;font-weight:600;color:var(--orange)}
+.prow.fit .ps b{color:var(--green);font-weight:500}
+.plist-note{color:var(--ink2);font-size:14px;margin-top:16px}
+
+/* trims gallery */
+.gal{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;padding:40px max(22px,calc((100% - var(--w)) / 2 + 22px)) 10px;scroll-padding-inline:max(22px,calc((100% - var(--w)) / 2 + 22px))}
+.gal::-webkit-scrollbar{display:none}
+.gal:focus-visible{outline-offset:-4px;border-radius:28px}
+.card{flex:none;width:min(80vw,330px);min-height:370px;scroll-snap-align:start;position:relative;display:flex;flex-direction:column;gap:8px;padding:30px 28px 88px;border-radius:28px;background:var(--bg2)}
+.sec.gray .card{background:var(--tile)}
+.card .cnum{font-size:14px;color:var(--ink2);font-weight:500}
+.card h3{font-size:30px;line-height:1.12;letter-spacing:-.018em}
+.card .cp{font-size:17px;color:var(--ink2)}
+.card .cd{font-size:19px;line-height:1.38;letter-spacing:-.014em;margin-top:auto;font-weight:600}
+.card .more{position:absolute;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:light-dark(#333336,#f5f5f7);color:light-dark(#fff,#1d1d1f);display:grid;place-items:center;cursor:pointer}
+.card .more .ic{width:18px;height:18px;stroke-width:2.6}
+.paddles{display:flex;justify-content:flex-end;gap:14px;margin-top:22px}
+.pad{width:44px;height:44px;border-radius:50%;border:0;background:light-dark(#e8e8ed,#333336);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:opacity 200ms var(--ease-out)}
+.pad .ic{width:18px;height:18px;stroke-width:2.6}
+.pad:disabled{opacity:.36;cursor:default}
+
+/* footnotes */
+.foot{background:var(--bg2);color:var(--ink2);font-size:13px;line-height:1.47;padding:36px 0 calc(116px + env(safe-area-inset-bottom,0px))}
+.sec.gray+.foot{box-shadow:0 -1px 0 var(--line)}
+.foot .wrap{display:grid;gap:14px}
+.fns{display:grid;gap:10px;padding-bottom:20px;border-bottom:1px solid var(--line)}
+.fns li{position:relative;padding-left:20px}
+.fns li b{position:absolute;left:0;font-weight:400}
+.foot h3{font-size:13px;color:var(--ink);font-weight:600;margin-top:6px}
+.src{display:grid;gap:6px}
+.foot a{color:var(--link)}
+
+/* sticky summary bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);box-shadow:0 -1px 0 color-mix(in srgb,var(--line) 80%,transparent);padding-bottom:env(safe-area-inset-bottom,0px);transform:translateY(105%);transition:transform 300ms var(--ease-out)}
+.bar.on{transform:none;transition:transform 540ms var(--spring-sheet)}
+.bar-in{display:flex;align-items:center;gap:14px;min-height:70px}
+.bar-t{flex:1;display:grid;line-height:1.28}
+.bar-t b{font-size:17px;font-weight:600}
+.bar-t span{font-size:15px;color:var(--ink2)}
+
+/* sheet content */
+.slead{color:var(--ink2);margin:0 0 16px}
+.sgroup{margin:0 0 22px}
+.sgroup h3{font-size:14px;color:var(--ink2);font-weight:600;margin:0 0 4px}
+.srow{position:relative;display:flex;align-items:center;gap:14px;min-height:52px;padding:10px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.srow input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.srow .box{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--edge);display:grid;place-items:center;transition:background-color 180ms var(--ease-out)}
+.srow .box .ic{width:13px;height:13px;stroke:#fff;stroke-width:3.4;opacity:0;transform:scale(.4);transition:opacity 140ms var(--ease-out),transform 360ms var(--spring-bouncy)}
+.srow:has(input:checked) .box{background:var(--tint);box-shadow:none}
+.srow:has(input:checked) .box .ic{opacity:1;transform:none}
+.srow:has(input:focus-visible){outline:2px solid var(--tint);outline-offset:2px;border-radius:8px}
+.srow .tx{display:grid;line-height:1.3}
+.srow small{color:var(--ink2);font-size:13px}
+.live{position:sticky;top:-4px;z-index:1;display:grid;gap:1px;padding:12px 16px;margin-bottom:18px;border-radius:14px;background:var(--bg2)}
+.live small{color:var(--ink2);font-size:13px}
+.live b{font-size:17px}
+.slist{border-top:1px solid var(--line)}
+.slist li{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line);font-size:16px}
+.slist .ic{width:18px;height:18px;flex:none;margin-top:2px;color:var(--green);stroke-width:2.4}
+.slist.minus .ic{color:var(--ink2)}
+.sh3{font-size:14px;color:var(--ink2);font-weight:600;margin:18px 0 6px}
+@media (prefers-reduced-transparency:reduce){.lnav,.bar{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media (prefers-contrast:more){:root{--line:light-dark(#86868b,#86868b);--ink2:light-dark(#424245,#d2d2d7);--edge:var(--ink)}}
+</style>
+</head>
+<body>
+<nav class="lnav" aria-label="Right Variant">
+  <div class="wrap in">
+    <span class="name">Right Variant</span>
+    <div class="links"><a href="#why">Why this one</a><a href="#compare">Compare</a><a href="#all">Prices</a><a href="#trims">Trims</a></div>
+    <button type="button" class="pill sm press" id="shareTop">Copy</button>
+  </div>
+</nav>
+<main>
+  <header class="hero wrap">
+    <h1>Find your Creta.</h1>
+    <p class="sub" id="introMeta">The cheapest variant with everything you want, out of all 38. Prices as of 15 Dec 2026.</p>
+    <p class="ex" id="exampleNote">Showing an example buyer. Change anything and your Creta updates.</p>
+    <button type="button" class="link" id="exampleBtn">Back to the example</button>
+  </header>
+
+  <div class="wrap config">
+    <div class="sumcol"><section id="answer" aria-live="polite" aria-label="Your Creta"></section></div>
+    <form id="f" class="steps" autocomplete="off" aria-label="What you need">
+      <section class="step" aria-labelledby="fuelH">
+        <h2 id="fuelH"><b>Fuel.</b> Which do you prefer?</h2>
+        <div class="tiles" role="radiogroup" aria-labelledby="fuelH">
+          <label class="tile"><input type="radio" name="fuel" id="fuel-petrol" value="petrol"><span class="nm">Petrol</span><span class="pr" data-opt="fuel:petrol"></span></label>
+          <label class="tile"><input type="radio" name="fuel" id="fuel-diesel" value="diesel"><span class="nm">Diesel</span><span class="pr" data-opt="fuel:diesel"></span></label>
+          <label class="tile"><input type="radio" name="fuel" id="fuel-any" value="any"><span class="nm">No preference</span><span class="pr" data-opt="fuel:any"></span></label>
+        </div>
+      </section>
+      <section class="step" aria-labelledby="gearH">
+        <h2 id="gearH"><b>Gearbox.</b> Shift yourself, or let it?</h2>
+        <div class="tiles" role="radiogroup" aria-labelledby="gearH">
+          <label class="tile"><input type="radio" name="gear" id="gear-manual" value="manual"><span class="nm">Manual</span><span class="pr" data-opt="gear:manual"></span></label>
+          <label class="tile"><input type="radio" name="gear" id="gear-auto" value="auto"><span class="nm">Automatic</span><span class="pr" data-opt="gear:auto"></span></label>
+          <label class="tile"><input type="radio" name="gear" id="gear-any" value="any"><span class="nm">No preference</span><span class="pr" data-opt="gear:any"></span></label>
+        </div>
+      </section>
+      <section class="step" aria-labelledby="budH">
+        <h2 id="budH"><b>Budget.</b> How much will you spend?</h2>
+        <div class="budget">
+          <output id="budgetOut" for="budget" class="num">Up to ₹16 lakh</output>
+          <input type="range" id="budget" min="11" max="21" step="0.25" value="16" aria-labelledby="budH" aria-describedby="budgetOut">
+          <div class="scale" aria-hidden="true"><span>₹11 lakh</span><span>No limit</span></div>
+        </div>
+      </section>
+      <section class="step" aria-labelledby="mustH">
+        <h2 id="mustH"><b>Must-haves.</b> What can't you do without?</h2>
+        <p class="note">Each tile shows what adding it costs.</p>
+        <div class="tiles ftiles" id="mustList" role="group" aria-labelledby="mustH"></div>
+        <div class="acts"><button type="button" class="link" id="moreBtn">All features</button><button type="button" class="link" id="clearBtn">Clear all</button></div>
+      </section>
+    </form>
+  </div>
+
+  <section class="band" id="why" aria-labelledby="whyH"></section>
+
+  <section class="sec gray" id="compare" aria-labelledby="cmpH">
+    <div class="wrap">
+      <h2 class="sec-h" id="cmpH">Compare your pick.</h2>
+      <p class="sec-sub">Your pick, the next trim up and the top of the line. Change any column.</p>
+      <div class="cmp" id="cmp"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="all" aria-labelledby="ladderTitle">
+    <div class="wrap">
+      <h2 class="sec-h" id="ladderTitle">Every variant.</h2>
+      <p class="sec-sub" id="ladderSub"></p>
+      <div class="plist" id="bars"></div>
+      <p class="plist-note">Dual-tone paint costs ₹15,000 more. Those versions show only if dual-tone is a must-have.</p>
+    </div>
+  </section>
+
+  <section class="sec gray" id="trims" aria-labelledby="trimH">
+    <div class="wrap"><h2 class="sec-h" id="trimH">Get to know the trims.</h2><p class="sec-sub">Seven trims, each adding to the one before.</p></div>
+    <div class="gal" id="steps" tabindex="0" role="region" aria-label="Trims, scroll sideways"></div>
+    <div class="wrap paddles"><button type="button" class="pad" id="galPrev" aria-label="Previous trims"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" class="pad" id="galNext" aria-label="Next trims"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <ol class="fns" id="fns"></ol>
+      <h3>How it works</h3>
+      <p>Every Creta on sale is listed with its December 2026 ex-showroom price, and each trim's features come from a variant-by-variant table published on 15 Dec 2026. Variants that lack any of your must-haves, or don't match your fuel, gearbox or budget, drop out; the cheapest one left is your pick, and on a tie the better mileage wins. Paddle shifters and the electronic parking brake depend on the gearbox: where the source is unclear, the tool says to check with the dealer.</p>
+      <h3>Sources</h3>
+      <ul class="src" id="srcList"></ul>
+      <p>Independent tool, not affiliated with Hyundai or any site named here. Prices and features change, and on-road figures are estimates; confirm with your dealer before you book.</p>
+    </div>
+  </footer>
+</main>
+
+<div class="bar" id="pickbar" inert>
+  <div class="wrap bar-in">
+    <div class="bar-t"><b id="barName">Your Creta</b><span class="num" id="barPrice"></span></div>
+    <button type="button" class="pill press" id="barBtn">Review</button>
+  </div>
+</div>
+
+<script type="application/json" id="data">@DATA@</script>
+<script>
+{
+/*@FXJS*/
+/*@CORE*/
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const store = {get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+  const R = RV(JSON.parse($('#data').textContent));
+  const {FEAT, V, FI, EXAMPLE, MAXB, lakh, lakhShort, lc, andList, vname, powertrain, pt, money, noteOf, has, meets, missing, gains, list, label, solve, poolName, budgetText, summary, byPrice, plain} = R;
+  const KEY = 'right-variant:creta:v1';
+  const I = {
+    check: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+    dash: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 12h8"/></svg>',
+    q: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17h.01"/></svg>',
+    plus: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+    chev: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>'
+  };
+
+  let S = Object.assign({}, EXAMPLE, store.get(KEY, {}));
+  S.must = (S.must || []).filter(id => FI[id]);
+  if (!['any', 'petrol', 'diesel'].includes(S.fuel)) S.fuel = 'any';
+  if (!['any', 'manual', 'auto'].includes(S.gear)) S.gear = 'any';
+  S.budget = Math.min(MAXB, Math.max(11, Number(S.budget) || 16));
+  const isExample = () => JSON.stringify({fuel: S.fuel, gear: S.gear, budget: S.budget, must: [...S.must].sort()}) === JSON.stringify({...EXAMPLE, must: [...EXAMPLE.must].sort()});
+  const POP = FEAT.filter(f => f.popular);
+  let lastR = null, lastPrice = null, lastBudget = S.budget, cmp = [], cmpBase = null;
+  const plate = v => `<div class="plate" role="img" aria-label="${esc('Creta ' + vname(v))}"><span class="ind">IND</span><span class="txt">${esc(vname(v))}</span></div>`;
+  const mini = v => `<span class="miniplate" aria-hidden="true"><i>IND</i><span>${esc(vname(v))}</span></span>`;
+  const smooth = () => FX.reduce() ? 'auto' : 'smooth';
+
+  // ---------- choices: every tile says what it gets you ----------
+  function renderOptions() {
+    $$('[data-opt]').forEach(el => {
+      const [k, val] = el.dataset.opt.split(':');
+      const r2 = solve({...S, [k]: val});
+      el.textContent = r2.pick ? 'From ' + lakh(r2.pick.price) : r2.over ? lakh(r2.over.price) + ', over budget' : 'No match';
+    });
+  }
+  $('#mustList').innerHTML = POP.map(f => `<label class="tile ftile"><input type="checkbox" id="m-${esc(f.id)}" value="${esc(f.id)}"><span class="nm">${esc(f.label)}</span><span class="pr"></span><span class="tick" aria-hidden="true">${I.check}</span></label>`).join('');
+  function renderMust(r) {
+    const v = r.pick || r.over;
+    POP.forEach(f => {
+      const box = $('#m-' + f.id), pr = box.parentNode.querySelector('.pr');
+      box.checked = S.must.includes(f.id);
+      let d, cls = '';
+      if (v && has(v, f.id) === 1) { d = 'Included'; cls = 'inc'; }
+      else {
+        const r2 = solve({...S, must: S.must.includes(f.id) ? S.must : [...S.must, f.id]});
+        if (r2.pick && r.pick) { const dd = r2.pick.price - r.pick.price; d = dd > 0 ? '+' + money(dd) : 'Same price'; }
+        else if (r2.pick) d = 'From ' + lakh(r2.pick.price);
+        else if (r2.over && r.pick) d = '+' + money(r2.over.price - r.pick.price) + ', over budget';
+        else d = r2.over ? lakh(r2.over.price) + ', over budget' : 'Not available';
+      }
+      pr.textContent = d; pr.className = 'pr ' + cls;
+    });
+    const extra = FEAT.filter(f => !f.popular), picked = extra.filter(f => S.must.includes(f.id)).length;
+    $('#moreBtn').textContent = `All ${FEAT.length} features${picked ? ', ' + picked + ' more picked' : ''}`;
+  }
+  function openFeatures(from) {
+    const groups = [...new Set(FEAT.map(f => f.group))];
+    const body = FX.Sheet.open('All features', `<div class="live" id="liveRes"></div>${groups.map(g => `<div class="sgroup"><h3>${esc(g)}</h3>${FEAT.filter(f => f.group === g).map(f => `<label class="srow"><input type="checkbox" data-f="${esc(f.id)}"${S.must.includes(f.id) ? ' checked' : ''}><span class="box">${I.check}</span><span class="tx">${esc(f.label)}${f.hint ? `<small>${esc(f.hint)}</small>` : ''}</span></label>`).join('')}</div>`).join('')}`, from);
+    liveLine();
+    body.onchange = e => { const id = e.target.dataset.f; if (!id) return; setMust(id, e.target.checked); liveLine(); };
+  }
+  function liveLine() {
+    const el = $('#liveRes'); if (!el) return;
+    const r = solve(S), v = r.pick || r.over;
+    el.innerHTML = `<small>${r.pick ? 'Your Creta' : r.over ? 'Cheapest with all of these, over budget' : 'No exact match'}</small><b>${v ? esc(vname(v)) + ', ' + lakh(v.price) : 'Try dropping one'}</b>`;
+  }
+  function setMust(id, on) { S.must = S.must.filter(x => x !== id); if (on) S.must.push(id); render(); }
+
+  // ---------- your Creta ----------
+  function renderAnswer(r) {
+    const el = $('#answer');
+    const v = r.pick || r.over;
+    const ex = isExample() ? '<span class="expill">Example</span>' : '';
+    let html, key;
+    if (v) {
+      const hasList = r.must.length ? `<ul class="has">${r.must.map(id => `<li>${I.check}<span>${esc(noteOf(id, v))}</span></li>`).join('')}</ul>` : '<p class="sum-none">No must-haves picked, so this is simply the cheapest for your fuel, gearbox and budget.</p>';
+      const near = !r.pick && r.near ? `<p class="sum-near">Within budget, the nearest is <b>${esc(vname(r.near))}</b> at ${lakh(r.near.price)}, without ${esc(andList(missing(r.near, r.must).map(label).map(lc)))}.</p>` : '';
+      html = `<article class="sum" id="pickCard"><div class="stage">${ex}${plate(v)}</div><div class="sum-b">
+        ${r.pick ? '' : `<p class="kick warn">${money(v.price - r.budget)} over your budget</p>`}
+        <h2 class="sum-name">Creta ${esc(vname(v))}</h2>
+        <p class="sum-pt">${esc(powertrain(v))}, ${esc(v.kmpl)} km/l claimed</p>
+        <p class="sum-price"><span class="num" id="bigPrice">${lakh(v.price)}</span><sup class="fn">1</sup></p>
+        ${v.onroad ? `<p class="sum-sub">About ${lakh(v.onroad)} on-road in Delhi.<sup class="fn">2</sup></p>` : ''}
+        ${hasList}${near}
+        ${r.pick ? '<div class="sum-act"><button type="button" class="pill press" id="copyBtn">Copy summary</button><a class="link" href="#why">Why this one</a></div>' : ''}
+      </div></article>`;
+      key = v.id + '|' + r.must.join() + (r.pick ? '' : '|over');
+    } else {
+      const never = r.must.filter(id => !r.P.some(x => has(x, id) === 1));
+      const which = never.length ? andList(never.map(label).map(lc)) : andList(r.must.map(label).map(lc)) + ' together';
+      const where = r.elsewhere ? `<p class="sum-near">With a different engine or gearbox you can have them all: <b>${esc(vname(r.elsewhere))}</b> (${esc(powertrain(r.elsewhere))}) at ${lakh(r.elsewhere.price)}.</p>` : '<p class="sum-near">No Creta has all of these together. Try dropping one.</p>';
+      html = `<article class="sum" id="pickCard"><div class="stage">${ex}<p class="nomatch">No match</p></div><div class="sum-b"><h2 class="sum-name">No ${esc(poolName(S))} Creta has ${esc(which)}.</h2>${where}</div></article>`;
+      key = 'none|' + r.must.join() + S.fuel + S.gear;
+    }
+    const prevKey = el.dataset.k;
+    FX.swap(el, html, key);
+    if (v && lastPrice != null && prevKey && $('#bigPrice')) { $('#bigPrice').dataset.v = lakh(lastPrice); FX.roll($('#bigPrice'), lakh(v.price), v.price > lastPrice ? 1 : -1); }
+    if ($('#copyBtn')) $('#copyBtn').onclick = () => FX.copy(summary(r));
+    // the bar at the bottom carries the same answer once this card scrolls away
+    $('#barName').textContent = v ? 'Creta ' + vname(v) : 'No exact match';
+    const bp = $('#barPrice');
+    if (v) { if (lastPrice != null) bp.dataset.v = lakh(lastPrice); FX.roll(bp, lakh(v.price) + (r.pick ? '' : ', over budget'), lastPrice != null && v.price < lastPrice ? -1 : 1); }
+    else { bp.dataset.v = ''; bp.textContent = 'Change a choice to see one'; }
+    lastPrice = v ? v.price : null;
+  }
+
+  // ---------- why this one ----------
+  function renderWhy(r) {
+    const band = $('#why'), v = r.pick;
+    band.hidden = !v; if (!v) return;
+    const pn = poolName(S) === 'single' ? '' : poolName(S) + ' ';
+    const stats = [];
+    if (r.top && r.top.id !== v.id && r.top.price > v.price) stats.push([money(r.top.price - v.price), `less than the top ${vname(r.top)}, which adds ${gains(v, r.top).length} features you didn't ask for.`]);
+    else stats.push(['Top trim', 'There is no higher trim for this engine and gearbox.']);
+    stats.push([r.must.length ? r.must.length + ' of ' + r.must.length : 'Any', r.must.length ? 'must-haves: ' + andList(r.must.map(label).map(lc)) + '.' : 'No must-haves picked yet.']);
+    stats.push([v.kmpl + ' km/l', `claimed for the ${pt(v)}.`]);
+    const links = [];
+    if (r.up) links.push(`<button type="button" class="link" data-k="up">Step up to ${esc(vname(r.up))} for +${money(r.up.price - v.price)}</button>`);
+    if (r.alt) links.push(`<button type="button" class="link" data-k="alt">${esc(vname(r.alt))}, ${esc(pt(r.alt))}, has them all for ${money(v.price - r.alt.price)} less</button>`);
+    if (r.editions && r.editions.length) links.push(`<button type="button" class="link" data-k="ed">Also sold as the ${esc(r.editions.map(e => e.edition).join(' and '))} edition</button>`);
+    if (r.top && r.top.id !== v.id && r.top.price > v.price) links.push(`<button type="button" class="link" data-k="skip">See what you skip</button>`);
+    band.innerHTML = `<div class="wrap"><h2 class="band-h" id="whyH">${esc(vname(v))}. <span>The cheapest ${esc(pn)}Creta with ${r.must.length ? 'everything you asked for' : 'your fuel, gearbox and budget'}.</span></h2>
+      <div class="stats">${stats.map(([b, s]) => `<div class="stat"><b class="num">${esc(b)}</b><span>${esc(s)}</span></div>`).join('')}</div>
+      ${links.length ? `<div class="band-links">${links.join('')}</div>` : ''}</div>`;
+    band.onclick = e => {
+      const b = e.target.closest('[data-k]'); if (!b) return;
+      const k = b.dataset.k;
+      if (k === 'up') listSheet('What ' + vname(r.up) + ' adds', `For ${money(r.up.price - v.price)} more than your ${vname(v)}, with the same engine and gearbox.`, gains(v, r.up), b);
+      if (k === 'skip') listSheet('What you skip', `Everything the ${vname(r.top)} has that your ${vname(v)} doesn't, for ${money(r.top.price - v.price)} more.`, gains(v, r.top), b, true);
+      if (k === 'alt') compareSheet(r.alt, r, b);
+      if (k === 'ed') FX.Sheet.open('Editions', `<p class="slead">${esc([...new Set(r.editions.map(e => R.D.meta.editions[e.edition]))].join(' '))}</p><ul class="slist">${r.editions.map(e => `<li><span style="flex:1">${esc(vname(e))}</span><span class="num">+${money(e.price - v.price)}</span></li>`).join('')}</ul>`, b);
+    };
+  }
+  function listSheet(title, lead, items, from, minus) {
+    FX.Sheet.open(title, `<p class="slead">${esc(lead)}</p><ul class="slist${minus ? ' minus' : ''}">${items.map(x => `<li>${minus ? I.dash : I.check}<span>${esc(x)}</span></li>`).join('')}</ul>`, from);
+  }
+  function compareSheet(x, r, from) {
+    const p = r.pick || r.over;
+    if (!p || p.id === x.id) { FX.Sheet.open('Creta ' + vname(x), `<p class="slead">${esc(powertrain(x))}, ${esc(x.kmpl)} km/l claimed, ${lakh(x.price)} ex-showroom.</p>`, from); return; }
+    const plus = gains(p, x), minus = gains(x, p), d = x.price - p.price;
+    FX.Sheet.open(vname(x) + ' or ' + vname(p), `<p class="slead">${esc(vname(x))} (${esc(pt(x))}) costs ${money(d)} ${d >= 0 ? 'more' : 'less'} than your ${esc(vname(p))}.</p>${plus.length ? `<h3 class="sh3">Adds</h3><ul class="slist">${plus.map(t => `<li>${I.check}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}${minus.length ? `<h3 class="sh3">Doesn't have</h3><ul class="slist minus">${minus.map(t => `<li>${I.dash}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}${!plus.length && !minus.length ? '<p class="slead">Same features; the difference is the engine, gearbox or paint.</p>' : ''}`, from);
+  }
+
+  // ---------- compare ----------
+  const ALL = V.slice().sort(byPrice);
+  function renderCompare(r) {
+    const sec = $('#compare'), base = r.pick || r.over;
+    sec.hidden = !base; if (!base) return;
+    if (cmpBase !== base.id) { cmpBase = base.id; cmp = []; }
+    const auto = [];
+    [base, r.up, r.top, r.alt, ...r.P.filter(plain).sort(byPrice)].filter(Boolean).forEach(v => { if (auto.length < 3 && !auto.includes(v.id)) auto.push(v.id); });
+    const ids = [0, 1, 2].map(i => cmp[i] || auto[i]);
+    const cols = ids.map(id => V.find(v => v.id === id));
+    const c = i => i === 2 ? ' c3' : '';
+    const head = cols.map((v, i) => `<div class="colh${c(i)}"><select data-col="${i}" aria-label="Column ${i + 1}">${ALL.map(x => `<option value="${esc(x.id)}"${x.id === v.id ? ' selected' : ''}>${esc(vname(x))}</option>`).join('')}</select>${mini(v)}<p class="cn">${esc(vname(v))}</p>${v.id === base.id ? '<p class="you">Your pick</p>' : ''}<p class="cp num">${lakh(v.price)}</p><p class="cs">${esc(pt(v))}<br>${esc(v.kmpl)} km/l</p></div>`).join('');
+    const order = [...r.must.map(id => FI[id]), ...FEAT.filter(f => !r.must.includes(f.id))];
+    const diff = order.filter(f => !cols.every(v => has(v, f.id) === 1) && cols.some(v => has(v, f.id) > 0));
+    const same = order.filter(f => cols.every(v => has(v, f.id) === 1));
+    const cell = (v, f, i) => { const h = has(v, f.id); return `<div class="cv ${h === 1 ? 'y' : h === 2 ? 'q' : 'n'}${c(i)}">${h === 1 ? I.check : h === 2 ? I.q : I.dash}<span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">${h === 1 ? 'Yes' : h === 2 ? 'Check with dealer' : 'No'}</span></div>`; };
+    const rows = diff.map(f => `<div class="crow"><p class="rl${r.must.includes(f.id) ? ' must' : ''}">${esc(f.label)}</p>${cols.map((v, i) => cell(v, f, i)).join('')}</div>`).join('');
+    $('#cmp').innerHTML = head + rows + (same.length ? `<div class="crow"><p class="rl">On all of them</p><p class="same">${esc(andList(same.map(f => f.label)))}.</p></div>` : '');
+  }
+  $('#cmp').addEventListener('change', e => { const s = e.target.closest('select'); if (!s) return; cmp[+s.dataset.col] = s.value; renderCompare(lastR); });
+
+  // ---------- every variant ----------
+  function renderLadder(r) {
+    const showDT = r.must.includes('dualtone');
+    const rows = r.P.filter(v => showDT || !v.dt).slice().sort(byPrice);
+    const pickId = r.pick ? r.pick.id : r.over ? r.over.id : null;
+    const pn = poolName(S);
+    $('#ladderTitle').textContent = pn === 'single' ? 'Every Creta.' : 'Every ' + pn + ' Creta.';
+    $('#ladderSub').textContent = `${rows.length} variants by ex-showroom price. Open one to see how it differs from your pick.`;
+    $('#bars').innerHTML = rows.map(v => {
+      const ok = r.must.filter(id => has(v, id) === 1).length, fit = meets(v, r.must);
+      const sub = (r.must.length ? (fit ? `<b>All ${r.must.length} must-haves</b>` : ok + ' of ' + r.must.length + ' must-haves') + ', ' : '') + esc(pt(v));
+      return `<button type="button" class="prow${fit ? ' fit' : ''}" data-id="${esc(v.id)}"><span class="pn">${esc(vname(v))}${v.id === pickId ? '<span class="yp">Your pick</span>' : ''}</span><span class="ps">${sub}</span><span class="pp num">${lakh(v.price)}</span>${I.chev}</button>`;
+    }).join('');
+  }
+  $('#bars').addEventListener('click', e => { const b = e.target.closest('.prow'); if (b) compareSheet(V.find(v => v.id === b.dataset.id), lastR, b); });
+
+  // ---------- trims gallery ----------
+  const T = R.trims();
+  $('#steps').innerHTML = T.map((t, i) => `<article class="card"><p class="cnum">${i + 1} of ${T.length}</p><h3>${esc(t.trim)}</h3><p class="cp num">₹${lakhShort(t.lo)}–${lakhShort(t.hi)} lakh</p><p class="cd">${esc(i ? 'Adds ' + list(t.add, 2) + '.' : 'Projector headlamps, steel wheels and everything standard.')}</p><button type="button" class="more press" data-t="${i}" aria-label="More about ${esc(t.trim)}">${I.plus}</button></article>`).join('');
+  $('#steps').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = T[+b.dataset.t];
+    FX.Sheet.open(t.trim, `<p class="slead">₹${lakhShort(t.lo)}–${lakhShort(t.hi)} lakh ex-showroom. Sold as ${esc(t.pts.join(', '))}.</p><p style="font-size:17px">${esc(t.txt)}</p><p class="slead" style="margin-top:16px;font-size:14px">Standard on every Creta: ${esc(R.D.standard.map(lc).join(', '))}.</p>`, b); });
+  const gal = $('#steps');
+  const stepW = () => (gal.querySelector('.card') ? gal.querySelector('.card').offsetWidth : 300) + 20;
+  const pads = () => { $('#galPrev').disabled = gal.scrollLeft < 4; $('#galNext').disabled = gal.scrollLeft + gal.clientWidth >= gal.scrollWidth - 4; };
+  $('#galPrev').onclick = () => gal.scrollBy({left: -stepW(), behavior: smooth()});
+  $('#galNext').onclick = () => gal.scrollBy({left: stepW(), behavior: smooth()});
+  gal.addEventListener('scroll', pads, {passive: true}); addEventListener('resize', pads); pads();
+
+  // ---------- footnotes ----------
+  const m = R.D.meta;
+  $('#fns').innerHTML = `<li><b>1.</b>${esc(m.price_basis)}. Prices as of ${esc(new Date(m.as_of + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'long', year: 'numeric'}))}.</li><li><b>2.</b>On-road: ${esc(m.onroad_basis)}.</li>`;
+  $('#srcList').innerHTML = m.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#'}" rel="noopener">${esc(s.name)}</a>: ${esc(s.used_for)}</li>`).join('');
+
+  // ---------- state ----------
+  function syncControls() {
+    $('#fuel-' + S.fuel).checked = true;
+    $('#gear-' + S.gear).checked = true;
+    const b = $('#budget'); b.value = S.budget; b.style.setProperty('--p', ((S.budget - 11) / 10 * 100) + '%');
+    $('#exampleNote').hidden = !isExample();
+    $('#exampleBtn').hidden = isExample();
+    $('#clearBtn').hidden = !S.must.length;
+  }
+  function render(silent) {
+    syncControls();
+    FX.roll($('#budgetOut'), budgetText(S.budget), S.budget >= lastBudget ? 1 : -1); lastBudget = S.budget;
+    const r = solve(S); lastR = r;
+    renderAnswer(r); renderOptions(); renderMust(r); renderWhy(r); renderCompare(r); renderLadder(r);
+    if (!silent) store.set(KEY, S);
+  }
+  $('#f').addEventListener('submit', e => e.preventDefault());
+  $('#f').addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'fuel') S.fuel = t.value;
+    else if (t.name === 'gear') S.gear = t.value;
+    else if (t.type === 'checkbox' && t.id.startsWith('m-')) { setMust(t.value, t.checked); return; }
+    else return;
+    render();
+  });
+  $('#budget').addEventListener('input', e => { S.budget = Number(e.target.value); render(); });
+  $('#moreBtn').addEventListener('click', e => openFeatures(e.currentTarget));
+  $('#clearBtn').addEventListener('click', () => { S.must = []; render(); });
+  $('#exampleBtn').addEventListener('click', () => { S = {...EXAMPLE, must: [...EXAMPLE.must]}; render(); });
+  $('#shareTop').addEventListener('click', () => { if (lastR && lastR.pick) FX.copy(summary(lastR)); else FX.toast('Nothing to copy yet'); });
+  $('#barBtn').addEventListener('click', () => $('#answer').scrollIntoView({block: 'start', behavior: smooth()}));
+  FX.Sheet.onClose = () => render();
+  render();
+
+  // the three prototypes share one state: a change in one updates the others live
+  addEventListener('storage', e => {
+    if (e.key !== KEY || !e.newValue) return;
+    try {
+      const n = JSON.parse(e.newValue);
+      if (['any', 'petrol', 'diesel'].includes(n.fuel)) S.fuel = n.fuel;
+      if (['any', 'manual', 'auto'].includes(n.gear)) S.gear = n.gear;
+      if (Number(n.budget)) S.budget = Math.min(MAXB, Math.max(11, Number(n.budget)));
+      S.must = (n.must || []).filter(id => FI[id]);
+      render(true);
+    } catch (x) {}
+  });
+
+  // the bar rises when your Creta scrolls out of view
+  new IntersectionObserver(es => es.forEach(x => { const on = !x.isIntersecting && x.boundingClientRect.top < innerHeight; $('#pickbar').classList.toggle('on', on); $('#pickbar').inert = !on; }), {threshold: 0, rootMargin: '-60px 0px 0px 0px'}).observe($('#answer'));
+}
+</script>
+</body>
+</html>

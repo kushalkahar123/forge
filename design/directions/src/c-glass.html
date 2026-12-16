@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Right Variant</title>
+<meta name="claude:search" content="Right Variant, Liquid Glass direction: a Hyundai Creta variant finder styled like a weather app. Your Creta's name and a giant price sit on a colour field that shifts with fuel and budget; frosted glass modules show what you save, the next step up, mileage, every variant on price bars and each trim's price range; the controls live in a glass dock that expands.">
+<meta name="theme-color" content="#1d3f8a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,200..700&display=swap">
+<style>
+/*@FXCSS*/
+@property --h{syntax:'<number>';inherits:true;initial-value:262}
+@property --c{syntax:'<number>';inherits:true;initial-value:.15}
+:root{
+  color-scheme:light dark;
+  --h:262;--c:.15;
+  transition:--h 1400ms var(--ease-out),--c 1400ms var(--ease-out);
+  --ink:#fff;
+  --ink2:rgba(255,255,255,.86);
+  --ink3:rgba(255,255,255,.6);
+  --glass:light-dark(rgba(6,16,48,.24),rgba(255,255,255,.08));
+  --glass-hi:light-dark(rgba(6,16,48,.3),rgba(255,255,255,.14));
+  --hair:rgba(255,255,255,.16);
+  --tint:#fff;
+  --green:#30d158;--amber:#ffd60a;
+  --sheet-bg:light-dark(rgba(16,28,64,.74),rgba(20,22,32,.76));--sheet-ink:#fff;--sheet-muted:rgba(255,255,255,.75);
+  --toast-bg:rgba(255,255,255,.94);--toast-ink:#000;
+  --seg-track:rgba(0,0,0,.2);--seg-thumb:#fff;--seg-ink:#fff;
+  --f:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:#10204a}
+body{margin:0;color:var(--ink);font:17px/1.4 var(--f);overflow-x:clip;-webkit-font-smoothing:antialiased;font-optical-sizing:auto;text-rendering:optimizeLegibility}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{text-wrap:balance}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+button{font:inherit;color:inherit}
+svg{display:block}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:10px}
+.num{font-variant-numeric:tabular-nums}
+
+/* the sky: one colour field per state, it drifts when the state changes */
+.sky{position:fixed;inset:-8vh 0;z-index:-1;pointer-events:none;background:
+  radial-gradient(65% 48% at 10% 4%,light-dark(oklch(.5 calc(var(--c) * 1.15) calc(var(--h) - 30) / .8),oklch(.44 var(--c) calc(var(--h) - 30) / .55)),transparent 70%),
+  radial-gradient(58% 48% at 98% 26%,light-dark(oklch(.48 var(--c) calc(var(--h) + 50) / .7),oklch(.4 var(--c) calc(var(--h) + 50) / .45)),transparent 70%),
+  radial-gradient(80% 60% at 40% 106%,light-dark(oklch(.4 var(--c) calc(var(--h) + 16) / .9),oklch(.24 calc(var(--c) * .8) calc(var(--h) + 16) / .75)),transparent 72%),
+  linear-gradient(178deg,light-dark(oklch(.45 var(--c) var(--h)),oklch(.28 calc(var(--c) * .7) var(--h))) 0%,light-dark(oklch(.33 var(--c) calc(var(--h) + 22)),oklch(.13 calc(var(--c) * .5) calc(var(--h) + 22))) 100%)}
+
+/* layout: phone is one column with a dock; wide screens put the controls in a glass panel */
+.page{max-width:1240px;margin:0 auto;padding:0 max(12px,env(safe-area-inset-left,0px)) calc(128px + env(safe-area-inset-bottom,0px))}
+.content{display:grid;gap:12px}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 2px 0}
+.app{font-size:15px;font-weight:600;color:var(--ink2);padding-left:6px}
+.gbtn{width:44px;height:44px;border-radius:50%;border:0;display:grid;place-items:center;background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.24),inset 0 0 0 1px rgba(255,255,255,.1);color:#fff;cursor:pointer}
+.gbtn .ic{width:20px;height:20px}
+
+/* hero */
+.hero{text-align:center;padding:14px 8px 26px;text-shadow:0 1px 14px rgba(0,0,0,.14)}
+.loc{display:inline-flex;align-items:center;gap:8px;font-size:17px;font-weight:600}
+.expill{font-size:12px;font-weight:600;padding:3px 9px;border-radius:999px;background:rgba(255,255,255,.2);text-shadow:none}
+.vn{font-size:34px;line-height:1.15;font-weight:400;letter-spacing:-.012em;margin-top:2px}
+.prline{display:flex;justify-content:center;align-items:flex-start;margin-top:-2px}
+.prline .big{font-size:clamp(76px,24vw,112px);line-height:1.02;font-weight:200;letter-spacing:-.045em}
+.prline .lk{font-size:20px;font-weight:500;margin:16px 0 0 6px;letter-spacing:0}
+.cond{font-size:20px;font-weight:500;line-height:1.3;margin-top:2px}
+.hl{font-size:17px;font-weight:500;color:var(--ink2);margin-top:2px}
+.warnc{color:var(--amber)}
+.hero .msg{font-size:20px;font-weight:500;line-height:1.35;max-width:520px;margin:10px auto 0}
+
+/* glass modules */
+.mods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-auto-flow:dense}
+.mod{position:relative;display:flex;flex-direction:column;gap:6px;padding:13px 16px 16px;border-radius:24px;border:0;background:var(--glass);-webkit-backdrop-filter:blur(30px) saturate(160%);backdrop-filter:blur(30px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.09),0 10px 30px -16px rgba(0,0,0,.4);color:var(--ink);text-align:left;font:inherit}
+.mod.wide{grid-column:1/-1}
+button.mod{cursor:pointer;min-height:168px;transition:transform 220ms var(--ease-out),background-color 220ms var(--ease-out)}
+button.mod:active{transform:scale(.97);background:var(--glass-hi);transition-duration:120ms}
+.mod[hidden]{display:none}
+.mh{display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.2;font-weight:600;color:var(--ink2);padding-bottom:6px}
+.mh .ic{width:15px;height:15px;stroke-width:2.3}
+.mh .act{margin-left:auto;border:0;background:none;color:#fff;font:inherit;font-weight:600;padding:8px 2px;cursor:pointer}
+.mv{font-size:30px;line-height:1.1;font-weight:500;letter-spacing:-.02em}
+.mv small{font-size:17px;font-weight:500;letter-spacing:0;margin-left:4px}
+.md{font-size:15px;line-height:1.35;color:var(--ink2);margin-top:auto}
+.mchips{display:flex;flex-wrap:wrap;gap:8px}
+.mchips li{display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 9px;border-radius:999px;background:rgba(255,255,255,.14);font-size:15px;font-weight:500}
+.mchips .ic{width:16px;height:16px;color:var(--green);stroke-width:2.8}
+
+/* forecast-style rows: every variant and every trim on one price scale */
+.fc{display:grid}
+.frow{display:grid;grid-template-columns:minmax(0,1.3fr) 30px minmax(0,1fr) 50px;align-items:center;gap:10px;min-height:52px;padding:6px 0;border:0;border-top:1px solid var(--hair);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;width:100%}
+.frow:first-child{border-top:0}
+.frow:active{background:rgba(255,255,255,.06)}
+.frow .n{font-size:16px;font-weight:500;line-height:1.25}
+.frow .n small{display:block;font-size:13px;color:var(--ink2);font-weight:400}
+.frow .k{display:grid;place-items:center;font-size:13px;color:var(--ink2);font-weight:600}
+.frow .k .ic{width:18px;height:18px;color:var(--green);stroke-width:2.8}
+.frow .p{font-size:16px;font-weight:600;text-align:right}
+.frow .lo{font-size:16px;font-weight:500;color:var(--ink2);text-align:right}
+.track{position:relative;height:6px;border-radius:3px;background:rgba(0,0,0,.22)}
+.track i{position:absolute;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#64d2ff,#30d158 38%,#ffd60a 68%,#ff9f0a);background-size:var(--bs) 100%;background-position:var(--bp) 0;transition:left 500ms var(--spring-snappy),width 500ms var(--spring-snappy)}
+.frow.miss .track i{background:rgba(255,255,255,.34)}
+.track b{position:absolute;top:50%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;box-shadow:0 0 0 2.5px rgba(0,0,0,.25)}
+.trow{grid-template-columns:minmax(0,1fr) 48px minmax(0,1.3fr) 48px}
+.arow{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:6px 0;border:0;border-top:1px solid var(--hair);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.arow:first-of-type{border-top:0}
+.arow span{flex:1;display:grid}
+.arow small{color:var(--ink2);font-size:13px}
+.arow .ic{width:15px;height:15px;color:var(--ink3);stroke-width:2.6}
+.disc{color:var(--ink2);font-size:13px;line-height:1.45;padding:10px 8px 0;text-align:center;text-wrap:balance}
+
+/* the dock: collapsed it says what you asked for; tap and it grows into the controls */
+.dock{position:fixed;z-index:30;left:max(10px,env(safe-area-inset-left,0px));right:max(10px,env(safe-area-inset-right,0px));bottom:calc(10px + env(safe-area-inset-bottom,0px));display:grid;grid-template-rows:auto 0fr;border-radius:30px;background:light-dark(rgba(8,18,52,.42),rgba(24,26,36,.55));-webkit-backdrop-filter:blur(32px) saturate(180%);backdrop-filter:blur(32px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.12),0 18px 44px -14px rgba(0,0,0,.55);transition:grid-template-rows 600ms var(--spring-sheet),border-radius 400ms var(--ease-out)}
+.dock.open{grid-template-rows:auto 1fr;border-radius:32px}
+.dock-sum{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px;min-height:64px;padding:8px 8px 8px 18px;border:0;background:none;color:#fff;text-align:left;cursor:pointer;width:100%}
+.dock-sum .lay{grid-area:1/1;display:grid;transition:opacity 260ms var(--ease-out),filter 260ms var(--ease-out),transform 360ms var(--ease-out)}
+.ds-t{display:flex;align-items:baseline;gap:8px;font-size:17px;font-weight:600;line-height:1.25}
+.ds-t span{font-weight:500}
+.ds-s{font-size:13px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-open{opacity:0;filter:blur(6px);transform:translateY(6px);pointer-events:none;font-size:20px;font-weight:700;letter-spacing:-.01em}
+.dock.open .ds-closed{opacity:0;filter:blur(6px);transform:translateY(-6px)}
+.dock.open .ds-open{opacity:1;filter:none;transform:none}
+.ds-btn{position:relative;display:grid;place-items:center;min-width:48px;height:48px;padding:0 6px;border-radius:999px;background:#fff;color:#0b1838;font-size:16px;font-weight:600;transition:min-width 420ms var(--spring-snappy)}
+.ds-btn>*{grid-area:1/1;transition:opacity 200ms var(--ease-out),transform 300ms var(--ease-out)}
+.ds-btn .ic{width:20px;height:20px;stroke-width:2.2}
+.ds-btn .done{opacity:0;transform:scale(.6);padding:0 12px}
+.dock.open .ds-btn{min-width:84px}
+.dock.open .ds-btn .ic{opacity:0;transform:scale(.6)}
+.dock.open .ds-btn .done{opacity:1;transform:none}
+.dock-panel{min-height:0;overflow:hidden}
+.dock-in{max-height:calc(100dvh - 400px);min-height:240px;overflow:auto;overscroll-behavior:contain;padding:2px 16px 18px;display:grid;gap:20px;align-content:start}
+.dock-h{display:none;font-size:22px;font-weight:700;letter-spacing:-.015em}
+.exnote{font-size:14px;color:var(--ink2);margin-top:-6px}
+.ctl{display:grid;gap:10px}
+.ctl-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:15px;font-weight:600;color:var(--ink2)}
+.ctl-h output{color:#fff;font-size:17px}
+.seg label{color:#fff}
+.seg label:has(input:checked){color:#0b1838}
+.txtbtn{border:0;background:none;color:#fff;font:inherit;font-size:15px;font-weight:600;padding:10px 2px;cursor:pointer;justify-self:start}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:32px;margin:0;background:transparent;cursor:pointer;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(#fff,#fff) 0/var(--p) 100% no-repeat,rgba(0,0,0,.24)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:rgba(0,0,0,.24)}
+input[type=range]::-moz-range-progress{height:6px;border-radius:3px;background:#fff}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-11px;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform 160ms var(--ease-out)}
+input[type=range]::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:#fff;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.14)}
+.scale{display:flex;justify-content:space-between;color:var(--ink2);font-size:13px;margin-top:-4px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{position:relative;display:inline-flex;align-items:center;gap:0;min-height:44px;padding:8px 15px;border-radius:999px;border:0;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);color:#fff;font:inherit;font-size:15px;font-weight:500;cursor:pointer;transition:background-color 220ms var(--ease-out),color 220ms var(--ease-out),gap 300ms var(--spring-bouncy),transform 160ms var(--ease-out)}
+.fchip input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer;border-radius:inherit}
+.fchip .ic{width:0;height:16px;stroke-width:3;opacity:0;transition:width 300ms var(--spring-bouncy),opacity 200ms var(--ease-out)}
+.fchip:has(input:checked){background:#fff;color:#0b1838;box-shadow:none;gap:6px}
+.fchip:has(input:checked) .ic{width:16px;opacity:1}
+.fchip:active{transform:scale(.95)}
+.fchip:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px}
+.fchip.more{gap:6px;background:none}
+.fchip.more .ic{width:16px;opacity:1}
+@media(min-width:960px){
+  .page{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;padding:24px 24px 48px;align-items:start}
+  .dock{position:sticky;top:24px;left:auto;right:auto;bottom:auto;display:block;max-height:calc(100dvh - 48px);overflow:auto;border-radius:30px;scrollbar-width:none}
+  .dock-sum{display:none}
+  .dock-in{max-height:none;min-height:0;overflow:visible;padding:22px 20px 20px}
+  .dock-h{display:block}
+  .content{gap:16px}
+  .hero{padding:24px 8px 34px}
+  .vn{font-size:40px}
+  .mods{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .mod.wide{grid-column:span 2}
+  #aboutMod{order:1}
+  #ladderMod,#trimMod{order:2}
+}
+
+/* sheet, frosted */
+.fx-panel{-webkit-backdrop-filter:blur(40px) saturate(180%);backdrop-filter:blur(40px) saturate(180%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(255,255,255,.1),0 24px 70px rgba(0,0,0,.45)}
+dialog.fx-sheet::before{background:rgba(0,0,0,.28)}
+.fx-x{background:rgba(255,255,255,.16);color:#fff}
+.slead{color:var(--ink2);margin:0 0 14px}
+.sgroup{margin:0 0 20px}
+.sgroup h3{font-size:13px;color:var(--ink2);font-weight:600;margin:0 0 4px}
+.srow{position:relative;display:flex;align-items:center;gap:14px;min-height:52px;padding:10px 2px;border-bottom:1px solid var(--hair);cursor:pointer}
+.srow input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.srow .box{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6);display:grid;place-items:center;transition:background-color 180ms var(--ease-out)}
+.srow .box .ic{width:13px;height:13px;stroke:#0b1838;stroke-width:3.4;opacity:0;transform:scale(.4);transition:opacity 140ms var(--ease-out),transform 360ms var(--spring-bouncy)}
+.srow:has(input:checked) .box{background:#fff;box-shadow:none}
+.srow:has(input:checked) .box .ic{opacity:1;transform:none}
+.srow:has(input:focus-visible){outline:2px solid #fff;outline-offset:2px;border-radius:8px}
+.srow .tx{display:grid;line-height:1.3}
+.srow small{color:var(--ink2);font-size:13px}
+.live{position:sticky;top:-4px;z-index:1;display:grid;padding:12px 16px;margin-bottom:16px;border-radius:18px;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px)}
+.live small{color:var(--ink2);font-size:13px}
+.slist li{display:flex;gap:12px;align-items:flex-start;padding:11px 2px;border-bottom:1px solid var(--hair);font-size:16px}
+.slist .ic{width:18px;height:18px;flex:none;margin-top:2px;color:var(--green);stroke-width:2.6}
+.slist.minus .ic{color:var(--ink3)}
+.sh3{font-size:13px;color:var(--ink2);font-weight:600;margin:16px 0 4px}
+.fnlist{display:grid;gap:12px}
+.fnlist li{font-size:15px}
+.fnlist small{display:block;color:var(--ink2);font-size:13px}
+@media (prefers-reduced-transparency:reduce){
+  .mod,.gbtn{background:oklch(.34 calc(var(--c) * .5) var(--h));-webkit-backdrop-filter:none;backdrop-filter:none}
+  .dock{background:oklch(.27 calc(var(--c) * .5) var(--h));-webkit-backdrop-filter:none;backdrop-filter:none}
+  .fx-panel{background:oklch(.25 calc(var(--c) * .5) var(--h));-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (prefers-contrast:more){:root{--ink2:#fff;--hair:rgba(255,255,255,.4)}.mod{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6)}}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"></div>
+<div class="page">
+  <form class="dock" id="dock" autocomplete="off" aria-label="What you need">
+    <button type="button" class="dock-sum" id="dockSum" aria-expanded="false" aria-controls="dockPanel">
+      <span class="lay ds-closed"><span class="ds-t"><b id="dsName">Your Creta</b><span class="num" id="dsPrice"></span></span><span class="ds-s" id="dsChips"></span></span>
+      <span class="lay ds-open" aria-hidden="true">What you need</span>
+      <span class="ds-btn"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><span class="done">Done</span></span>
+    </button>
+    <div class="dock-panel" id="dockPanel">
+      <div class="dock-in">
+        <h2 class="dock-h">What you need</h2>
+        <p class="exnote" id="exampleNote">Showing an example buyer. Change anything.</p>
+        <div class="ctl"><p class="ctl-h" id="fuelL">Fuel</p>
+          <div class="seg" role="radiogroup" aria-labelledby="fuelL"><label><input type="radio" name="fuel" id="fuel-any" value="any">Any</label><label><input type="radio" name="fuel" id="fuel-petrol" value="petrol">Petrol</label><label><input type="radio" name="fuel" id="fuel-diesel" value="diesel">Diesel</label></div></div>
+        <div class="ctl"><p class="ctl-h" id="gearL">Gearbox</p>
+          <div class="seg" role="radiogroup" aria-labelledby="gearL"><label><input type="radio" name="gear" id="gear-any" value="any">Any</label><label><input type="radio" name="gear" id="gear-manual" value="manual">Manual</label><label><input type="radio" name="gear" id="gear-auto" value="auto">Automatic</label></div></div>
+        <div class="ctl"><div class="ctl-h"><label for="budget">Budget</label><output id="budgetOut" for="budget" class="num">Up to ₹16 lakh</output></div>
+          <input type="range" id="budget" min="11" max="21" step="0.25" value="16" aria-describedby="budgetOut">
+          <div class="scale" aria-hidden="true"><span>₹11 lakh</span><span>No limit</span></div></div>
+        <div class="ctl"><div class="ctl-h"><span id="mustL">Must-haves</span><button type="button" class="txtbtn" id="clearBtn">Clear</button></div>
+          <div class="fchips" id="mustList" role="group" aria-labelledby="mustL"></div></div>
+        <button type="button" class="txtbtn" id="exampleBtn">Back to the example</button>
+      </div>
+    </div>
+  </form>
+
+  <main class="content">
+    <div class="topbar"><span class="app">Right Variant</span><button type="button" class="gbtn press" id="shareTop" aria-label="Copy summary"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14V3M8 7l4-4 4 4M6 11H5v9h14v-9h-1"/></svg></button></div>
+    <section id="answer" class="hero" aria-live="polite" aria-label="Your Creta"></section>
+    <div class="mods">
+      <section class="mod wide" id="mustMod" aria-label="Your must-haves"></section>
+      <button type="button" class="mod" id="modSave" data-k="skip"></button>
+      <button type="button" class="mod" id="modUp" data-k="up"></button>
+      <button type="button" class="mod" id="modAlt" data-k="alt"></button>
+      <div class="mod" id="modKm"></div>
+      <section class="mod wide" id="ladderMod" aria-labelledby="ladderTitle"><h2 class="mh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg><span id="ladderTitle">Every variant</span></h2><div class="fc" id="bars"></div></section>
+      <section class="mod wide" id="trimMod" aria-labelledby="trimH"><h2 class="mh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z M3 13l9 5 9-5"/></svg><span id="trimH">Trims, by price range</span></h2><div class="fc" id="steps"></div></section>
+      <section class="mod wide" id="aboutMod" aria-labelledby="aboutH"><h2 class="mh"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span id="aboutH">About this data</span></h2>
+        <button type="button" class="arow" id="howBtn"><span>How it works</span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <button type="button" class="arow" id="srcBtn"><span>Sources<small id="asof"></small></span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+        <p class="md" style="margin-top:10px">Independent tool, not affiliated with Hyundai or any site named here. On-road figures are estimates; confirm with your dealer before you book.</p>
+      </section>
+    </div>
+  </main>
+</div>
+
+<script type="application/json" id="data">@DATA@</script>
+<script>
+{
+/*@FXJS*/
+/*@CORE*/
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'})[c]);
+  const store = {get(k, d) { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+  const R = RV(JSON.parse($('#data').textContent));
+  const {FEAT, V, FI, EXAMPLE, MAXB, lakh, lakhShort, lc, andList, vname, powertrain, pt, money, noteOf, has, meets, missing, gains, list, label, solve, poolName, budgetText, summary, byPrice} = R;
+  const KEY = 'right-variant:creta:v1';
+  const svg = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const I = {
+    check: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+    dash: svg('<path d="M8 12h8"/>'),
+    plus: svg('<path d="M12 5v14M5 12h14"/>'),
+    down: svg('<path d="M12 5v14M6 13l6 6 6-6"/>'),
+    up: svg('<path d="M12 19V5M6 11l6-6 6 6"/>'),
+    swap: svg('<path d="M5 8h13l-3.5-3.5M19 16H6l3.5 3.5"/>'),
+    gauge: svg('<path d="M4 16a8 8 0 1 1 16 0M12 16l4-5"/>'),
+    list: svg('<path d="M5 6l1.5 1.5L9 5M5 12l1.5 1.5L9 11M5 18l1.5 1.5L9 17M13 6h7M13 12h7M13 18h7"/>'),
+    tag: svg('<path d="M4 12V5h7l9 9-7 7z M8 9h.01"/>')
+  };
+  let S = Object.assign({}, EXAMPLE, store.get(KEY, {}));
+  S.must = (S.must || []).filter(id => FI[id]);
+  if (!['any', 'petrol', 'diesel'].includes(S.fuel)) S.fuel = 'any';
+  if (!['any', 'manual', 'auto'].includes(S.gear)) S.gear = 'any';
+  S.budget = Math.min(MAXB, Math.max(11, Number(S.budget) || 16));
+  const isExample = () => JSON.stringify({fuel: S.fuel, gear: S.gear, budget: S.budget, must: [...S.must].sort()}) === JSON.stringify({...EXAMPLE, must: [...EXAMPLE.must].sort()});
+  const cap1 = s => s.charAt(0).toUpperCase() + s.slice(1);
+  const POP = FEAT.filter(f => f.popular);
+  const wide = () => matchMedia('(min-width: 960px)').matches;
+  const smooth = () => FX.reduce() ? 'auto' : 'smooth';
+  const LO = Math.min(...V.map(v => v.price)), HI = Math.max(...V.map(v => v.price));
+  const pos = p => (p - LO) / (HI - LO) * 100;
+  // a slice of one shared gradient, so colour means price on every row
+  const bar = (a, b) => { b = Math.max(b, a + 4); const w = b - a; return `left:${a.toFixed(1)}%;width:${w.toFixed(1)}%;--bs:${(10000 / w).toFixed(1)}%;--bp:${(w >= 99.9 ? 0 : a / (100 - w) * 100).toFixed(1)}%`; };
+  let lastR = null, lastPrice = null, lastBudget = S.budget;
+  // big module numbers: the unit steps down so the figure stays on one line
+  const mval = s => esc(s).replace(/ lakh$/, '<small>lakh</small>');
+
+  // ---------- controls ----------
+  $('#mustList').innerHTML = POP.map(f => `<label class="fchip"><input type="checkbox" id="m-${esc(f.id)}" value="${esc(f.id)}">${I.check}<span>${esc(f.label)}</span></label>`).join('') + `<button type="button" class="fchip more" id="moreBtn">${I.plus}<span id="moreTxt">All features</span></button>`;
+  function setMust(id, on) { S.must = S.must.filter(x => x !== id); if (on) S.must.push(id); render(); }
+  function openFeatures(from) {
+    const groups = [...new Set(FEAT.map(f => f.group))];
+    const body = FX.Sheet.open('All features', `<div class="live" id="liveRes"></div>${groups.map(g => `<div class="sgroup"><h3>${esc(g)}</h3>${FEAT.filter(f => f.group === g).map(f => `<label class="srow"><input type="checkbox" data-f="${esc(f.id)}"${S.must.includes(f.id) ? ' checked' : ''}><span class="box">${I.check}</span><span class="tx">${esc(f.label)}${f.hint ? `<small>${esc(f.hint)}</small>` : ''}</span></label>`).join('')}</div>`).join('')}`, from);
+    liveLine();
+    body.onchange = e => { const id = e.target.dataset.f; if (!id) return; setMust(id, e.target.checked); liveLine(); };
+  }
+  function liveLine() {
+    const el = $('#liveRes'); if (!el) return;
+    const r = solve(S), v = r.pick || r.over;
+    el.innerHTML = `<small>${r.pick ? 'Your Creta' : r.over ? 'Cheapest with all of these, over budget' : 'No exact match'}</small><b>${v ? esc(vname(v)) + ', ' + lakh(v.price) : 'Try dropping one'}</b>`;
+  }
+
+  // ---------- the colour field ----------
+  function setSky(r) {
+    let h = S.fuel === 'diesel' ? 192 : S.fuel === 'petrol' ? 262 : 232, c = .15;
+    if (!r.pick && r.over) { h = 42; c = .13; }
+    if (!r.pick && !r.over) { h = 255; c = .03; }
+    const st = document.documentElement.style;
+    st.setProperty('--h', h); st.setProperty('--c', c);
+  }
+
+  // ---------- your Creta ----------
+  function renderAnswer(r) {
+    const el = $('#answer'), v = r.pick || r.over;
+    const ex = isExample() ? '<span class="expill">Example</span>' : '';
+    let html, key;
+    if (v) {
+      const cond = r.pick ? esc(cap1(pt(v))) + ', ' + (r.must.length ? 'all ' + r.must.length + ' must-haves' : 'no must-haves') : `<span class="warnc">${money(v.price - r.budget)} over your budget</span>`;
+      html = `<div id="pickCard"><p class="loc">Your Creta${ex}</p><h1 class="vn">${esc(vname(v))}</h1>
+        <p class="prline"><span class="big num" id="bigPrice">₹${lakhShort(v.price)}</span><span class="lk">lakh</span></p>
+        <p class="cond">${cond}</p><p class="hl">${v.onroad ? 'About ' + lakh(v.onroad) + ' on-road, ' : ''}${esc(v.kmpl)} km/l</p>
+        ${!r.pick && r.near ? `<p class="msg">Within budget, the nearest is ${esc(vname(r.near))} at ${lakh(r.near.price)}, without ${esc(andList(missing(r.near, r.must).map(label).map(lc)))}.</p>` : ''}</div>`;
+      key = v.id + (r.pick ? '' : '|over');
+    } else {
+      const never = r.must.filter(id => !r.P.some(x => has(x, id) === 1));
+      const which = never.length ? andList(never.map(label).map(lc)) : andList(r.must.map(label).map(lc)) + ' together';
+      html = `<div id="pickCard"><p class="loc">No exact match${ex}</p><h1 class="vn">No ${esc(poolName(S))} Creta has ${esc(which)}.</h1>
+        <p class="msg">${r.elsewhere ? `With a different engine or gearbox you can have them all: ${esc(vname(r.elsewhere))}, ${esc(pt(r.elsewhere))}, at ${lakh(r.elsewhere.price)}.` : 'No Creta has all of these together. Try dropping one.'}</p></div>`;
+      key = 'none|' + r.must.join() + S.fuel + S.gear;
+    }
+    const had = el.dataset.k;
+    FX.swap(el, html, key);
+    if (v && lastPrice != null && had && $('#bigPrice')) { $('#bigPrice').dataset.v = '₹' + lakhShort(lastPrice); FX.roll($('#bigPrice'), '₹' + lakhShort(v.price), v.price > lastPrice ? 1 : -1); }
+    // the dock repeats the answer, so it is never out of sight
+    $('#dsName').textContent = v ? vname(v) : 'No exact match';
+    const dp = $('#dsPrice');
+    if (v) { if (lastPrice != null) dp.dataset.v = lakh(lastPrice); FX.roll(dp, lakh(v.price), lastPrice != null && v.price < lastPrice ? -1 : 1); } else { dp.dataset.v = ''; dp.textContent = ''; }
+    $('#dsChips').textContent = [S.fuel === 'any' ? 'Any fuel' : cap1(S.fuel), S.gear === 'any' ? 'Any gearbox' : S.gear === 'auto' ? 'Automatic' : 'Manual', budgetText(S.budget), S.must.length ? S.must.length + (S.must.length === 1 ? ' must-have' : ' must-haves') : 'No must-haves'].join(', ');
+    lastPrice = v ? v.price : null;
+  }
+
+  function renderMods(r) {
+    const v = r.pick, o = r.pick || r.over;
+    $('#mustMod').innerHTML = `<h2 class="mh">${I.list}Your must-haves${wide() ? '' : '<button type="button" class="act" data-open>Change</button>'}</h2>` + (r.must.length ? `<ul class="mchips">${r.must.map(id => `<li>${o && has(o, id) === 1 ? I.check : I.dash}${esc(label(id))}</li>`).join('')}</ul>` : '<p class="md">None yet. Pick the features you won\'t buy without.</p>');
+    const save = $('#modSave'), up = $('#modUp'), alt = $('#modAlt'), km = $('#modKm');
+    save.hidden = up.hidden = alt.hidden = km.hidden = !v;
+    if (!v) return;
+    if (r.top && r.top.id !== v.id && r.top.price > v.price) save.innerHTML = `<span class="mh">${I.down}You save</span><span class="mv num">${mval(money(r.top.price - v.price))}</span><span class="md">less than the top ${esc(vname(r.top))}, which adds ${gains(v, r.top).length} features.</span>`;
+    else save.innerHTML = `<span class="mh">${I.down}You save</span><span class="mv">Top trim</span><span class="md">Nothing higher for this engine and gearbox.</span>`;
+    save.disabled = !(r.top && r.top.id !== v.id);
+    up.hidden = !r.up;
+    if (r.up) up.innerHTML = `<span class="mh">${I.up}Step up</span><span class="mv num">+${mval(money(r.up.price - v.price))}</span><span class="md">${esc(vname(r.up))} adds ${gains(v, r.up).length} features.</span>`;
+    if (r.alt) { alt.dataset.k = 'alt'; alt.innerHTML = `<span class="mh">${I.swap}Also fits</span><span class="mv num">−${mval(money(v.price - r.alt.price))}</span><span class="md">${esc(vname(r.alt))}, ${esc(pt(r.alt))}, has them all.</span>`; }
+    else if (r.editions && r.editions.length) { alt.dataset.k = 'ed'; alt.innerHTML = `<span class="mh">${I.tag}Editions</span><span class="mv num">+${mval(money(r.editions[0].price - v.price))}</span><span class="md">Also sold as the ${esc(r.editions.map(e => e.edition).join(' and '))} edition.</span>`; }
+    else alt.hidden = true;
+    km.innerHTML = `<span class="mh">${I.gauge}Mileage</span><span class="mv num">${esc(v.kmpl)}<small>km/l</small></span><span class="md">Claimed for the ${esc(pt(v))}.</span>`;
+  }
+  $('.mods').addEventListener('click', e => {
+    if (e.target.closest('[data-open]')) { openDock(true); return; }
+    const b = e.target.closest('button.mod[data-k]'); if (!b || !lastR || !lastR.pick) return;
+    const r = lastR, v = r.pick, k = b.dataset.k;
+    if (k === 'skip' && r.top && r.top.id !== v.id) listSheet('What you skip', `Everything the ${vname(r.top)} has that your ${vname(v)} doesn't, for ${money(r.top.price - v.price)} more.`, gains(v, r.top), b, true);
+    if (k === 'up' && r.up) listSheet('What ' + vname(r.up) + ' adds', `For ${money(r.up.price - v.price)} more than your ${vname(v)}, with the same engine and gearbox.`, gains(v, r.up), b);
+    if (k === 'alt' && r.alt) compareSheet(r.alt, r, b);
+    if (k === 'ed') FX.Sheet.open('Editions', `<p class="slead">${esc([...new Set(r.editions.map(e => R.D.meta.editions[e.edition]))].join(' '))}</p><ul class="slist">${r.editions.map(e => `<li><span style="flex:1">${esc(vname(e))}</span><span class="num">+${money(e.price - v.price)}</span></li>`).join('')}</ul>`, b);
+  });
+  function listSheet(title, lead, items, from, minus) {
+    FX.Sheet.open(title, `<p class="slead">${esc(lead)}</p><ul class="slist${minus ? ' minus' : ''}">${items.map(x => `<li>${minus ? I.dash : I.check}<span>${esc(x)}</span></li>`).join('')}</ul>`, from);
+  }
+  function compareSheet(x, r, from) {
+    const p = r.pick || r.over;
+    if (!p || p.id === x.id) { FX.Sheet.open(vname(x), `<p class="slead">${esc(powertrain(x))}, ${esc(x.kmpl)} km/l claimed, ${lakh(x.price)} ex-showroom.</p>`, from); return; }
+    const plus = gains(p, x), minus = gains(x, p), d = x.price - p.price;
+    FX.Sheet.open(vname(x) + ' or ' + vname(p), `<p class="slead">${esc(vname(x))} (${esc(pt(x))}) costs ${money(d)} ${d >= 0 ? 'more' : 'less'} than your ${esc(vname(p))}.</p>${plus.length ? `<h3 class="sh3">Adds</h3><ul class="slist">${plus.map(t => `<li>${I.check}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}${minus.length ? `<h3 class="sh3">Doesn't have</h3><ul class="slist minus">${minus.map(t => `<li>${I.dash}<span>${esc(t)}</span></li>`).join('')}</ul>` : ''}${!plus.length && !minus.length ? '<p class="slead">Same features; the difference is the engine, gearbox or paint.</p>' : ''}`, from);
+  }
+
+  // ---------- every variant, on one price scale ----------
+  function renderLadder(r) {
+    const showDT = r.must.includes('dualtone');
+    const rows = r.P.filter(v => showDT || !v.dt).slice().sort(byPrice);
+    const pickId = r.pick ? r.pick.id : r.over ? r.over.id : null;
+    const pn = poolName(S);
+    $('#ladderTitle').textContent = pn === 'single' ? 'All ' + rows.length + ' Creta variants' : 'All ' + rows.length + ' ' + pn + ' variants';
+    $('#bars').innerHTML = rows.map(v => {
+      const ok = r.must.filter(id => has(v, id) === 1).length, fit = meets(v, r.must);
+      const k = !r.must.length ? '' : fit ? I.check : ok + '/' + r.must.length;
+      return `<button type="button" class="frow vrow${fit ? '' : ' miss'}" data-id="${esc(v.id)}" aria-label="${esc(vname(v) + ', ' + lakh(v.price) + (r.must.length ? ', ' + ok + ' of ' + r.must.length + ' must-haves' : '') + (v.id === pickId ? ', your pick' : ''))}"><span class="n">${esc(vname(v))}<small>${v.id === pickId ? 'Your pick' : esc(pt(v))}</small></span><span class="k">${k}</span><span class="track"><i style="${bar(0, pos(v.price))}"></i>${v.id === pickId ? `<b style="left:${pos(v.price).toFixed(1)}%"></b>` : ''}</span><span class="p num">${lakhShort(v.price)}</span></button>`;
+    }).join('');
+  }
+  $('#bars').addEventListener('click', e => { const b = e.target.closest('.vrow'); if (b) compareSheet(V.find(v => v.id === b.dataset.id), lastR, b); });
+
+  // ---------- trims: low to high, like a ten-day forecast ----------
+  const T = R.trims();
+  function renderTrims(r) {
+    const p = r.pick || r.over;
+    $('#steps').innerHTML = T.map((t, i) => `<button type="button" class="frow trow" data-t="${i}"><span class="n">${esc(t.trim)}</span><span class="lo num">${lakhShort(t.lo)}</span><span class="track"><i style="${bar(pos(t.lo), pos(t.hi))}"></i>${p && p.trim === t.trim ? `<b style="left:${pos(p.price).toFixed(1)}%"></b>` : ''}</span><span class="p num">${lakhShort(t.hi)}</span></button>`).join('');
+  }
+  $('#steps').addEventListener('click', e => { const b = e.target.closest('[data-t]'); if (!b) return; const t = T[+b.dataset.t];
+    FX.Sheet.open(t.trim, `<p class="slead">₹${lakhShort(t.lo)}–${lakhShort(t.hi)} lakh ex-showroom. Sold as ${esc(t.pts.join(', '))}.</p><p>${esc(t.txt)}</p><p class="slead" style="margin-top:14px;font-size:14px">Standard on every Creta: ${esc(R.D.standard.map(lc).join(', '))}.</p>`, b); });
+
+  // ---------- about ----------
+  const m = R.D.meta;
+  $('#asof').textContent = 'Prices as of ' + new Date(m.as_of + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
+  $('#srcBtn').onclick = e => FX.Sheet.open('Sources', `<ol class="fnlist"><li>${esc(m.price_basis)}. On-road: ${esc(m.onroad_basis)}.</li>${m.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#'}" rel="noopener">${esc(s.name)}</a><small>${esc(s.used_for)}</small></li>`).join('')}</ol>`, e.currentTarget);
+  $('#howBtn').onclick = e => FX.Sheet.open('How it works', `<p class="slead">Every Creta on sale is listed with its December 2026 ex-showroom price, and each trim's features come from a variant-by-variant table published on 15 Dec 2026.</p><p class="slead">Variants that lack any of your must-haves, or don't match your fuel, gearbox or budget, drop out. The cheapest one left is your pick; on a tie, the better mileage wins.</p><p class="slead">Paddle shifters and the electronic parking brake depend on the gearbox. Where the source is unclear, the tool says to check with the dealer.</p>`, e.currentTarget);
+
+  // ---------- the dock ----------
+  function openDock(on) {
+    const d = $('#dock');
+    if (wide()) return;
+    d.classList.toggle('open', on);
+    $('#dockSum').setAttribute('aria-expanded', on);
+    $('#dockPanel').inert = !on;
+    if (on) scrollTo({top: 0, behavior: smooth()});
+  }
+  function dockMode() { const w = wide(); $('#dockPanel').inert = !w && !$('#dock').classList.contains('open'); if (w) $('#dock').classList.remove('open'); }
+  $('#dockSum').addEventListener('click', () => openDock(!$('#dock').classList.contains('open')));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && $('#dock').classList.contains('open') && !document.querySelector('dialog[open]')) { openDock(false); $('#dockSum').focus(); } });
+  $('.content').addEventListener('pointerdown', e => { if ($('#dock').classList.contains('open') && !e.target.closest('.dock')) openDock(false); });
+
+  // ---------- state ----------
+  function syncControls() {
+    $('#fuel-' + S.fuel).checked = true;
+    $('#gear-' + S.gear).checked = true;
+    const b = $('#budget'); b.value = S.budget; b.style.setProperty('--p', ((S.budget - 11) / 10 * 100) + '%');
+    POP.forEach(f => { $('#m-' + f.id).checked = S.must.includes(f.id); });
+    const extra = FEAT.filter(f => !f.popular && S.must.includes(f.id)).length;
+    $('#moreTxt').textContent = extra ? `All features, ${extra} more picked` : `All ${FEAT.length} features`;
+    $('#exampleNote').hidden = !isExample();
+    $('#exampleBtn').hidden = isExample();
+    $('#clearBtn').hidden = !S.must.length;
+  }
+  function render(silent) {
+    syncControls();
+    FX.roll($('#budgetOut'), budgetText(S.budget), S.budget >= lastBudget ? 1 : -1); lastBudget = S.budget;
+    const r = solve(S); lastR = r;
+    setSky(r); renderAnswer(r); renderMods(r); renderLadder(r); renderTrims(r);
+    FX.segs();
+    if (!silent) store.set(KEY, S);
+  }
+  $('#dock').addEventListener('submit', e => e.preventDefault());
+  $('#dock').addEventListener('change', e => {
+    const t = e.target;
+    if (t.name === 'fuel') S.fuel = t.value;
+    else if (t.name === 'gear') S.gear = t.value;
+    else if (t.type === 'checkbox' && t.id.startsWith('m-')) { setMust(t.value, t.checked); return; }
+    else return;
+    render();
+  });
+  $('#budget').addEventListener('input', e => { S.budget = Number(e.target.value); render(); });
+  $('#moreBtn').addEventListener('click', e => openFeatures(e.currentTarget));
+  $('#clearBtn').addEventListener('click', () => { S.must = []; render(); });
+  $('#exampleBtn').addEventListener('click', () => { S = {...EXAMPLE, must: [...EXAMPLE.must]}; render(); });
+  $('#shareTop').addEventListener('click', () => { if (lastR && lastR.pick) FX.copy(summary(lastR)); else FX.toast('Nothing to copy yet'); });
+  FX.Sheet.onClose = () => render();
+  addEventListener('resize', () => { dockMode(); if (lastR) renderMods(lastR); });
+  dockMode(); render();
+
+  // the three prototypes share one state: a change in one updates the others live
+  addEventListener('storage', e => {
+    if (e.key !== KEY || !e.newValue) return;
+    try {
+      const n = JSON.parse(e.newValue);
+      if (['any', 'petrol', 'diesel'].includes(n.fuel)) S.fuel = n.fuel;
+      if (['any', 'manual', 'auto'].includes(n.gear)) S.gear = n.gear;
+      if (Number(n.budget)) S.budget = Math.min(MAXB, Math.max(11, Number(n.budget)));
+      S.must = (n.must || []).filter(id => FI[id]);
+      render(true);
+    } catch (x) {}
+  });
+}
+</script>
+</body>
+</html>
