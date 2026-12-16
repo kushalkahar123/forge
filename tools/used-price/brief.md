@@ -58,7 +58,7 @@ Conflicts and how they were resolved:
 - CarDekho names versions, not trims ("SX Opt Diesel AT"); they are matched to CarWale's trim names where the name allows, otherwise counted as "Other trims".
 - The i20 has the widest spread (±8.7% middle half) because it mixes generations and the i20 Active; most cars sit near ±5%.
 
-Refresh: `python3 data/scrape_used.py <outdir>` (needs node for `data/cd_state.cjs`), then `python3 data/build_used.py <outdir> data/used.json`, add the `sources` list back into `meta`, and inline with `inline_data.py`.
+Refresh: `python3 data/scrape_used.py <outdir>` (needs node for `data/cd_state.cjs`), then `python3 data/build_used.py <outdir> data/used.json`, add the `sources` list back into `meta`, and inline with `inline_data.py`. `data/listings.json.gz` holds the 15 Dec 2026 listings (cw, cd, val); written out as cw.json, cd.json and val.json, the build reproduces `used.json` exactly.
 
 ## QA
 2026-12-16 · phone, pane and desktop, light and dark · console errors: 0 · scenarios 9/9 passed
