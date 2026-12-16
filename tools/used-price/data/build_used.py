@@ -114,7 +114,7 @@ def fit(rows):
     for r in rows:
         k = tkey(r['trim'])
         r['t'] = k if tc[k] >= 4 and k != 'other' else '_other'
-    trims = sorted({r['t'] for r in rows}, key=lambda k: -sum(1 for r in rows if r['t'] == k))
+    trims = sorted({r['t'] for r in rows}, key=lambda k: (-sum(1 for r in rows if r['t'] == k), k))
     fuels = [f for f, _ in Counter(r['f'] for r in rows).most_common() if sum(1 for r in rows if r['f'] == f) >= 5]
     rows = [r for r in rows if r['f'] in fuels]
     yref, tref, fref = Counter(r['y'] for r in rows).most_common(1)[0][0], trims[0], fuels[0]
