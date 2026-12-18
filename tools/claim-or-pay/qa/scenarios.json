@@ -4,417 +4,167 @@
     "viewport": "phone",
     "steps": [],
     "expect": [
-      {
-        "sel": "#headline",
-        "text": "Pay it yourself"
-      },
-      {
-        "sel": "#why",
-        "contains": "Paying saves you ₹9,610."
-      },
-      {
-        "sel": "#tPays",
-        "text": "₹14,250"
-      },
-      {
-        "sel": "#tBreak",
-        "text": "₹37,500"
-      },
-      {
-        "sel": "#lossTotal",
-        "text": "₹23,861"
-      },
-      {
-        "sel": "#lossTable tbody tr",
-        "count": 5
-      },
-      {
-        "sel": "#exampleNote",
-        "visible": true
-      }
+      {"sel": "#headline", "text": "Pay it yourself"},
+      {"sel": "#why", "contains": "Paying saves you ₹9,610."},
+      {"sel": "#tPays", "text": "₹14,250"},
+      {"sel": "#tBreak", "text": "₹37,500"},
+      {"sel": "#lossTotal", "text": "₹23,861"},
+      {"sel": "#lossTable tbody tr", "count": 5},
+      {"sel": "#exampleNote", "visible": true}
     ]
   },
   {
     "name": "Big accident: ₹1.75 lakh of metal work on a 1-year-old car",
     "viewport": "pane",
     "steps": [
-      {
-        "fill": [
-          "#parts",
-          "120000"
-        ]
-      },
-      {
-        "fill": [
-          "#paint",
-          "30000"
-        ]
-      },
-      {
-        "fill": [
-          "#labour",
-          "25000"
-        ]
-      },
-      {
-        "check": "#kind-metal"
-      },
-      {
-        "select": [
-          "#age",
-          "1"
-        ]
-      },
-      {
-        "check": "#ncb-25"
-      },
-      {
-        "fill": [
-          "#od",
-          "15000"
-        ]
-      }
+      {"fill": ["#parts", "120000"]},
+      {"fill": ["#paint", "30000"]},
+      {"fill": ["#labour", "25000"]},
+      {"check": "#kind-metal"},
+      {"select": ["#age", "1"]},
+      {"check": "#ncb-25"},
+      {"fill": ["#od", "15000"]}
     ],
     "expect": [
-      {
-        "sel": "#headline",
-        "text": "Claim it"
-      },
-      {
-        "sel": "#tPays",
-        "text": "₹1,58,250"
-      },
-      {
-        "sel": "#why",
-        "contains": "Claiming leaves you ₹1,40,110 better off."
-      },
-      {
-        "sel": "#exampleNote",
-        "visible": false
-      }
+      {"sel": "#headline", "text": "Claim it"},
+      {"sel": "#tPays", "text": "₹1,58,250"},
+      {"sel": "#why", "contains": "Claiming leaves you ₹1,40,110 better off."},
+      {"sel": "#exampleNote", "visible": false}
     ]
   },
   {
     "name": "Zero depreciation and a bonus protector: always claim",
     "viewport": "desktop",
     "steps": [
-      {
-        "check": "#zerodep"
-      },
-      {
-        "check": "#ncbp"
-      }
+      {"check": "#zerodep"},
+      {"check": "#ncbp"}
     ],
     "expect": [
-      {
-        "sel": "#headline",
-        "text": "Claim it"
-      },
-      {
-        "sel": "#tLoss",
-        "text": "₹0"
-      },
-      {
-        "sel": "#payTotal",
-        "text": "₹22,000"
-      },
-      {
-        "sel": "#lossNote",
-        "contains": "bonus protector"
-      }
+      {"sel": "#headline", "text": "Claim it"},
+      {"sel": "#tLoss", "text": "₹0"},
+      {"sel": "#payTotal", "text": "₹22,000"},
+      {"sel": "#lossNote", "contains": "bonus protector"}
     ]
   },
   {
     "name": "Tiny scratch under the deductible",
     "viewport": "phone",
     "steps": [
-      {
-        "fill": [
-          "#parts",
-          "0"
-        ]
-      },
-      {
-        "fill": [
-          "#paint",
-          "800"
-        ]
-      },
-      {
-        "fill": [
-          "#labour",
-          "0"
-        ]
-      }
+      {"fill": ["#parts", "0"]},
+      {"fill": ["#paint", "800"]},
+      {"fill": ["#labour", "0"]}
     ],
     "expect": [
-      {
-        "sel": "#headline",
-        "text": "Pay it yourself"
-      },
-      {
-        "sel": "#why",
-        "contains": "a claim would pay nothing"
-      },
-      {
-        "sel": "#tPays",
-        "text": "₹0"
-      }
+      {"sel": "#headline", "text": "Pay it yourself"},
+      {"sel": "#why", "contains": "a claim would pay nothing"},
+      {"sel": "#tPays", "text": "₹0"}
     ]
   },
   {
     "name": "Windscreen on an older SUV with a 50% bonus",
     "viewport": "pane",
     "steps": [
-      {
-        "fill": [
-          "#parts",
-          "18000"
-        ]
-      },
-      {
-        "fill": [
-          "#paint",
-          "0"
-        ]
-      },
-      {
-        "fill": [
-          "#labour",
-          "0"
-        ]
-      },
-      {
-        "check": "#kind-glass"
-      },
-      {
-        "select": [
-          "#age",
-          "5"
-        ]
-      },
-      {
-        "check": "#ncb-50"
-      },
-      {
-        "fill": [
-          "#od",
-          "20000"
-        ]
-      }
+      {"fill": ["#parts", "18000"]},
+      {"fill": ["#paint", "0"]},
+      {"fill": ["#labour", "0"]},
+      {"check": "#kind-glass"},
+      {"select": ["#age", "5"]},
+      {"check": "#ncb-50"},
+      {"fill": ["#od", "20000"]}
     ],
     "expect": [
-      {
-        "sel": "#headline",
-        "text": "Pay it yourself"
-      },
-      {
-        "sel": "#why",
-        "contains": "Paying saves you ₹33,620."
-      },
-      {
-        "sel": "#payList",
-        "contains": "Depreciation on glass parts, 0%"
-      }
+      {"sel": "#headline", "text": "Pay it yourself"},
+      {"sel": "#why", "contains": "Paying saves you ₹33,620."},
+      {"sel": "#payList", "contains": "Depreciation on glass parts, 0%"}
     ]
   },
   {
     "name": "Bigger bill lands in the close-call zone",
     "viewport": "desktop",
     "steps": [
-      {
-        "fill": [
-          "#parts",
-          "30000"
-        ]
-      }
+      {"fill": ["#parts", "30000"]}
     ],
     "expect": [
-      {
-        "sel": "#headline",
-        "text": "Close call"
-      },
-      {
-        "sel": "#why",
-        "contains": "Paying keeps your record clean."
-      }
+      {"sel": "#headline", "text": "Close call"},
+      {"sel": "#why", "contains": "Paying keeps your record clean."}
     ]
   },
   {
     "name": "Bigger engine and a voluntary deductible cut the payout",
     "viewport": "phone",
     "steps": [
-      {
-        "check": "#cc-big"
-      },
-      {
-        "click": "#more summary"
-      },
-      {
-        "fill": [
-          "#vd",
-          "2500"
-        ]
-      }
+      {"check": "#cc-big"},
+      {"click": "#more summary"},
+      {"fill": ["#vd", "2500"]}
     ],
     "expect": [
-      {
-        "sel": "#payTotal",
-        "text": "₹10,750"
-      },
-      {
-        "sel": "#payList",
-        "contains": "Deductibles (compulsory + voluntary)"
-      }
+      {"sel": "#payTotal", "text": "₹10,750"},
+      {"sel": "#payList", "contains": "Deductibles (compulsory + voluntary)"}
     ]
   },
   {
     "name": "Empty estimate asks for numbers",
     "viewport": "pane",
     "steps": [
-      {
-        "fill": [
-          "#parts",
-          "0"
-        ]
-      },
-      {
-        "fill": [
-          "#paint",
-          "0"
-        ]
-      },
-      {
-        "fill": [
-          "#labour",
-          "0"
-        ]
-      }
+      {"fill": ["#parts", "0"]},
+      {"fill": ["#paint", "0"]},
+      {"fill": ["#labour", "0"]}
     ],
     "expect": [
-      {
-        "sel": "#headline",
-        "text": "Enter the estimate"
-      }
+      {"sel": "#headline", "text": "Enter the estimate"}
     ]
   },
   {
     "name": "Already claimed this policy year: no more bonus to lose",
     "viewport": "phone",
     "steps": [
-      {
-        "click": "#more summary"
-      },
-      {
-        "check": "#prior"
-      }
+      {"click": "#more summary"},
+      {"check": "#prior"}
     ],
     "expect": [
-      {
-        "sel": "#headline",
-        "text": "Claim it"
-      },
-      {
-        "sel": "#why",
-        "contains": "already claimed this policy year"
-      },
-      {
-        "sel": "#tLoss",
-        "text": "₹0"
-      },
-      {
-        "sel": "#lossNote",
-        "contains": "already resets the bonus to 0% at renewal"
-      },
-      {
-        "sel": "#lossTable tbody tr",
-        "count": 0
-      }
+      {"sel": "#headline", "text": "Claim it"},
+      {"sel": "#why", "contains": "already claimed this policy year"},
+      {"sel": "#tLoss", "text": "₹0"},
+      {"sel": "#lossNote", "contains": "already resets the bonus to 0% at renewal"},
+      {"sel": "#lossTable tbody tr", "count": 0}
     ]
   },
   {
     "name": "Electric car over 65 kW takes the ₹2,000 deductible",
     "viewport": "pane",
     "steps": [
-      {
-        "check": "#cc-big"
-      }
+      {"check": "#cc-big"}
     ],
     "expect": [
-      {
-        "sel": "label:has(#cc-small)",
-        "text": "Up to 1,500 cc or 65 kW"
-      },
-      {
-        "sel": ".pair .hint",
-        "contains": "Electric cars go by motor power"
-      },
-      {
-        "sel": "#payTotal",
-        "text": "₹13,250"
-      }
+      {"sel": "label:has(#cc-small)", "text": "Up to 1,500 cc or 65 kW"},
+      {"sel": ".pair .hint", "contains": "Electric cars go by motor power"},
+      {"sel": "#payTotal", "text": "₹13,250"}
     ]
   },
   {
     "name": "Zero depreciation, bill under the deductible",
     "viewport": "desktop",
     "steps": [
-      {
-        "fill": [
-          "#parts",
-          "0"
-        ]
-      },
-      {
-        "fill": [
-          "#paint",
-          "800"
-        ]
-      },
-      {
-        "fill": [
-          "#labour",
-          "0"
-        ]
-      },
-      {
-        "check": "#zerodep"
-      }
+      {"fill": ["#parts", "0"]},
+      {"fill": ["#paint", "800"]},
+      {"fill": ["#labour", "0"]},
+      {"check": "#zerodep"}
     ],
     "expect": [
-      {
-        "sel": "#headline",
-        "text": "Pay it yourself"
-      },
-      {
-        "sel": "#why",
-        "contains": "The ₹1,000 deductible takes up the whole bill"
-      }
+      {"sel": "#headline", "text": "Pay it yourself"},
+      {"sel": "#why", "contains": "The ₹1,000 deductible takes up the whole bill"}
     ]
   },
   {
     "name": "A mix of parts is taken as half metal, half plastic",
     "viewport": "phone",
     "steps": [
-      {
-        "check": "#kind-mixed"
-      },
-      {
-        "select": [
-          "#age",
-          "5"
-        ]
-      }
+      {"check": "#kind-mixed"},
+      {"select": ["#age", "5"]}
     ],
     "expect": [
-      {
-        "sel": "#payList",
-        "contains": "(taken as half each), 45%"
-      },
-      {
-        "sel": "#payTotal",
-        "text": "₹14,950"
-      }
+      {"sel": "#payList", "contains": "(taken as half each), 45%"},
+      {"sel": "#payTotal", "text": "₹14,950"}
     ]
   },
   {
@@ -422,80 +172,38 @@
     "viewport": "phone",
     "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
     "steps": [
-      {
-        "click": "#copyBtn"
-      },
-      {
-        "wait": 150
-      },
-      {
-        "eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"
-      }
+      {"click": "#copyBtn"},
+      {"wait": 150},
+      {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}
     ],
     "expect": [
-      {
-        "sel": "#copied-out",
-        "contains": "Repair estimate ₹23,000 (plastic and rubber parts), car 4 to 5 years old, 45% no-claim bonus."
-      },
-      {
-        "sel": "#copied-out",
-        "contains": "Checked with Claim or Pay, a free tool: https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj"
-      },
-      {
-        "sel": "#copyBtn",
-        "text": "Copied"
-      }
+      {"sel": "#copied-out", "contains": "Repair estimate ₹23,000 (plastic and rubber parts), car 4 to 5 years old, 45% no-claim bonus."},
+      {"sel": "#copied-out", "contains": "Checked with Claim or Pay, a free tool: https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj"},
+      {"sel": "#copyBtn", "text": "Copied"}
     ]
   },
   {
     "name": "Kit: Back to the example appears after a change",
     "viewport": "phone",
     "steps": [
-      {
-        "fill": [
-          "#parts",
-          "50000"
-        ]
-      }
+      {"fill": ["#parts", "50000"]}
     ],
     "expect": [
-      {
-        "sel": "#resetBtn",
-        "visible": true
-      },
-      {
-        "sel": "#exampleNote",
-        "visible": false
-      }
+      {"sel": "#resetBtn", "visible": true},
+      {"sel": "#exampleNote", "visible": false}
     ]
   },
   {
     "name": "Kit: Back to the example restores the example",
     "viewport": "phone",
     "steps": [
-      {
-        "fill": [
-          "#parts",
-          "50000"
-        ]
-      },
-      {
-        "click": "#resetBtn"
-      }
+      {"fill": ["#parts", "50000"]},
+      {"click": "#resetBtn"}
     ],
     "expect": [
-      {
-        "sel": "#headline",
-        "contains": "Pay it yourself"
-      },
-      {
-        "sel": "#resetBtn",
-        "visible": false
-      },
-      {
-        "sel": "#exampleNote",
-        "visible": true
-      }
+      {"sel": "#headline", "contains": "Pay it yourself"},
+      {"sel": "#resetBtn", "visible": false},
+      {"sel": "#exampleNote", "visible": true}
     ]
   },
   {
@@ -503,14 +211,8 @@
     "viewport": "pane",
     "steps": [],
     "expect": [
-      {
-        "sel": "#more-tools .kit-grid a",
-        "count": 9
-      },
-      {
-        "sel": "#more-tools a[href=\"https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj\"]",
-        "count": 0
-      }
+      {"sel": "#more-tools .kit-grid a", "count": 9},
+      {"sel": "#more-tools a[href=\"https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj\"]", "count": 0}
     ]
   }
 ]

@@ -62,7 +62,8 @@ if (!/^\s*<!DOCTYPE html>/i.test(src)) fail('Page does not start with <!DOCTYPE 
 const title = (src.match(/<title>([^<]*)<\/title>/i) || [])[1];
 if (!title || !title.trim()) fail('Missing <title>.');
 else if (title.trim().split(/\s+/).length > 5) warn(`Title "${title.trim()}" is long; aim for two to four words.`);
-const search = (src.match(/<meta\s+name=["']claude:search["']\s+content=["']([^"']*)["']/i) || [])[1];
+// Match up to the same quote that opened the value: an apostrophe inside a "..." value is text.
+const search = (src.match(/<meta\s+name=["']claude:search["']\s+content=(["'])([\s\S]*?)\1/i) || [])[2];
 if (!search) warn('Missing <meta name="claude:search"> right after the title.');
 else if (search.length > 600) warn(`claude:search is ${search.length} characters; keep it under 600.`);
 if (!/<meta[^>]+name=["']viewport["'][^>]+width=device-width/i.test(src)) warn('Missing viewport meta with width=device-width.');

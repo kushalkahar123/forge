@@ -1,7 +1,7 @@
 # Fuel Payback: Forge brief
 
 Status: Live · Link: https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN · Artifact: bc096eab-276d-402e-b5cb-04df73c5b7a1
-Built: 2026-12-15 · Updated: 2026-12-15 · Data as of: 2026-12-15
+Built: 2026-12-15 · Updated: 2026-12-18 · Data as of: 2026-12-16
 
 ## Raw idea
 > Which fuel version of a car (petrol, diesel, CNG, hybrid, electric) pays back its extra price for how far I drive? (queued in hq/loop.md as the follow-on to Right Variant)
@@ -12,7 +12,7 @@ PROBLEM  Buyers can't tell whether the CNG, diesel, hybrid or electric version o
 PROMISE  Pick a car and your monthly km; see which fuel costs least over the years you keep it, when the extra pays back, and the km a month it needs.
 USER     A first or second car buyer in India choosing between fuel versions of one model.      MOMENT  At the shortlist stage, before the test drive and quote.
 TODAY    Dealer talk ("CNG pays back in a year"), forum threads and generic EMI calculators  (fails because none use the exact variant price gap, current fuel prices and their own km together).
-ASSUMED  Claimed mileage times one real-world share is a fair basis; on-road price in Delhi is close enough to start; maintenance and resale are left out and said so.
+ASSUMED  Claimed mileage times one real-world share is a fair basis (owners' or testers' figures, where no claim exists, are used as they are); on-road price in Delhi is close enough to start; maintenance and resale are left out and said so.
 ```
 
 ## Filter
@@ -30,11 +30,13 @@ Every multi-fuel car purchase asks this; the answer flips with distance, so a ca
   2. Highway commuter, 2,500 km a month: the Nexon EV saves ₹5.70 lakh and pays back in about 2 years.
   3. City runabout, Swift at 500 km a month: petrol stays cheapest; CNG needs about 900 km a month.
   4. Hybrid buyer, Grand Vitara automatic, 1,500 km, 7 years: the strong hybrid needs 2,500 km a month; petrol is cheapest.
-- Inputs: car (16 models), gearbox, years kept (3/5/7/10), km a month, fuel prices, where you charge (4 presets), real-world share of claimed mileage (default 75%).
-- Logic: cost a km = price ÷ (claimed × real-world share), +10% charging loss for EVs; total = on-road + cost a km × km × 12 × years; payback = extra price ÷ monthly saving vs the petrol version; versions matched by trim name, else by the same point in each fuel's price range.
+  5. No petrol version: the Harrier EV is measured against the Harrier diesel (₹6.21 lakh more; needs 1,700 km a month).
+  6. A cheaper CNG trim that costs more a km: "cheaper overall below 1,350 km a month".
+- Inputs: car (63 models: every private car sold with two or more fuels, and electric twins), gearbox, years kept (3/5/7/10), km a month, fuel prices, where you charge (4 presets), real-world share of claimed mileage (default 75%).
+- Logic: cost a km = price ÷ (claimed × real-world share), +10% charging loss for EVs; total = on-road + cost a km × km × 12 × years; payback = extra price ÷ monthly saving against the base fuel (the first of petrol, diesel, CNG, hybrid the car has); four outcomes: pays back, free (cheaper to buy and to run), never, or cheaper only below a distance; versions matched by trim name, else by the same point in each fuel's price range; a gearbox the car doesn't offer follows the car.
 - Output: verdict headline, payback / monthly saving / break-even km tiles, stacked cost bars per fuel with a version picker each, the working table.
 - Aha: the answer flips with distance; at 2,500 km a month the EV is cheapest even with a ₹4 lakh premium, at 500 km the CNG never pays back.
-- MVP: 16 models, Delhi prices, one real-world share · Not now: city prices, maintenance and resale, loan interest, more EVs (XUV 3XO EV, Windsor, Curvv).
+- MVP: every multi-fuel model, Delhi prices, one real-world share · Not now: city prices, maintenance and resale, loan interest.
 - Trust: as-of dates next to the prices, sources linked, mileage fixes listed, independence line.
 - Share: the headline reads as a sentence ("CNG saves ₹59,100 over 5 years").
 - Money hook: "Get on-road quotes for the winning version" lead button; later, city price packs.
@@ -42,10 +44,11 @@ Every multi-fuel car purchase asks this; the answer flips with distance, so a ca
 ## Data and sources
 | Source | Used for | As of |
 |---|---|---|
-| CarDekho model pages (16 models) | on-road prices in New Delhi, claimed mileage, EV battery and range | 2026-12-15 |
-| Autocar India mileage pages | Nexon CNG, Punch, Tiago, Exter claimed mileage | 2026-12-15 |
+| CarDekho model pages (63 models, 1,019 versions, via catalogue/india.json) | on-road prices in New Delhi, claimed mileage, EV battery and range | 2026-12-16 |
+| CarWale model pages | ARAI mileage where CarDekho lists none; owners' or tested figures where no claim exists | 2026-12-16 |
+| Autocar India mileage pages | ARAI mileage where the others list none; Nexon CNG, Punch, Tiago claims | 2026-12-16 |
 | HDFC Sky and The Hans India | petrol ₹102.12 a litre, diesel ₹95.20 a litre in Delhi | 2026-12-11 |
-| Business Today and All India Radio News | CNG ₹86.98 a kg in Delhi (IGL) | 2026-08-29 |
+| Business Today and All India Radio News | CNG ₹86.98 a kg in Delhi (IGL); no later change found on 18 Dec | 2026-08-29 |
 | CEEW, MeraEV | electricity presets: home ₹8, EV meter ₹4.5, public AC ₹15, fast DC ₹22 a kWh | 2026 |
 
 Conflicts and how they were resolved:
@@ -54,18 +57,19 @@ Conflicts and how they were resolved:
 - Exter: CarDekho blank; Autocar India gives 19.4/19.2 kmpl and 27.1 km/kg.
 - XUV 3XO diesel AMT: per-variant blank; used CarDekho's mileage table, 21.2 kmpl.
 - Paint and edition versions (dual-tone, Dark, Knight, CAMO): kept the cheapest version of each trim.
+- Placeholder fuels whose figures copy another fuel's were dropped (BMW X5 diesel, Flying Spur hybrid, Velar diesel, four Maserati diesels).
 
-Refresh: monthly, or when fuel prices move. Save the CarDekho model pages to `raw/fp/<brand_model>/page.html`, run `python3 -I data/extract_cardekho.py raw/fp/variants.json raw/fp/*/page.html` (Creta separately to `raw/fp/creta.json`), then `python3 -I data/build_fuel.py raw/fp/variants.json raw/fp/creta.json data/fuel.json`, update the energy prices in `build_fuel.py`, and `python3 ../../.claude/skills/forge/scripts/inline_data.py index.html data/fuel.json`.
+Refresh: monthly, or when fuel prices move. Rebuild the catalogue (catalogue/README.md), update the energy prices in `data/build_fuel.py`, then from the repo root `python3 -I tools/fuel-payback/data/build_fuel.py catalogue/india.json tools/fuel-payback/data/fuel.json` and `python3 .claude/skills/forge/scripts/inline_data.py tools/fuel-payback/index.html tools/fuel-payback/data/fuel.json`. Car Budget reads fuel.json too: rebuild it after.
 
 ## QA
-2026-12-15 · phone, pane and desktop, light and dark · console errors: 0 · scenarios 8/8 passed
+2026-12-18 · phone, pane and desktop, light and dark · console errors: 0 · scenarios 15/15 passed
 Notes: gearbox and years stack on phones; the Brezza automatic case says only the petrol has one; fast-DC charging flips the 2,500 km winner from EV to CNG.
 
 ## Launch kit
 - Name and tagline: Fuel Payback: does the CNG, diesel or EV version pay for itself?
 - One line: Pick a car and your monthly km; see which fuel version costs least and when its extra price pays back.
 - WhatsApp: Thinking CNG or EV? This shows for your exact km a month whether the extra price pays back before you sell. Nexon at 1,000 km: CNG pays back in 3 years 4 months.
-- LinkedIn: Most fuel-type advice ignores the one number that decides it: how far you drive. I built a free calculator for 16 popular cars that does the payback maths per variant with December 2026 fuel prices.
+- LinkedIn: Most fuel-type advice ignores the one number that decides it: how far you drive. I built a free calculator for every car sold in India with more than one fuel that does the payback maths per variant with December 2026 fuel prices.
 - X: CNG vs petrol vs EV is a distance question. Nexon at 500 km/month: petrol. At 2,500: the EV saves ₹5.7 lakh. Check your car:
 - Where the users are: Team-BHP buying threads, r/CarsIndia, model owner WhatsApp groups, YouTube comment threads on CNG and EV reviews.
 - Search phrases: CNG vs petrol which is better, Nexon CNG vs petrol cost, EV vs petrol running cost calculator India, hybrid worth it, diesel break even km.
@@ -79,8 +83,9 @@ Notes: gearbox and years stack on phones; the Brezza automatic case says only th
 - Add a "Get on-road quotes for this version" tap counter to test the lead hook.
 - City presets for fuel prices and on-road prices (Mumbai, Bengaluru, Pune, Hyderabad).
 - Optional servicing and resale line per fuel, off by default.
-- More EV pairs: XUV 3XO EV, Curvv and Curvv EV, Windsor vs Hector.
+- State presets for fuel prices, so the default matches your city.
 
 ## Changelog
 - 2026-12-15: v1 shipped. 16 models, 327 versions, 5 fuels.
 - 2026-12-15: v1.1. Dropped a duplicate dual-tone version (edition names now matched in any case): 326 versions. Expand arrows on the cost settings.
+- 2026-12-18: v2. Every private model sold with two or more fuels, plus electric twins: 63 models, 1,019 versions (was 16 and 326), built from the all-India catalogue; goods vans left out. Diesel-vs-hybrid and diesel-vs-EV cars measured against their base fuel; placeholder fuels dropped; real-world figures used as they are; four payback outcomes with matching wording. QA 15/15.

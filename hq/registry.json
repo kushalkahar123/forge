@@ -3,8 +3,8 @@
   {
    "slug": "right-variant",
    "name": "Right Variant",
-   "promise": "Tell it your fuel, gearbox, budget and must-haves; get the one Creta variant to buy, what you skip, and the next step up worth paying for.",
-   "problem": "Buyers who have settled on the Hyundai Creta can't tell which of its 38 variants is the cheapest one with the features they want, so they overpay for a higher trim or miss a feature.",
+   "promise": "Pick any car on sale and tell it your fuel, gearbox, budget and must-haves; get the one version to buy, what you skip, and the next step up worth paying for.",
+   "problem": "Buyers who have settled on a model can't tell which of its versions is the cheapest one with the features they want, so they overpay for a higher trim or miss a feature.",
    "archetype": "Finder + Comparator",
    "verdict": "BUILD",
    "scores": {
@@ -19,19 +19,19 @@
    "url": "https://claude.ai/artifact/AFzSJb5PMWTnFxnGuCKw97",
    "artifact_slug": "4afa0e9c-6da4-447a-8d52-f6638fc6dfae",
    "built": "2026-12-15",
-   "updated": "2026-12-15",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-16",
    "next": [
     "Share the link in two buyer communities and note which must-haves people pick.",
     "Add a 'Get the on-road quote' button that only counts taps, to test the money hook.",
-    "Add the next two models by search interest (same page, new data file).",
-    "City on-road prices (Mumbai, Bengaluru, Pune, Hyderabad, Chennai)."
+    "On-road prices for the chosen version in other cities.",
+    "Refresh prices and features monthly from the catalogue."
    ],
    "kit": {
     "step": "choose",
-    "question": "Which Creta variant should I buy?",
-    "tagline": "The cheapest Creta with everything you want",
-    "example": "Petrol automatic with a sunroof and cruise control: the S(O) iVT at ₹15.71 lakh, ₹2.98 lakh under the top trim."
+    "question": "Which version of a car should I buy?",
+    "tagline": "The cheapest version of any car with everything you want",
+    "example": "A Creta petrol automatic with a sunroof, rear camera, auto AC and cruise control: the S (O) IVT at ₹15.71 lakh, ₹3.51 lakh under the top trim."
    }
   },
   {
@@ -53,13 +53,12 @@
    "url": "https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN",
    "artifact_slug": "bc096eab-276d-402e-b5cb-04df73c5b7a1",
    "built": "2026-12-15",
-   "updated": "2026-12-15",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-16",
    "next": [
     "Add a 'Get on-road quotes for this version' tap counter to test the lead hook.",
     "City presets for fuel and on-road prices (Mumbai, Bengaluru, Pune, Hyderabad).",
-    "Optional servicing and resale line per fuel, off by default.",
-    "More EV pairs: XUV 3XO EV, Curvv and Curvv EV, Windsor vs Hector."
+    "Optional servicing and resale line per fuel, off by default."
    ],
    "kit": {
     "step": "plan",
@@ -87,11 +86,11 @@
    "url": "https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj",
    "artifact_slug": "9457aad3-182b-4dcd-8a88-0484ce42eeac",
    "built": "2026-12-15",
-   "updated": "2026-12-15",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-18",
    "next": [
     "Count taps on a 'Compare renewal quotes' button.",
-    "Second claim in the same year and the protector's claim limit.",
+    "The protector's and zero-dep's claim limits as an input.",
     "Insurer-specific schedules where they differ (paint share, metal at 4-5 years).",
     "Hindi labels."
    ],
@@ -121,19 +120,18 @@
    "url": "https://claude.ai/artifact/31fDs2mKMdkynUwJWX2CTr",
    "artifact_slug": "1049d513-0d44-40ea-a71f-c9b1bfbfb209",
    "built": "2026-12-15",
-   "updated": "2026-12-15",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-16",
    "next": [
     "Count taps on a 'Get loan offers' button.",
     "City switch for on-road and fuel prices.",
-    "Used cars and resale value.",
-    "More models beyond the 16 shared with Fuel Payback."
+    "Used cars and resale value."
    ],
    "kit": {
     "step": "plan",
     "question": "How much car can I afford?",
     "tagline": "The car your pay supports, all costs counted",
-    "example": "₹75,000 take-home and ₹2 lakh saved: up to ₹5.7 lakh on-road, ₹15,000 a month all in."
+    "example": "₹75,000 take-home and ₹2 lakh saved: up to ₹5.9 lakh on-road, ₹15,000 a month all in."
    }
   },
   {
@@ -155,13 +153,12 @@
    "url": "https://claude.ai/artifact/SJYUNPrZ7yCjWzKgxYhAku",
    "artifact_slug": "cce7817d-9e0f-4481-8752-045d6b83ec86",
    "built": "2026-12-15",
-   "updated": "2026-12-15",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-16",
    "next": [
     "Count taps on a 'Book a test drive' button.",
-    "Show Global NCAP scores (2022+ protocol) for cars without a Bharat NCAP rating.",
     "Safety kit by version (ADAS, 360 camera) for the top picks.",
-    "Alert when a car in the user's shortlist gets rated."
+    "Refresh when Bharat NCAP publishes new results; alert when a shortlisted car gets rated."
    ],
    "kit": {
     "step": "choose",
@@ -189,10 +186,10 @@
    "url": "https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6",
    "artifact_slug": "1c6dd9d8-fffc-4d1b-8b01-e3bcafd978dd",
    "built": "2026-12-15",
-   "updated": "2026-12-15",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-18",
    "next": [
-    "Pick a model to fill the price and both outlets' offers.",
+    "Pick a model to fill the price and its offers.",
     "City-wise offers from CarDekho's offer pages.",
     "Count taps on 'Ask the dealer for the build month' as a lead.",
     "Reuse each March for financial-year-end deals."
@@ -223,8 +220,8 @@
    "url": "https://claude.ai/artifact/G9eBAaZHxxiBxAzFAyug4m",
    "artifact_slug": "7aadf0ac-4398-43fa-b6bd-43b870341c96",
    "built": "2026-12-15",
-   "updated": "2026-12-15",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-16",
    "next": [
     "Add range tests for the e Vitara, Sierra EV and Syros EV as they appear.",
     "Fast-charging time per car for the long-day stops.",
@@ -241,7 +238,7 @@
   {
    "slug": "quote-check",
    "name": "Quote Check",
-   "promise": "Type in each line of the quote and your state; see which lines to push back on and by how much, which are optional, a fair on-road price, and a message to send the dealer.",
+   "promise": "Pick the car and your state and type in each line of the quote; see which lines to push back on and by how much, which are optional, a fair on-road price, and a message to send the dealer.",
    "problem": "New-car buyers in India get an on-road quote that bundles road tax, insurance, TCS and a string of dealer charges, and can't tell which lines are set by law, which are padded, which aren't allowed and which they can refuse.",
    "archetype": "Checker",
    "verdict": "BUILD",
@@ -257,11 +254,10 @@
    "url": "https://claude.ai/artifact/7nPTyWoKp4o9omrStDGLLL",
    "artifact_slug": "36ed256d-a9b2-43b4-8066-094e1759c8c5",
    "built": "2026-12-15",
-   "updated": "2026-12-15",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-16",
    "next": [
-    "Check the ex-showroom line against the carmaker's price list for the chosen model.",
-    "Add more states and district-level road tax where it differs.",
+    "District-level road tax where a state's differs.",
     "Hybrid and BH-series registration rules.",
     "Count copies of the dealer message."
    ],
@@ -269,7 +265,7 @@
     "step": "deal",
     "question": "Is my dealer's on-road quote fair?",
     "tagline": "Every line of your on-road quote, checked",
-    "example": "A ₹16.45 lakh quote in Maharashtra: push back on ₹33,100, and ₹52,200 more is optional."
+    "example": "A ₹16.45 lakh quote in Maharashtra: push back on ₹32,200, and ₹52,200 more is optional."
    }
   },
   {
@@ -291,8 +287,8 @@
    "url": "https://claude.ai/artifact/Fb9bYSANhZEa9MWGD2VPLT",
    "artifact_slug": "762486d0-5533-4579-9a9c-5655bb2c90b0",
    "built": "2026-12-15",
-   "updated": "2026-12-15",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-09",
    "next": [
     "Count taps on \"Get a bank offer\" when the dealer's loan costs more.",
     "Prepayment: what closing at 2 or 3 years costs with each lender's foreclosure charge.",
@@ -309,7 +305,7 @@
   {
    "slug": "used-price",
    "name": "Used Price",
-   "promise": "Pick the car, year, trim, fuel, gearbox, km, owners and city, and type the asking price; see the typical price of cars like it listed now, where this one sits, what to offer, and similar cars for sale.",
+   "promise": "Pick the car, year, version, fuel, gearbox, km, owners, seller and city, and type the asking price; see the typical price of cars like it listed now, where this one sits, what to offer, and similar cars for sale.",
    "problem": "Used-car buyers in India see an asking price on a listing or at a dealer and can't tell whether it's fair for the car's year, trim, kilometres, owners and city, because listings for the same car vary by lakhs and the sites' valuation tools don't show their working.",
    "archetype": "Checker",
    "verdict": "BUILD",
@@ -325,19 +321,18 @@
    "url": "https://claude.ai/artifact/Qnm5oJ1uJmjKMJw8CYiMzr",
    "artifact_slug": "c0a5d366-056d-4889-b813-52037c7b1ae3",
    "built": "2026-12-16",
-   "updated": "2026-12-16",
-   "data_as_of": "2026-12-15",
+   "updated": "2026-12-18",
+   "data_as_of": "2026-12-18",
    "next": [
-    "Fetch more pages per city (CarWale's stock API) and add the Dzire, Thar, Scorpio and Kwid.",
-    "Show dealer and individual sellers separately.",
     "Count taps on \"Book an inspection\".",
-    "Refresh monthly; show how the typical price moved."
+    "Refresh monthly; show how the typical price moved.",
+    "Fit on CarDekho's full listings as well, not only as the check."
    ],
    "kit": {
     "step": "choose",
     "question": "Is this used car priced fairly?",
     "tagline": "A used car's asking price against similar listings",
-    "example": "A 2021 Creta SX (O) diesel automatic in Mumbai at ₹16.50 lakh: ₹2.10 lakh above the typical price."
+    "example": "A 2021 Creta SX (O) diesel automatic in Mumbai at ₹15.25 lakh: ₹1.59 lakh above the typical price."
    }
   }
  ],
