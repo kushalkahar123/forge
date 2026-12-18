@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Car Buying Kit</title>
+<meta name="claude:search" content="Car Buying Kit is a set of ten free tools for buying a car in India, grouped by the step you are at: before you shop, choosing the car, at the dealer and after you buy. Each card shows the question a tool answers, such as how much car you can afford, which variant to buy, whether a dealer quote or a car loan is fair, or whether to claim insurance, with a worked example, and opens that tool. Like a car buyer's guide or a hub of car calculators.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0f1115);
+  --ink:light-dark(#15171a,#eef0f3);
+  --muted:light-dark(#596069,#a3a9b2);
+  --line:light-dark(#dde0e6,#2a2e36);
+  --soft:light-dark(#f2f4f7,#181b21);
+  --plate:light-dark(#1446a0,#3d70d9);
+  --on-plate:#ffffff;
+  --accent:light-dark(#d23f1b,#ff7b52);
+  --f-display:"Barlow Semi Condensed","Arial Narrow",ui-sans-serif,system-ui,sans-serif;
+  --f-body:"Barlow",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--f-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2{font-family:var(--f-display);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);max-width:16ch}
+h2{font-size:clamp(24px,2.6vw,30px)}
+p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+ul{margin:0;padding:0;list-style:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.band{padding-block:clamp(26px,4.5vw,60px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+
+claude-header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;padding:12px max(5vw,16px);background:var(--plate);color:var(--on-plate)}
+claude-header .hd{flex:1 1 260px;display:grid;gap:2px;min-width:0}
+claude-header .name{font:700 21px/1.1 var(--f-display);text-decoration:none;color:inherit;letter-spacing:.01em;justify-self:start}
+claude-header .promise{font-size:15px;line-height:1.4;opacity:.88}
+
+.intro{display:grid;gap:14px;background:var(--plate);color:var(--on-plate);padding-top:clamp(18px,3vw,36px)}
+.intro .lead{font-size:clamp(18px,1.8vw,20px);max-width:58ch;opacity:.95}
+.intro .meta{font-size:15px;opacity:.82}
+
+.steps{display:grid;gap:clamp(30px,4vw,48px)}
+.step{display:grid;gap:14px}
+@media(min-width:980px){.step{grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:28px;align-items:start}.step h2{position:sticky;top:16px;padding-top:8px}}
+.step h2{color:var(--plate)}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.tool{display:grid;align-content:start;gap:10px;height:100%;padding:16px 18px 18px;border-radius:16px;background:var(--soft);border:1px solid transparent;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.tool:hover{border-color:var(--plate);transform:translateY(-2px)}
+.plate{display:inline-flex;align-items:stretch;justify-self:start;max-width:100%;border:2px solid #15171a;border-radius:7px;background:#ffffff;color:#15171a;box-shadow:0 2px 0 rgba(0,0,0,.16);overflow:hidden}
+.plate .ind{display:flex;align-items:flex-end;justify-content:center;background:#1446a0;color:#fff;font:700 10px/1 var(--f-body);letter-spacing:.04em;padding:0 5px 5px;min-width:28px}
+.plate .txt{font:700 17px/1 var(--f-display);text-transform:uppercase;letter-spacing:.03em;padding:6px 10px 5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tool .q{font:700 clamp(23px,2.2vw,26px)/1.1 var(--f-display);text-wrap:balance}
+.tool .ex{color:var(--muted);font-size:16px}
+.tool .go{color:var(--accent);font-weight:600;font-size:16px;margin-top:2px}
+.tool .go::after{content:" →"}
+
+.trust{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));border-top:1px solid var(--line)}
+.trust div{display:grid;gap:4px;align-content:start}
+.trust b{font:700 20px/1.15 var(--f-display)}
+.trust p{color:var(--muted);font-size:16px;max-width:46ch}
+footer{color:var(--muted);font-size:14px;background:var(--soft)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.tool:hover{transform:none}}
+</style>
+</head>
+<body>
+<claude-header>
+  <div class="hd"><a class="name" href="#tools">Car Buying Kit</a><span class="promise">Ten free tools for the money questions of buying a car in India.</span></div>
+</claude-header>
+
+<main>
+  <section class="band intro" aria-labelledby="title">
+    <div class="wrap" style="display:grid;gap:14px">
+      <h1 id="title">Ten tools for buying a car in India</h1>
+      <p class="lead">Each answers one question with real prices, tax rules and test results, dated and sourced. Open the one for the step you're at and change the example to your own numbers.</p>
+      <p class="meta">Prices and rules as of 15 December 2026. Free, no sign-up, nothing to install.</p>
+    </div>
+  </section>
+
+  <section class="band" id="tools" aria-label="The tools">
+    <div class="wrap steps">
+      <!-- kit:list (scripts/kit.py writes this block) -->
+      <section class="step" aria-labelledby="st-plan">
+        <h2 id="st-plan">Before you shop</h2>
+        <ul class="cards">
+        <li><a class="tool" href="https://claude.ai/artifact/31fDs2mKMdkynUwJWX2CTr" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">Car Budget</span></span>
+          <b class="q">How much car can I afford?</b>
+          <span class="ex">₹75,000 take-home and ₹2 lakh saved: up to ₹5.7 lakh on-road, ₹15,000 a month all in.</span>
+          <span class="go">Open Car Budget</span>
+        </a></li>
+        <li><a class="tool" href="https://claude.ai/artifact/G9eBAaZHxxiBxAzFAyug4m" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">EV Fit</span></span>
+          <b class="q">Can an electric car handle my driving?</b>
+          <span class="ex">40 km a day, a 250 km day, ₹20 lakh: the Tata Nexon EV, charged every 6 days, no stop.</span>
+          <span class="go">Open EV Fit</span>
+        </a></li>
+        <li><a class="tool" href="https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">Fuel Payback</span></span>
+          <b class="q">Petrol, diesel, CNG or electric: which pays back?</b>
+          <span class="ex">A Nexon at 1,000 km a month for 5 years: CNG saves ₹59,100 and pays back in 3 years 4 months.</span>
+          <span class="go">Open Fuel Payback</span>
+        </a></li>
+        </ul>
+      </section>
+      <section class="step" aria-labelledby="st-choose">
+        <h2 id="st-choose">Choosing the car</h2>
+        <ul class="cards">
+        <li><a class="tool" href="https://claude.ai/artifact/SJYUNPrZ7yCjWzKgxYhAku" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">Safe Pick</span></span>
+          <b class="q">What is the safest car in my budget?</b>
+          <span class="ex">Up to ₹10 lakh on-road: the Skoda Kylaq, 5 stars for adults and children.</span>
+          <span class="go">Open Safe Pick</span>
+        </a></li>
+        <li><a class="tool" href="https://claude.ai/artifact/AFzSJb5PMWTnFxnGuCKw97" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">Right Variant</span></span>
+          <b class="q">Which Creta variant should I buy?</b>
+          <span class="ex">Petrol automatic with a sunroof and cruise control: the S(O) iVT at ₹15.71 lakh, ₹2.98 lakh under the top trim.</span>
+          <span class="go">Open Right Variant</span>
+        </a></li>
+        <li><a class="tool" href="https://claude.ai/artifact/Qnm5oJ1uJmjKMJw8CYiMzr" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">Used Price</span></span>
+          <b class="q">Is this used car priced fairly?</b>
+          <span class="ex">A 2021 Creta SX (O) diesel automatic in Mumbai at ₹16.50 lakh: ₹2.10 lakh above the typical price.</span>
+          <span class="go">Open Used Price</span>
+        </a></li>
+        </ul>
+      </section>
+      <section class="step" aria-labelledby="st-deal">
+        <h2 id="st-deal">At the dealer</h2>
+        <ul class="cards">
+        <li><a class="tool" href="https://claude.ai/artifact/7nPTyWoKp4o9omrStDGLLL" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">Quote Check</span></span>
+          <b class="q">Is my dealer&#x27;s on-road quote fair?</b>
+          <span class="ex">A ₹16.45 lakh quote in Maharashtra: push back on ₹33,100, and ₹52,200 more is optional.</span>
+          <span class="go">Open Quote Check</span>
+        </a></li>
+        <li><a class="tool" href="https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">Year-End Deals</span></span>
+          <b class="q">Buy in December or wait for January?</b>
+          <span class="ex">A ₹10 lakh car with ₹50,000 off, kept 5 years: December comes out about ₹35,500 ahead.</span>
+          <span class="go">Open Year-End Deals</span>
+        </a></li>
+        <li><a class="tool" href="https://claude.ai/artifact/Fb9bYSANhZEa9MWGD2VPLT" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">Loan Check</span></span>
+          <b class="q">Is this car loan a good deal?</b>
+          <span class="ex">₹8 lakh at &quot;7% flat&quot; for 5 years: really 12.8% a year, ₹83,600 more than a bank loan.</span>
+          <span class="go">Open Loan Check</span>
+        </a></li>
+        </ul>
+      </section>
+      <section class="step" aria-labelledby="st-own">
+        <h2 id="st-own">After you buy</h2>
+        <ul class="cards">
+        <li><a class="tool" href="https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj" rel="noopener">
+          <span class="plate"><span class="ind">IND</span><span class="txt">Claim or Pay</span></span>
+          <b class="q">Should I claim this repair on insurance?</b>
+          <span class="ex">A ₹23,000 bumper job with a 45% bonus: pay it yourself and save ₹8,440.</span>
+          <span class="go">Open Claim or Pay</span>
+        </a></li>
+        </ul>
+      </section>
+      <!-- /kit:list -->
+    </div>
+  </section>
+
+  <section class="band" aria-label="How the tools work">
+    <div class="wrap trust">
+      <div><b>Real data, with dates</b><p>Prices, tax rules, crash scores and range tests come from carmakers, regulators and two price sites, each with its date and a link in the tool.</p></div>
+      <div><b>One answer, then the working</b><p>Every tool opens on a worked example, gives a verdict first, and shows the sums behind it so you can check them.</p></div>
+      <div><b>Independent</b><p>Not paid by or tied to any carmaker, dealer, bank or insurer. Nothing to sign up for, and your numbers stay in your browser.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <p>Estimates to help you decide, not financial advice. Prices, offers and rules change; confirm with the dealer, lender or insurer before you pay.</p>
+  </div>
+</footer>
+</body>
+</html>

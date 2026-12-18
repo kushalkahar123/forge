@@ -104,12 +104,30 @@ input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(-
 .how li{margin-bottom:6px}
 footer{color:var(--muted);font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* kit:css (scripts/kit.py writes this block; edit it there) */
+claude-header .hd{flex:1 1 260px;display:grid;gap:2px;min-width:0}
+claude-header .hd .promise{flex:none}
+.kit-acts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
+.kit-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px/1.2 var(--f-body);cursor:pointer}
+.kit-btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.kit-btn[hidden],.kit-fallback[hidden]{display:none}
+.kit-fallback{flex:1 1 100%;width:100%;min-height:7em;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kit-more{border-top:1px solid var(--line)}
+.kit-more .kit-sub{color:var(--muted);margin-top:8px;max-width:70ch}
+.kit-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.kit-grid a{display:grid;align-content:start;gap:3px;height:100%;min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.kit-grid a:hover{border-color:var(--ink)}
+.kit-grid b{font:700 18px/1.2 var(--f-display)}
+.kit-grid span{color:var(--muted);font-size:15px;line-height:1.4}
+.kit-all{margin-top:16px;font-weight:600}
+.kit-all a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:899px){body>footer{padding-bottom:max(88px,calc(64px + env(safe-area-inset-bottom,0px)))}}
+/* /kit:css */
 </style>
 </head>
 <body>
 <claude-header>
-  <a class="name" href="#tool">Loan Check</a>
-  <span class="promise">What a car loan offer really costs a year, fees and all, against a bank loan.</span>
+  <div class="hd"><a class="name" href="#tool">Loan Check</a><span class="promise">What a car loan offer really costs a year, fees and all, against a bank loan.</span></div>
 </claude-header>
 
 <main>
@@ -177,6 +195,7 @@ footer{color:var(--muted);font-size:15px}
         <div class="side">
           <p class="note" id="exampleNote" style="margin-bottom:8px">Example: a dealer's ₹8 lakh loan over 5 years at "7%" flat, with ₹5,000 in fees. Change anything.</p>
           <div id="answer" aria-live="polite"></div>
+          <div class="kit-acts"><button type="button" class="kit-btn" id="copyBtn">Copy summary</button><button type="button" class="kit-btn alt" id="resetBtn" hidden>Back to the example</button></div>
         </div>
       </div>
 
@@ -222,6 +241,25 @@ footer{color:var(--muted);font-size:15px}
   </section>
 </main>
 
+<!-- kit:more (scripts/kit.py writes this block) -->
+<section class="band kit-more" id="more-tools" aria-labelledby="kitTitle">
+  <div class="wrap">
+    <h2 id="kitTitle">More tools for buying a car</h2>
+    <p class="kit-sub">Part of the Car Buying Kit: ten free tools for buying a car in India, each answering one question with dated data.</p>
+    <ul class="kit-grid">
+      <li><a href="https://claude.ai/artifact/31fDs2mKMdkynUwJWX2CTr" rel="noopener"><b>Car Budget</b><span>How much car can I afford?</span></a></li>
+      <li><a href="https://claude.ai/artifact/G9eBAaZHxxiBxAzFAyug4m" rel="noopener"><b>EV Fit</b><span>Can an electric car handle my driving?</span></a></li>
+      <li><a href="https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN" rel="noopener"><b>Fuel Payback</b><span>Petrol, diesel, CNG or electric: which pays back?</span></a></li>
+      <li><a href="https://claude.ai/artifact/SJYUNPrZ7yCjWzKgxYhAku" rel="noopener"><b>Safe Pick</b><span>What is the safest car in my budget?</span></a></li>
+      <li><a href="https://claude.ai/artifact/AFzSJb5PMWTnFxnGuCKw97" rel="noopener"><b>Right Variant</b><span>Which Creta variant should I buy?</span></a></li>
+      <li><a href="https://claude.ai/artifact/Qnm5oJ1uJmjKMJw8CYiMzr" rel="noopener"><b>Used Price</b><span>Is this used car priced fairly?</span></a></li>
+      <li><a href="https://claude.ai/artifact/7nPTyWoKp4o9omrStDGLLL" rel="noopener"><b>Quote Check</b><span>Is my dealer&#x27;s on-road quote fair?</span></a></li>
+      <li><a href="https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6" rel="noopener"><b>Year-End Deals</b><span>Buy in December or wait for January?</span></a></li>
+      <li><a href="https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj" rel="noopener"><b>Claim or Pay</b><span>Should I claim this repair on insurance?</span></a></li>
+    </ul>
+  </div>
+</section>
+<!-- /kit:more -->
 <footer class="band">
   <div class="wrap">
     <p>Independent tool, not affiliated with any bank, lender or dealer named here. The rate you're offered depends on your credit score; the lender's Key Facts Statement decides.</p>
@@ -232,11 +270,37 @@ footer{color:var(--muted);font-size:15px}
 <script type="application/json" id="data">{"meta":{"date":"2026-12-15","repo":{"rate":6.0,"date":"2026-12-04"},"bank_options":[8,8.5,9,9.5,10],"bank_default":9,"bank_fee_default":5000,"bank_note":"After the RBI raised the repo rate to 6% on 4 December 2026, published starting rates for new-car loans run from about 7.7% at some public-sector banks to about 8.4–8.9% at the big private banks (Upstox; Daily Financial). CarWale's loan page says 8% onwards. Your credit score and the tenure decide where you land.","fee_note":"Bank processing fees run from about ₹750–₹1,500 (SBI, as reported) to 0.5% of the loan, ₹3,500–₹8,000 (HDFC Bank's own page), or up to ₹8,500 (ICICI Bank's own page), plus GST.","kfs":"Since 1 October 2024, every lender must give you a Key Facts Statement before you sign a car loan, with the annual percentage rate (APR: interest plus all charges, as a yearly rate) and the full repayment schedule (RBI circular of 15 April 2024).","foreclosure":"Fixed-rate car loans can charge for paying off early. ICICI Bank, for example, charges 2% plus GST if you close the loan between 13 and 24 months, and nothing after 24 months.","sources":[{"name":"RBI, Key Facts Statement for loans and advances (circular of 15 Apr 2024)","url":"https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663","used_for":"APR and repayment schedule must be disclosed for retail loans from 1 Oct 2024"},{"name":"Vinod Kothari Consultants, RBI mandates KFS for retail and MSME loans (Apr 2024)","url":"https://vinodkothari.com/wp-content/uploads/2024/04/Transparency-in-lending_-RBI-Mandates-KFS-for-Retail-and-MSME-Loans.pdf","used_for":"second source: KFS covers car loans; APR includes all charges"},{"name":"RBI, monetary policy statement (4 Dec 2026)","url":"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116","used_for":"repo rate raised to 6.00%"},{"name":"Moneylife, RBI raises repo rate by 50 bps to 6% (4 Dec 2026)","url":"https://www.moneylife.in/article/rbi-raises-repo-rate-by-50bps-to-6-percentage-retains-calibrated-tightening-stance/82355.html","used_for":"second source for the repo rate"},{"name":"Upstox, lowest car loan rates in December 2026 after the rate hike","url":"https://upstox.com/news/personal-finance/loans-and-credit/lowest-car-loan-rates-in-december-2026-what-major-banks-are-offering-after-50-bps-rate-hike/article-204497/","used_for":"bank starting rates, December 2026"},{"name":"Daily Financial, lowest car loan rates in December 2026","url":"https://dailyfinancial.in/lowest-car-loan-rates-in-december-2026-public-banks-start-at-7-70-but-floating-rates-are-set-to-rise-after-the-rbi-hike/","used_for":"second source: public banks from 7.70%"},{"name":"CarWale, car loans","url":"https://www.carwale.com/car-loan/","used_for":"new-car loans 8% onwards, on monthly reducing balance"},{"name":"HDFC Bank, car loan fees and charges (Sep 2026)","url":"https://www.hdfc.bank.in/telugu/car-loan/interest-rates-and-charges","used_for":"processing fee 0.5%, ₹3,500 to ₹8,000"},{"name":"ICICI Bank, car loan service charges","url":"https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges","used_for":"processing fee up to ₹8,500; foreclosure 2% between 13 and 24 months"},{"name":"Business Standard, two rates for loan against same car?","url":"https://www.business-standard.com/article/pf/two-rates-for-loan-against-same-car-114063000032_1.html","used_for":"flat rates quoted by dealers vs reducing rates"},{"name":"Kotak Mahindra Bank, flat rate vs reducing balance","url":"https://www.kotak.com/en/stories-in-focus/flat-rate-vs-reducing-balance-method-learn-how-bank-loans-work.html","used_for":"second source: how flat-rate interest is charged"}]}}</script>
 <script>
 {
+/* kit:js (scripts/kit.py writes this block; edit it there) */
+  const KIT = {name: "Loan Check", url: "https://claude.ai/artifact/Fb9bYSANhZEa9MWGD2VPLT"};
+  const kitText = sel => { const el = document.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  const kitShare = lines => lines.filter(Boolean).join('\n') + '\n\nChecked with ' + KIT.name + ', a free tool: ' + KIT.url;
+  async function kitCopy(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      t.remove();
+    }
+    const box = btn && btn.closest('.kit-acts');
+    let fb = box && box.querySelector('.kit-fallback');
+    if (!ok && box) {
+      if (!fb) { fb = document.createElement('textarea'); fb.className = 'kit-fallback'; fb.readOnly = true; fb.setAttribute('aria-label', 'Summary to copy'); box.appendChild(fb); }
+      fb.value = text; fb.hidden = false; fb.focus(); fb.select();
+    } else if (fb) fb.hidden = true;
+    if (btn) {
+      btn.dataset.label = btn.dataset.label || btn.textContent;
+      btn.textContent = ok ? 'Copied' : 'Copy the text below';
+      clearTimeout(kitCopy.t); kitCopy.t = setTimeout(() => { btn.textContent = btn.dataset.label; }, 2200);
+    }
+    return ok;
+  }
+/* /kit:js */
   const $ = (s, r = document) => r.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const inr = n => (n < 0 ? '−' : '') + '₹' + Math.round(Math.abs(n)).toLocaleString('en-IN');
   const inr100 = n => inr(Math.round(n / 100) * 100);
-  const lakh = n => '₹' + (Math.round(n / 1e3) / 100).toFixed(2) + ' lakh';
+  const lakh = n => '₹' + (Math.round(n / 1e3) / 100).toFixed(2).replace(/\.00$/, '') + ' lakh';
   const money = n => Math.abs(n) >= 1e5 ? (n < 0 ? '−' : '') + lakh(Math.abs(n)) : inr100(n);
   const pct = x => (Math.round(x * 10) / 10).toFixed(1) + '%';
   const rateText = x => (Math.round(x * 100) / 100).toString() + '%';
@@ -354,9 +418,21 @@ footer{color:var(--muted);font-size:15px}
     return `<thead><tr><th scope="col">Quoted</th><th scope="col">True yearly rate</th></tr></thead><tbody>${rows}</tbody><caption>Over ${S.ten} years, before fees. The longer the tenure, the bigger the gap.</caption>`;
   }
 
+  function summary(R) {
+    if (R.err) return kitShare([kitText('#headline'), kitText('#why')]);
+    return kitShare([
+      `${kitText('#answer .over')}: ${kitText('#headline').replace(/^R/, 'r')}.`,
+      kitText('#why'),
+      `EMI ${inr(R.E)} for ${S.ten * 12} months; interest and fees ${money(R.cost)}.`,
+      kitText('#askLine')
+    ]);
+  }
+
+  let last = null;
   function render() {
     syncControls();
     const R = plan(S);
+    last = R;
     $('#answer').innerHTML = answerHTML(R);
     const ok = !R.err;
     $('#cmpBox').hidden = !ok;
@@ -366,6 +442,8 @@ footer{color:var(--muted);font-size:15px}
     $('#stickyText').textContent = !ok ? $('#headline').textContent
       : `${$('#headline').textContent}${R.verdict === 'more' ? ` · ${money(R.diff)} more than the bank` : R.verdict === 'less' ? ` · ${money(-R.diff)} less than the bank` : ''}`;
     $('#exampleNote').hidden = !isExample();
+    $('#resetBtn').hidden = isExample();
+    $('#copyBtn').hidden = !ok;
     store.set(KEY, S);
   }
 
@@ -392,6 +470,8 @@ footer{color:var(--muted);font-size:15px}
     render();
   });
   for (const id of ['amt', 'rate', 'fees', 'lost', 'bfee', 'emi']) $('#' + id).addEventListener('change', () => { $('#' + id).value = id === 'emi' ? (S.emi || '') : S[id]; });
+  $('#copyBtn').addEventListener('click', e => kitCopy(summary(last), e.currentTarget));
+  $('#resetBtn').addEventListener('click', () => { Object.assign(S, DEF); render(); });
 
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([en]) => $('#sticky').classList.toggle('on', !en.isIntersecting && en.boundingClientRect.top < 0)).observe($('#answer'));

@@ -5,7 +5,7 @@
     "steps": [],
     "expect": [
       {"sel": "#headline", "text": "Really 12.8% a year"},
-      {"sel": "#why", "contains": "A 7% flat rate charges interest on the full ₹8.00 lakh for all 5 years"},
+      {"sel": "#why", "contains": "A 7% flat rate charges interest on the full ₹8 lakh for all 5 years"},
       {"sel": "#why", "contains": "costs ₹83,600 more than a bank loan at 9%"},
       {"sel": "#tEmi", "text": "₹18,000"},
       {"sel": "#tCost", "text": "₹2.85 lakh"},
@@ -110,6 +110,45 @@
     "expect": [
       {"sel": "#headline", "text": "Check the fees"},
       {"sel": "#cmpBox", "visible": false}
+    ]
+  },
+  {
+    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "viewport": "phone",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [{"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
+    "expect": [
+      {"sel": "#copied-out", "contains": "₹8 lakh over 5 years at 7% flat: really 12.8% a year."},
+      {"sel": "#copied-out", "contains": "Checked with Loan Check, a free tool: https://claude.ai/artifact/Fb9bYSANhZEa9MWGD2VPLT"},
+      {"sel": "#copyBtn", "text": "Copied"}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example appears after a change",
+    "viewport": "phone",
+    "steps": [{"fill": ["#rate", "9"]}],
+    "expect": [
+      {"sel": "#resetBtn", "visible": true},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example restores the example",
+    "viewport": "phone",
+    "steps": [{"fill": ["#rate", "9"]}, {"click": "#resetBtn"}],
+    "expect": [
+      {"sel": "#headline", "contains": "Really 12.8% a year"},
+      {"sel": "#resetBtn", "visible": false},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Kit: links to the other nine tools",
+    "viewport": "pane",
+    "steps": [],
+    "expect": [
+      {"sel": "#more-tools .kit-grid a", "count": 9},
+      {"sel": "#more-tools a[href=\"https://claude.ai/artifact/Fb9bYSANhZEa9MWGD2VPLT\"]", "count": 0}
     ]
   }
 ]

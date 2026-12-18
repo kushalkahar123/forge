@@ -93,5 +93,44 @@
       {"sel": "#carLine", "contains": "2021 Hyundai Creta, diesel automatic"},
       {"sel": "#tTyp", "contains": "lakh"}
     ]
+  },
+  {
+    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "viewport": "phone",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [{"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
+    "expect": [
+      {"sel": "#copied-out", "contains": "2021 Hyundai Creta SX (O), diesel automatic, 45,000 km, 1st owner, in Mumbai, asking ₹16.50 lakh."},
+      {"sel": "#copied-out", "contains": "Checked with Used Price, a free tool: https://claude.ai/artifact/Qnm5oJ1uJmjKMJw8CYiMzr"},
+      {"sel": "#copyBtn", "text": "Copied"}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example appears after a change",
+    "viewport": "phone",
+    "steps": [{"fill": ["#ask", "1400000"]}],
+    "expect": [
+      {"sel": "#resetBtn", "visible": true},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example restores the example",
+    "viewport": "phone",
+    "steps": [{"fill": ["#ask", "1400000"]}, {"click": "#resetBtn"}],
+    "expect": [
+      {"sel": "#headline", "contains": "₹2.10 lakh above the typical price"},
+      {"sel": "#resetBtn", "visible": false},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Kit: links to the other nine tools",
+    "viewport": "pane",
+    "steps": [],
+    "expect": [
+      {"sel": "#more-tools .kit-grid a", "count": 9},
+      {"sel": "#more-tools a[href=\"https://claude.ai/artifact/Qnm5oJ1uJmjKMJw8CYiMzr\"]", "count": 0}
+    ]
   }
 ]

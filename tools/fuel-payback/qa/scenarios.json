@@ -27,7 +27,7 @@
   {
     "name": "City runabout: Swift at 500 km a month, petrol stays cheapest",
     "viewport": "phone",
-    "steps": [{"select": ["#car", "swift"]}, {"check": "#kmq-500"}],
+    "steps": [{"select": ["#car", "maruti/swift"]}, {"check": "#kmq-500"}],
     "expect": [
       {"sel": "#headline", "text": "Petrol is cheapest"},
       {"sel": "#why", "contains": "It needs 900 km a month to pay that back within 5 years."},
@@ -38,7 +38,7 @@
   {
     "name": "Hybrid buyer: Grand Vitara automatic, 1,500 km a month, 7 years",
     "viewport": "desktop",
-    "steps": [{"select": ["#car", "grandvitara"]}, {"check": "#gear-A"}, {"check": "#kmq-1500"}, {"check": "#yrs-7"}],
+    "steps": [{"select": ["#car", "maruti/grand-vitara"]}, {"check": "#gear-A"}, {"check": "#kmq-1500"}, {"check": "#yrs-7"}],
     "expect": [
       {"sel": "#headline", "text": "Petrol is cheapest"},
       {"sel": "#why", "contains": "Grand Vitara Delta Plus Hybrid CVT costs ₹3.67 lakh more"},
@@ -78,10 +78,80 @@
   {
     "name": "Brezza automatic: only the petrol has one",
     "viewport": "phone",
-    "steps": [{"select": ["#car", "brezza"]}, {"check": "#gear-A"}],
+    "steps": [{"select": ["#car", "maruti/brezza"]}, {"check": "#gear-A"}],
     "expect": [
       {"sel": "#headline", "contains": "Only the petrol comes with an automatic"},
       {"sel": ".opt[data-fuel=C]", "contains": "No CNG version"}
+    ]
+  },
+  {
+    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "viewport": "phone",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [{"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
+    "expect": [
+      {"sel": "#copied-out", "contains": "Tata Nexon: CNG saves ₹59,100, over 5 years at 1,000 km a month."},
+      {"sel": "#copied-out", "contains": "Checked with Fuel Payback, a free tool: https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN"},
+      {"sel": "#copyBtn", "text": "Copied"}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example appears after a change",
+    "viewport": "phone",
+    "steps": [{"fill": ["#km", "2500"]}],
+    "expect": [
+      {"sel": "#resetBtn", "visible": true},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example restores the example",
+    "viewport": "phone",
+    "steps": [{"fill": ["#km", "2500"]}, {"click": "#resetBtn"}],
+    "expect": [
+      {"sel": "#headline", "contains": "CNG saves ₹59,100"},
+      {"sel": "#resetBtn", "visible": false},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Kit: links to the other nine tools",
+    "viewport": "pane",
+    "steps": [],
+    "expect": [
+      {"sel": "#more-tools .kit-grid a", "count": 9},
+      {"sel": "#more-tools a[href=\"https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN\"]", "count": 0}
+    ]
+  },
+  {
+    "name": "No petrol version: the Harrier is measured against its diesel",
+    "viewport": "phone",
+    "steps": [{"select": ["#car", "tata/harrier"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Diesel is cheapest"},
+      {"sel": "#why", "contains": "costs ₹6.21 lakh more than the Harrier Smart diesel. It needs 1,700 km a month"},
+      {"sel": "#answer .tiles", "contains": "Electric vs diesel: pays back in"}
+    ]
+  },
+  {
+    "name": "Cheaper to buy but dearer to run: CNG at ₹200 a kg against a dearer petrol trim",
+    "viewport": "desktop",
+    "steps": [{"select": ["#pick-P", "Creative Plus S"]}, {"select": ["#pick-C", "Smart CNG"]}, {"click": "#costs summary"}, {"fill": ["#pC", "200"]}],
+    "expect": [
+      {"sel": "#headline", "text": "CNG saves ₹73,900"},
+      {"sel": "#why", "contains": "costs ₹2.72 lakh less to buy than the Nexon Creative Plus S petrol but more a km, so it stays cheaper over 5 years below 1,350 km a month"},
+      {"sel": "#tBreakK", "text": "Worth it below"},
+      {"sel": "#tBreak", "text": "1,350 km a month"},
+      {"sel": ".opt[data-fuel=C] .pb", "contains": "cheaper overall below 1,350 km a month"}
+    ]
+  },
+  {
+    "name": "Automatic-only luxury car: the gearbox follows the car",
+    "viewport": "pane",
+    "steps": [{"select": ["#car", "mercedes-benz/glc"]}],
+    "expect": [
+      {"sel": "#headline", "notContains": "on sale"},
+      {"sel": "#answer .tiles", "contains": "vs petrol"}
     ]
   }
 ]

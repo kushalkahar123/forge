@@ -86,5 +86,44 @@
     "expect": [
       {"sel": "#headline", "text": "Enter the estimate"}
     ]
+  },
+  {
+    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "viewport": "phone",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [{"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
+    "expect": [
+      {"sel": "#copied-out", "contains": "Repair estimate ₹23,000 (plastic and rubber parts), car 4 to 5 years old, 45% no-claim bonus."},
+      {"sel": "#copied-out", "contains": "Checked with Claim or Pay, a free tool: https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj"},
+      {"sel": "#copyBtn", "text": "Copied"}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example appears after a change",
+    "viewport": "phone",
+    "steps": [{"fill": ["#parts", "50000"]}],
+    "expect": [
+      {"sel": "#resetBtn", "visible": true},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example restores the example",
+    "viewport": "phone",
+    "steps": [{"fill": ["#parts", "50000"]}, {"click": "#resetBtn"}],
+    "expect": [
+      {"sel": "#headline", "contains": "Pay it yourself"},
+      {"sel": "#resetBtn", "visible": false},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Kit: links to the other nine tools",
+    "viewport": "pane",
+    "steps": [],
+    "expect": [
+      {"sel": "#more-tools .kit-grid a", "count": 9},
+      {"sel": "#more-tools a[href=\"https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj\"]", "count": 0}
+    ]
   }
 ]

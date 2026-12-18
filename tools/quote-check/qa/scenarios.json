@@ -1,26 +1,31 @@
 [
   {
-    "name": "Example: a padded ₹13.19 lakh petrol quote in Maharashtra",
+    "name": "Example: a padded quote for a Hyundai Creta EX (O) in Maharashtra",
     "viewport": "phone",
     "steps": [],
     "expect": [
-      {"sel": "#headline", "text": "Push back on ₹33,100"},
-      {"sel": "#why", "contains": "₹15,500 of dealer charges don't belong in an on-road price, road tax is ₹10,900 above both price sites and insurance is ₹6,600 above even a policy with add-ons"},
+      {"sel": "#headline", "text": "Push back on ₹32,200"},
+      {"sel": "#why", "contains": "₹15,500 of dealer charges don't belong in an on-road price, road tax is ₹8,900 above both price sites and insurance is ₹7,800 above even a policy with add-ons"},
+      {"sel": "#verdict", "contains": "On-road quote for a Hyundai Creta EX (O) in Maharashtra"},
       {"sel": "#tQuoted", "text": "₹16.45 lakh"},
-      {"sel": "#tCut", "text": "₹33,100"},
+      {"sel": "#tCut", "text": "₹32,200"},
       {"sel": "#tOpt", "text": "₹52,200"},
-      {"sel": "#fairLine", "contains": "₹15.60 lakh"},
-      {"sel": "#ln-rto", "contains": "Should be ₹1,64,700–₹1,67,100"},
+      {"sel": "#fairLine", "contains": "₹15.61 lakh"},
+      {"sel": "#carNote", "contains": "Listed ex-showroom price in New Delhi: ₹13,19,200 (CarDekho, 16 Dec 2026)"},
+      {"sel": "#ln-ex", "contains": "Matches CarDekho's listed New Delhi price on 16 Dec 2026"},
+      {"sel": "#ln-rto", "contains": "Should be ₹1,64,500–₹1,69,100"},
       {"sel": "#ln-hand", "contains": "Remove"},
       {"sel": "#lineList li", "count": 12},
+      {"sel": "#msg", "contains": "thanks for the quote for the Hyundai Creta EX (O) (ex-showroom ₹13,19,200)"},
       {"sel": "#msg", "contains": "Please remove the handling or logistics charge of ₹12,000."},
-      {"sel": "#taxTable tr.cur", "contains": "₹10.00 lakh to ₹20.00 lakh"},
+      {"sel": "#taxTable tr.cur", "contains": "₹10 lakh to ₹20 lakh"},
+      {"sel": "#stateNote", "contains": "Road-tax figures from Mumbai."},
       {"sel": "#qtotal", "text": "₹16,45,420"},
       {"sel": "#exampleNote", "visible": true}
     ]
   },
   {
-    "name": "Cleared: asks for the ex-showroom price",
+    "name": "Cleared: asks for the ex-showroom price and drops the example's car",
     "viewport": "pane",
     "steps": [{"click": "#clear"}],
     "expect": [
@@ -28,7 +33,9 @@
       {"sel": "#linesBox", "visible": false},
       {"sel": "#msgBox", "visible": false},
       {"sel": "#qtotal", "text": "₹0"},
-      {"sel": "#exampleNote", "visible": false}
+      {"sel": "#exampleNote", "visible": false},
+      {"sel": "#ver", "visible": false},
+      {"sel": "#carNote", "contains": "288 models, 2,103 versions"}
     ]
   },
   {
@@ -38,7 +45,7 @@
     "expect": [
       {"sel": "#headline", "text": "This quote looks fair"},
       {"sel": "#why", "text": "Every charge we can check matches your state's tax and the usual rates."},
-      {"sel": "#ln-rto", "contains": "Should be ₹1,23,200–₹1,26,300"},
+      {"sel": "#ln-rto", "contains": "Should be ₹1,21,900–₹1,26,300"},
       {"sel": "#ln-tcs", "count": 0},
       {"sel": "#msg", "contains": "It looks in order"},
       {"sel": "#tQuoted", "text": "₹9.69 lakh"}
@@ -62,7 +69,7 @@
     "expect": [
       {"sel": "#ln-tcs", "contains": "the invoice is ₹9.90 lakh, under ₹10 lakh, and no TCS is due"},
       {"sel": "#ln-rto", "contains": "Road tax is due on every new car"},
-      {"sel": "#tQuoted", "text": "₹10.00 lakh"}
+      {"sel": "#tQuoted", "text": "₹10 lakh"}
     ]
   },
   {
@@ -74,19 +81,87 @@
       {"sel": "#engBox", "visible": false},
       {"sel": "#ln-rto", "contains": "Should be ₹4,600–₹13,500"},
       {"sel": "#ln-rto", "contains": "The two sites disagree a lot here"},
-      {"sel": "#insList", "contains": "₹6,541 to ₹24,670 depending on motor rating"},
+      {"sel": "#ln-ins", "contains": "Should be ₹58,300–₹82,700"},
+      {"sel": "#insList", "contains": "₹6,541 up to 30 kW, ₹10,672 to 65 kW, ₹24,670 above"},
       {"sel": "#taxTable", "contains": "₹4,600"}
     ]
   },
   {
-    "name": "Another state: road tax not checked",
+    "name": "Picking a car fills its price and fuel: a Tata Nexon EV in Maharashtra",
     "viewport": "phone",
-    "steps": [{"select": ["#state", "Another state"]}],
+    "steps": [{"select": ["#model", "tata/nexon-ev"]}, {"select": ["#ver", "Fearless 45"]}],
     "expect": [
-      {"sel": "#headline", "text": "Push back on ₹22,100"},
+      {"sel": "#carNote", "contains": "Electric. Listed ex-showroom price in New Delhi: ₹15,44,000"},
+      {"sel": "#engBox", "visible": false},
+      {"sel": "#ln-ex", "contains": "Matches CarDekho's listed New Delhi price"},
+      {"sel": "#ln-rto", "contains": "Should be ₹0–₹10,100"},
+      {"sel": "#ln-ins", "contains": "Should be ₹59,800–₹84,400"},
+      {"sel": "#verdict", "contains": "On-road quote for a Tata Nexon EV Fearless 45 in Maharashtra"},
+      {"sel": "#qtotal", "text": "₹18,70,220"}
+    ]
+  },
+  {
+    "name": "A model with one version is picked whole: Audi Q8",
+    "viewport": "desktop",
+    "steps": [{"select": ["#model", "audi/q8"]}],
+    "expect": [
+      {"sel": "#carNote", "contains": "Petrol, 2,995 cc. Listed ex-showroom price in New Delhi: ₹1,13,10,000"},
+      {"sel": "#ln-ex", "contains": "Matches"},
+      {"sel": "#ln-tcs", "contains": "Should be ₹1,13,100"},
+      {"sel": "#ln-ins", "contains": "Below even the online quotes for a car like this"},
+      {"sel": "#msg", "contains": "Please confirm that the insurance (₹85,000) is a comprehensive policy"}
+    ]
+  },
+  {
+    "name": "Ex-showroom price above the listed one",
+    "viewport": "pane",
+    "steps": [{"fill": ["#ex", "1350000"]}],
+    "expect": [
+      {"sel": "#ln-ex", "contains": "₹30,800 above CarDekho's listed New Delhi price on 16 Dec 2026 for this version"},
+      {"sel": "#msg", "contains": "The ex-showroom price on the quote is ₹13,50,000, but the listed price for the Hyundai Creta EX (O) is ₹13,19,200."},
+      {"sel": "#headline", "text": "Push back on ₹21,900"}
+    ]
+  },
+  {
+    "name": "Ex-showroom price far below the listed one",
+    "viewport": "phone",
+    "steps": [{"fill": ["#ex", "900000"]}],
+    "expect": [
+      {"sel": "#ln-ex", "contains": "Check"},
+      {"sel": "#ln-ex", "contains": "more than dealers usually take off. Check that you picked the right version"}
+    ]
+  },
+  {
+    "name": "Changing the fuel by hand drops a version that no longer fits",
+    "viewport": "pane",
+    "steps": [{"check": "#fuel-diesel"}],
+    "expect": [
+      {"sel": "#carNote", "text": "Pick the version to check the ex-showroom price."},
+      {"sel": "#ln-ex", "contains": "Should match the price list"},
+      {"sel": "#verdict", "contains": "On-road quote for a diesel car in Maharashtra"}
+    ]
+  },
+  {
+    "name": "Lakshadweep: road tax not checked",
+    "viewport": "phone",
+    "steps": [{"select": ["#state", "Lakshadweep"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Push back on ₹23,300"},
       {"sel": "#ln-rto", "contains": "Not checked"},
-      {"sel": "#stateNote", "contains": "Road tax isn't checked for other states"},
-      {"sel": "#taxTable", "contains": "Pick your state to see its figures."}
+      {"sel": "#stateNote", "text": "Road tax isn't checked here; everything else is."},
+      {"sel": "#taxTable", "contains": "Neither CarDekho nor CarWale lists on-road prices for Lakshadweep"}
+    ]
+  },
+  {
+    "name": "Chandigarh: one site's figures, so the tool asks rather than cuts",
+    "viewport": "desktop",
+    "steps": [{"select": ["#state", "Chandigarh"]}, {"fill": ["#rto", "200000"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Push back on ₹23,300"},
+      {"sel": "#ln-rto", "contains": "Check"},
+      {"sel": "#ln-rto", "contains": "above CarDekho's figure for this price in Chandigarh, the only site with figures here"},
+      {"sel": "#stateNote", "contains": "from CarDekho alone"},
+      {"sel": "#taxTable", "contains": "Up to ₹15 lakh"}
     ]
   },
   {
@@ -94,7 +169,7 @@
     "viewport": "desktop",
     "steps": [{"check": "#eng-big"}, {"fill": ["#fastag", "2000"]}, {"fill": ["#hyp", "3500"]}],
     "expect": [
-      {"sel": "#headline", "text": "Push back on ₹29,600"},
+      {"sel": "#headline", "text": "Push back on ₹27,600"},
       {"sel": "#why", "contains": "the FASTag is ₹1,200 above the usual price and the loan charge is ₹2,000 above the RTO fee"},
       {"sel": "#ln-ins", "contains": "Check"},
       {"sel": "#insList", "contains": "₹29,023"},
@@ -106,10 +181,42 @@
     "viewport": "phone",
     "steps": [{"fill": ["#ins", "0"]}],
     "expect": [
-      {"sel": "#headline", "text": "Push back on ₹26,400"},
+      {"sel": "#headline", "text": "Push back on ₹24,400"},
       {"sel": "#ln-ins", "contains": "on its own it costs ₹12,555 for three years"},
       {"sel": "#fairLine", "contains": "plus the insurance you buy"},
       {"sel": "#insFlag", "count": 0}
+    ]
+  },
+  {
+    "name": "The list of cars fails to load: everything else still works",
+    "viewport": "phone",
+    "init": "const of = window.fetch; window.fetch = (u, ...a) => String(u).includes('cars.json') ? Promise.reject(new Error('offline')) : of(u, ...a);",
+    "steps": [],
+    "expect": [
+      {"sel": "#carNote", "contains": "Couldn't load the list of cars"},
+      {"sel": "#carRetry", "visible": true},
+      {"sel": "#headline", "text": "Push back on ₹32,200"},
+      {"sel": "#ln-ex", "contains": "Should match the price list"}
+    ]
+  },
+  {
+    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "viewport": "phone",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [{"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
+    "expect": [
+      {"sel": "#copied-out", "contains": "On-road quote for a Hyundai Creta EX (O) in Maharashtra, ₹16.45 lakh in all: push back on ₹32,200."},
+      {"sel": "#copied-out", "contains": "Checked with Quote Check, a free tool: https://claude.ai/artifact/7nPTyWoKp4o9omrStDGLLL"},
+      {"sel": "#copyBtn", "text": "Copied"}
+    ]
+  },
+  {
+    "name": "Kit: links to the other nine tools",
+    "viewport": "pane",
+    "steps": [],
+    "expect": [
+      {"sel": "#more-tools .kit-grid a", "count": 9},
+      {"sel": "#more-tools a[href=\"https://claude.ai/artifact/7nPTyWoKp4o9omrStDGLLL\"]", "count": 0}
     ]
   }
 ]

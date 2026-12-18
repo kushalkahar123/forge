@@ -9,8 +9,8 @@
       {"sel": "#tEvery", "text": "Every 6 days"},
       {"sel": "#tStops", "text": "No stop"},
       {"sel": "#cheaperLine", "contains": "Tata Tiago EV 24 kWh does it for ₹10.19 lakh, ₹5.57 lakh less"},
-      {"sel": "#listTitle", "text": "22 electric cars within ₹20 lakh"},
-      {"sel": "#rankList li", "count": 22},
+      {"sel": "#listTitle", "text": "30 electric cars within ₹20 lakh"},
+      {"sel": "#rankList li", "count": 30},
       {"sel": "#exampleNote", "visible": true}
     ]
   },
@@ -33,8 +33,8 @@
     "expect": [
       {"sel": "#headline", "text": "MG Comet EV"},
       {"sel": "#tStops", "text": "1 stop"},
-      {"sel": "#listTitle", "text": "2 electric cars within ₹10 lakh"},
-      {"sel": "#cheaperLine", "contains": "Accept 2 stops on long days and the Tata Tiago EV 19.2 kWh does it for ₹7.34 lakh"}
+      {"sel": "#listTitle", "text": "8 electric cars within ₹10 lakh"},
+      {"sel": "#cheaperLine", "contains": "Accept 2 stops on long days and the Blinq RYDE does it for ₹4.55 lakh, ₹4.16 lakh less (its range is an estimate)."}
     ]
   },
   {
@@ -42,9 +42,10 @@
     "viewport": "desktop",
     "steps": [{"check": "#bq-2500000"}, {"check": "#seats-7"}],
     "expect": [
-      {"sel": "#headline", "text": "Mahindra XEV 9S"},
-      {"sel": "#tReal", "text": "357 km"},
-      {"sel": "#listTitle", "text": "4 electric cars with a third row within ₹25 lakh"},
+      {"sel": "#headline", "text": "VinFast VF MPV 7"},
+      {"sel": "#tReal", "text": "339 km"},
+      {"sel": "#estFlag", "contains": "cautious estimate: 66% of the claimed figure"},
+      {"sel": "#listTitle", "text": "7 electric cars with a third row within ₹25 lakh"},
       {"sel": "#cheaperLine", "contains": "Kia Carens Clavis EV 42 kWh does it for ₹19.64 lakh"}
     ]
   },
@@ -93,6 +94,56 @@
     "steps": [{"fill": ["#daily", "0"]}],
     "expect": [
       {"sel": "#headline", "text": "Enter your daily km"}
+    ]
+  },
+  {
+    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "viewport": "phone",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [{"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
+    "expect": [
+      {"sel": "#copied-out", "contains": "Cheapest that does it all, within ₹20 lakh: Tata Nexon EV (Creative 45, 45 kWh · 5 seats)."},
+      {"sel": "#copied-out", "contains": "Checked with EV Fit, a free tool: https://claude.ai/artifact/G9eBAaZHxxiBxAzFAyug4m"},
+      {"sel": "#copyBtn", "text": "Copied"}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example appears after a change",
+    "viewport": "phone",
+    "steps": [{"fill": ["#daily", "100"]}],
+    "expect": [
+      {"sel": "#resetBtn", "visible": true},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example restores the example",
+    "viewport": "phone",
+    "steps": [{"fill": ["#daily", "100"]}, {"click": "#resetBtn"}],
+    "expect": [
+      {"sel": "#headline", "contains": "Tata Nexon EV"},
+      {"sel": "#resetBtn", "visible": false},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Kit: links to the other nine tools",
+    "viewport": "pane",
+    "steps": [],
+    "expect": [
+      {"sel": "#more-tools .kit-grid a", "count": 9},
+      {"sel": "#more-tools a[href=\"https://claude.ai/artifact/G9eBAaZHxxiBxAzFAyug4m\"]", "count": 0}
+    ]
+  },
+  {
+    "name": "Luxury budget: a tested battery uses its own result",
+    "viewport": "desktop",
+    "steps": [{"fill": ["#budget", "8000000"]}, {"check": "#lq-600"}],
+    "expect": [
+      {"sel": "#rankList", "contains": "Kia EV6"},
+      {"sel": "#rankList", "contains": "Autocar India test"},
+      {"sel": "#rankList", "contains": "Hyundai IONIQ 5"},
+      {"sel": "#rankList", "contains": "scaled from the 79 kWh test"}
     ]
   }
 ]

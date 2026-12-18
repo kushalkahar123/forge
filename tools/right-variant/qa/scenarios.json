@@ -1,40 +1,75 @@
 [
   {
-    "name": "Example buyer: petrol automatic, up to 16 lakh, sunroof + rear camera + auto AC + cruise",
-    "viewport": "phone",
-    "steps": [],
+    "name": "Example buyer: Creta petrol automatic, up to 16 lakh, sunroof + rear camera + auto AC + cruise",
+    "steps": [
+      {
+        "wait": 300
+      }
+    ],
     "expect": [
       {
-        "sel": "#pickCard .plate .txt",
-        "text": "S(O) IVT"
+        "sel": "#h1",
+        "text": "Which Hyundai Creta variant should you buy?"
       },
       {
-        "sel": "#pickCard .price .big",
+        "sel": "#introMeta",
+        "text": "38 versions, ₹10.96 lakh to ₹20.48 lakh ex-showroom New Delhi. Prices as of 16 Dec 2026."
+      },
+      {
+        "sel": "#pickCard .plate .txt",
+        "text": "S (O) IVT"
+      },
+      {
+        "sel": "#pickPrice",
         "text": "₹15.71 lakh"
       },
       {
-        "sel": "#pickCard",
-        "contains": "₹2.98 lakh less than the top King iVT"
+        "sel": "#pickSpec",
+        "text": "1.5-litre petrol, 113 bhp, CVT automatic, 17.7 km/l claimed"
       },
       {
-        "sel": "#pickCard",
+        "sel": "#saveLine",
+        "contains": "₹3.51 lakh less than the top King Lounge Edition iVT."
+      },
+      {
+        "sel": "#upCard",
         "contains": "SX Premium iVT, +₹2.13 lakh"
       },
       {
-        "sel": "#pickCard",
-        "contains": "S(O) (1.5 petrol, manual) has all your must-haves for ₹14.26 lakh, ₹1.45 lakh less"
+        "sel": "#altLine",
+        "contains": "S (O) (1.5-litre petrol, 113 bhp, manual) has all your must-haves for ₹14.26 lakh, ₹1.45 lakh less"
       },
       {
         "sel": "#ladderTitle",
-        "text": "All 7 petrol automatic variants"
+        "text": "All 7 petrol automatic versions of the Hyundai Creta"
       },
       {
         "sel": ".vrow",
         "count": 7
       },
       {
+        "sel": "#ladderNote",
+        "contains": "5 dual-tone paint versions are hidden"
+      },
+      {
+        "sel": "#stepsTitle",
+        "text": "What each step up adds: Hyundai Creta, 1.5-litre petrol CVT automatic"
+      },
+      {
+        "sel": "#steps li",
+        "count": 6
+      },
+      {
+        "sel": "#std",
+        "contains": "Standard on every Hyundai Creta version, as CarDekho lists them: six or more airbags"
+      },
+      {
         "sel": "#exampleNote",
         "visible": true
+      },
+      {
+        "sel": "#exampleBtn",
+        "visible": false
       },
       {
         "sel": "#pickCard",
@@ -43,25 +78,27 @@
     ]
   },
   {
-    "name": "Highway buyer: diesel manual, no budget limit, must have ADAS",
-    "viewport": "pane",
+    "name": "Highway buyer: Creta diesel manual, no budget limit, must have ADAS",
     "steps": [
       {
-        "check": "#fuel-diesel"
+        "wait": 300
       },
       {
-        "check": "#gear-manual"
+        "check": "#fuel-D"
+      },
+      {
+        "check": "#gear-M"
       },
       {
         "click": "#clearBtn"
       },
       {
-        "check": "#m-adas"
+        "check": "#m-aeb"
       },
       {
         "fill": [
           "#budget",
-          "21"
+          "2075000"
         ]
       }
     ],
@@ -75,16 +112,28 @@
         "text": "KING DIESEL"
       },
       {
-        "sel": "#pickCard .price .big",
+        "sel": "#pickPrice",
         "text": "₹18.95 lakh"
       },
       {
-        "sel": "#pickCard",
-        "contains": "This is the top trim for this engine and gearbox."
+        "sel": "#pickCard .lbl",
+        "contains": "Your Hyundai Creta"
+      },
+      {
+        "sel": "#ticks",
+        "text": "ADAS: collision warning and auto braking"
+      },
+      {
+        "sel": "#saveLine",
+        "text": "This is the top version with this engine and gearbox."
       },
       {
         "sel": "#exampleNote",
         "visible": false
+      },
+      {
+        "sel": "#exampleBtn",
+        "visible": true
       },
       {
         "sel": "#pickCard",
@@ -93,9 +142,11 @@
     ]
   },
   {
-    "name": "First-car buyer: any engine, 12.5 lakh, wants wireless CarPlay",
-    "viewport": "phone",
+    "name": "First-car buyer: any engine, 12.5 lakh, touchscreen with Android Auto and CarPlay",
     "steps": [
+      {
+        "wait": 300
+      },
       {
         "check": "#fuel-any"
       },
@@ -106,44 +157,52 @@
         "click": "#clearBtn"
       },
       {
-        "check": "#m-wcarplay"
+        "click": "#moreSum"
+      },
+      {
+        "check": "#m-touch"
+      },
+      {
+        "check": "#m-carplay"
       },
       {
         "fill": [
           "#budget",
-          "12.5"
+          "1250000"
         ]
       }
     ],
     "expect": [
       {
         "sel": "#budgetOut",
-        "text": "Up to ₹12.5 lakh"
+        "text": "Up to ₹12.50 lakh"
       },
       {
         "sel": "#pickCard .plate .txt",
         "text": "EX"
       },
       {
-        "sel": "#pickCard .price .big",
+        "sel": "#pickPrice",
         "text": "₹12.12 lakh"
       },
       {
-        "sel": "#pickCard",
-        "contains": "EX(O), +₹1.08 lakh"
+        "sel": "#upCard",
+        "contains": "EX (O), +₹1.08 lakh"
       },
       {
         "sel": "#ladderTitle",
-        "text": "All 26 Creta variants"
+        "text": "All 26 versions of the Hyundai Creta"
       }
     ]
   },
   {
     "name": "Impossible ask: manual gearbox with paddle shifters",
-    "viewport": "phone",
     "steps": [
       {
-        "check": "#gear-manual"
+        "wait": 300
+      },
+      {
+        "check": "#gear-M"
       },
       {
         "click": "#moreSum"
@@ -158,12 +217,12 @@
         "contains": "No exact match"
       },
       {
-        "sel": "#pickCard h3",
-        "text": "No petrol manual Creta has paddle shifters."
+        "sel": "#noneHead",
+        "text": "No petrol manual Hyundai Creta is listed with paddle shifters."
       },
       {
-        "sel": "#pickCard",
-        "contains": "S(O) iVT (1.5 petrol, CVT automatic) at ₹15.71 lakh"
+        "sel": "#elseLine",
+        "contains": "S (O) iVT (1.5-litre petrol, 113 bhp, CVT automatic) at ₹15.71 lakh"
       },
       {
         "sel": "#moreSum",
@@ -173,8 +232,10 @@
   },
   {
     "name": "Stretch: 13 lakh budget but wants a 360° camera",
-    "viewport": "pane",
     "steps": [
+      {
+        "wait": 300
+      },
       {
         "check": "#gear-any"
       },
@@ -187,7 +248,7 @@
       {
         "fill": [
           "#budget",
-          "13"
+          "1300000"
         ]
       }
     ],
@@ -201,31 +262,33 @@
         "text": "SX PREMIUM"
       },
       {
-        "sel": "#pickCard .price .big",
+        "sel": "#pickPrice",
         "text": "₹16.39 lakh"
       },
       {
-        "sel": "#pickCard",
+        "sel": "#overLine",
         "contains": "₹3.39 lakh over your budget"
       },
       {
-        "sel": "#pickCard",
+        "sel": "#nearLine",
         "contains": "the nearest is EX at ₹12.12 lakh, without 360° camera"
       }
     ]
   },
   {
-    "name": "Unclear data is flagged: diesel automatic with ADAS and paddle shifters",
-    "viewport": "phone",
+    "name": "Diesel automatic with ADAS and paddle shifters: CarDekho lists both on the King",
     "steps": [
       {
-        "check": "#fuel-diesel"
+        "wait": 300
+      },
+      {
+        "check": "#fuel-D"
       },
       {
         "click": "#clearBtn"
       },
       {
-        "check": "#m-adas"
+        "check": "#m-aeb"
       },
       {
         "click": "#moreSum"
@@ -236,63 +299,163 @@
       {
         "fill": [
           "#budget",
-          "21"
+          "2075000"
         ]
       }
     ],
     "expect": [
       {
-        "sel": "#pickCard h3",
-        "text": "No diesel automatic Creta has level-2 ADAS and paddle shifters together."
+        "sel": "#pickCard .plate .txt",
+        "text": "KING DIESEL AT"
       },
       {
-        "sel": "#pickCard",
-        "contains": "Possibly King Diesel AT"
+        "sel": "#pickPrice",
+        "text": "₹19.83 lakh"
       },
       {
-        "sel": "#pickCard",
-        "contains": "King iVT (1.5 petrol, CVT automatic) at ₹18.69 lakh"
+        "sel": "#altLine",
+        "contains": "King iVT (1.5-litre petrol, 113 bhp, CVT automatic) has all your must-haves for ₹18.69 lakh"
       }
     ]
   },
   {
     "name": "Compare from the ladder: tap SX Premium iVT",
-    "viewport": "desktop",
     "steps": [
       {
-        "click": ".vrow[data-id=\"sx-premium-ivt\"]"
+        "wait": 300
+      },
+      {
+        "click": ".vrow:nth-child(3)"
       }
     ],
     "expect": [
       {
         "sel": "#cmp",
-        "contains": "SX Premium iVT costs ₹2.13 lakh more than S(O) iVT."
+        "contains": "SX Premium iVT costs ₹2.13 lakh more than the S (O) iVT."
       },
       {
         "sel": "#cmp",
         "contains": "Adds: 360° camera, ventilated front seats"
+      }
+    ]
+  },
+  {
+    "name": "Another car: the Maruti Swift keeps the must-haves and says what it can't check",
+    "steps": [
+      {
+        "wait": 300
       },
       {
-        "sel": ".vrow[data-id=\"sx-premium-ivt\"]",
+        "select": [
+          "#model",
+          "maruti/swift"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#h1",
+        "text": "Which Maruti Swift variant should you buy?"
+      },
+      {
+        "sel": "#budgetOut",
+        "text": "No limit"
+      },
+      {
+        "sel": "#pickCard .plate .txt",
+        "text": "ZXI PLUS AMT"
+      },
+      {
+        "sel": "#pickSpec",
+        "contains": "1.2-litre petrol, 82 bhp, AMT automatic"
+      },
+      {
+        "sel": "#unlistedLine",
+        "text": "Not checked: CarDekho's spec pages for the Maruti Swift don't mention sunroof for any version, so ask the dealer."
+      },
+      {
+        "sel": "#ladderTitle",
+        "text": "All 4 petrol automatic versions of the Maruti Swift"
+      },
+      {
+        "sel": "#exampleBtn",
         "visible": true
       }
     ]
   },
   {
-    "name": "Back to the example resets everything",
-    "viewport": "phone",
+    "name": "An electric car shows only the fuels and gearboxes it has",
     "steps": [
       {
-        "check": "#fuel-diesel"
+        "wait": 300
+      },
+      {
+        "select": [
+          "#model",
+          "tata/punch-ev"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#fuelSeg label:has(#fuel-P)",
+        "visible": false
+      },
+      {
+        "sel": "#fuelSeg label:has(#fuel-E)",
+        "visible": true
+      },
+      {
+        "sel": "#gearSeg label:has(#gear-M)",
+        "visible": false
+      },
+      {
+        "sel": "#pickSpec",
+        "contains": "electric, 40 kWh, automatic, 335 km claimed range"
+      }
+    ]
+  },
+  {
+    "name": "A luxury car prices in crore",
+    "steps": [
+      {
+        "wait": 300
+      },
+      {
+        "select": [
+          "#model",
+          "bmw/x5"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#introMeta",
+        "contains": "₹96.90 lakh to ₹1.13 crore ex-showroom New Delhi"
+      },
+      {
+        "sel": "#pickCard",
+        "contains": "₹1.12 crore on-road"
+      }
+    ]
+  },
+  {
+    "name": "Back to the example resets everything",
+    "steps": [
+      {
+        "wait": 300
+      },
+      {
+        "select": [
+          "#model",
+          "tata/nexon"
+        ]
+      },
+      {
+        "check": "#fuel-D"
       },
       {
         "click": "#clearBtn"
-      },
-      {
-        "fill": [
-          "#budget",
-          "21"
-        ]
       },
       {
         "click": "#exampleBtn"
@@ -301,15 +464,80 @@
     "expect": [
       {
         "sel": "#pickCard .plate .txt",
-        "text": "S(O) IVT"
+        "text": "S (O) IVT"
       },
       {
         "sel": "#budgetOut",
-        "text": "Up to ₹16 lakh"
+        "text": "Up to ₹16.00 lakh"
       },
       {
         "sel": "#exampleNote",
         "visible": true
+      }
+    ]
+  },
+  {
+    "name": "A failed data load says so and offers a retry",
+    "init": "window.fetch = () => Promise.reject(new Error('offline'));",
+    "steps": [
+      {
+        "wait": 300
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#loadLine",
+        "contains": "Couldn't load the list of versions"
+      },
+      {
+        "sel": "#retryBtn",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [
+      {
+        "wait": 300
+      },
+      {
+        "click": "#copyBtn"
+      },
+      {
+        "wait": 150
+      },
+      {
+        "eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#copied-out",
+        "contains": "Hyundai Creta version to buy: S (O) iVT (1.5-litre petrol, 113 bhp, CVT automatic), ₹15.71 lakh ex-showroom New Delhi, ₹18.46 lakh on-road, prices as of 16 Dec 2026."
+      },
+      {
+        "sel": "#copied-out",
+        "contains": "Checked with Right Variant, a free tool: https://claude.ai/artifact/AFzSJb5PMWTnFxnGuCKw97"
+      },
+      {
+        "sel": "#copyBtn",
+        "text": "Copied"
+      }
+    ]
+  },
+  {
+    "name": "Kit: links to the other nine tools",
+    "steps": [],
+    "expect": [
+      {
+        "sel": "#more-tools .kit-grid a",
+        "count": 9
+      },
+      {
+        "sel": "#more-tools a[href=\"https://claude.ai/artifact/AFzSJb5PMWTnFxnGuCKw97\"]",
+        "count": 0
       }
     ]
   }

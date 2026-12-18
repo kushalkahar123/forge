@@ -4,86 +4,466 @@
     "viewport": "phone",
     "steps": [],
     "expect": [
-      {"sel": "#headline", "text": "Skoda Kylaq"},
-      {"sel": "#tAdult", "text": "30.88/32"},
-      {"sel": "#tChild", "text": "45/49"},
-      {"sel": "#tFrom", "text": "₹8.59 lakh"},
-      {"sel": "#stretchLine", "contains": "For ₹53,600 more, the Tata Punch EV"},
-      {"sel": "#listTitle", "text": "13 rated cars within ₹10 lakh"},
-      {"sel": "#rankList li", "count": 13},
-      {"sel": "#untestedTitle", "text": "13 popular cars have no Bharat NCAP rating"},
-      {"sel": "#exampleNote", "visible": true}
+      {
+        "sel": "#headline",
+        "text": "Skoda Kylaq"
+      },
+      {
+        "sel": "#tAdult",
+        "text": "30.88/32"
+      },
+      {
+        "sel": "#tChild",
+        "text": "45/49"
+      },
+      {
+        "sel": "#tFrom",
+        "text": "₹8.59 lakh"
+      },
+      {
+        "sel": "#stretchLine",
+        "contains": "For ₹53,600 more, the Tata Punch EV"
+      },
+      {
+        "sel": "#listTitle",
+        "text": "13 rated cars within ₹10 lakh"
+      },
+      {
+        "sel": "#rankList li",
+        "count": 13
+      },
+      {
+        "sel": "#untestedTitle",
+        "text": "30 cars within ₹10 lakh have no Bharat NCAP rating"
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": true
+      },
+      {
+        "sel": "#untestedList li",
+        "count": 10
+      },
+      {
+        "sel": "#allBtn",
+        "text": "Show all 30"
+      }
     ]
   },
   {
     "name": "Ranked for adults only",
     "viewport": "pane",
-    "steps": [{"check": "#rank-adult"}],
+    "steps": [
+      {
+        "check": "#rank-adult"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Hyundai Venue"},
-      {"sel": "#tAdult", "text": "31.15/32"},
-      {"sel": "#exampleNote", "visible": false}
+      {
+        "sel": "#headline",
+        "text": "Hyundai Venue"
+      },
+      {
+        "sel": "#tAdult",
+        "text": "31.15/32"
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": false
+      }
     ]
   },
   {
     "name": "₹7 lakh budget",
     "viewport": "phone",
-    "steps": [{"check": "#bq-700000"}],
+    "steps": [
+      {
+        "check": "#bq-700000"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Tata Punch"},
-      {"sel": "#tFrom", "text": "₹6.67 lakh"},
-      {"sel": "#listTitle", "text": "3 rated cars within ₹7 lakh"},
-      {"sel": "#rankList", "contains": "Tested with 2 airbags"}
+      {
+        "sel": "#headline",
+        "text": "Tata Punch"
+      },
+      {
+        "sel": "#tFrom",
+        "text": "₹6.67 lakh"
+      },
+      {
+        "sel": "#listTitle",
+        "text": "3 rated cars within ₹7 lakh"
+      },
+      {
+        "sel": "#rankList",
+        "contains": "Tested with 2 airbags"
+      }
     ]
   },
   {
     "name": "₹7 lakh and an automatic: nothing rated fits",
     "viewport": "phone",
-    "steps": [{"check": "#bq-700000"}, {"check": "#gear-A"}],
+    "steps": [
+      {
+        "check": "#bq-700000"
+      },
+      {
+        "check": "#gear-A"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "No rated car fits yet"},
-      {"sel": "#why", "contains": "Maruti Baleno Sigma and Delta at ₹8.48 lakh"},
-      {"sel": "#listTitle", "text": "No rated automatic cars within ₹7 lakh"},
-      {"sel": "#untestedList li", "count": 4}
+      {
+        "sel": "#headline",
+        "text": "No rated car fits yet"
+      },
+      {
+        "sel": "#why",
+        "contains": "Maruti Baleno Sigma and Delta at ₹8.48 lakh"
+      },
+      {
+        "sel": "#listTitle",
+        "text": "No rated automatic cars within ₹7 lakh"
+      },
+      {
+        "sel": "#untestedList li",
+        "count": 10
+      },
+      {
+        "sel": "#untestedTitle",
+        "text": "10 automatic cars within ₹7 lakh have no Bharat NCAP rating"
+      },
+      {
+        "sel": "#allBtn",
+        "visible": false
+      }
     ]
   },
   {
     "name": "7 seats within ₹20 lakh",
     "viewport": "desktop",
-    "steps": [{"check": "#bq-2000000"}, {"check": "#body-7"}],
+    "steps": [
+      {
+        "check": "#bq-2000000"
+      },
+      {
+        "check": "#body-7"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Mahindra XUV 7XO"},
-      {"sel": "#stretchLine", "contains": "Mahindra XEV 9S"},
-      {"sel": "#listTitle", "text": "2 rated 7-seaters within ₹20 lakh"},
-      {"sel": "#untestedList", "contains": "Maruti Ertiga"}
+      {
+        "sel": "#headline",
+        "text": "Mahindra XUV 7XO"
+      },
+      {
+        "sel": "#stretchLine",
+        "contains": "Mahindra XEV 9S"
+      },
+      {
+        "sel": "#listTitle",
+        "text": "2 rated cars with 6 or 7 seats within ₹20 lakh"
+      },
+      {
+        "sel": "#untestedList",
+        "contains": "Maruti Ertiga"
+      },
+      {
+        "sel": "#untestedList",
+        "contains": "Global NCAP tested the version built here for Africa (Jul 2024): 1 star for adults, 2 for children. That result does not apply to the car sold in India."
+      },
+      {
+        "sel": "#untestedList",
+        "contains": "Global NCAP (Dec 2023): 5 stars for adults, 3 for children."
+      }
     ]
   },
   {
     "name": "Electric within ₹20 lakh",
     "viewport": "desktop",
-    "steps": [{"check": "#bq-2000000"}, {"check": "#fuel-E"}],
+    "steps": [
+      {
+        "check": "#bq-2000000"
+      },
+      {
+        "check": "#fuel-E"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Tata Punch EV"},
-      {"sel": "#listTitle", "text": "6 rated electric cars within ₹20 lakh"},
-      {"sel": "#stretchLine", "contains": "Mahindra BE 6"}
+      {
+        "sel": "#headline",
+        "text": "Tata Punch EV"
+      },
+      {
+        "sel": "#listTitle",
+        "text": "6 rated electric cars within ₹20 lakh"
+      },
+      {
+        "sel": "#stretchLine",
+        "contains": "Mahindra BE 6"
+      }
     ]
   },
   {
-    "name": "Mid-size SUV within ₹15 lakh",
+    "name": "Larger SUV within ₹15 lakh",
     "viewport": "pane",
-    "steps": [{"check": "#bq-1500000"}, {"check": "#body-mid"}],
+    "steps": [
+      {
+        "check": "#bq-1500000"
+      },
+      {
+        "check": "#body-mid"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Kia Seltos"},
-      {"sel": "#listTitle", "text": "8 rated mid-size SUVs within ₹15 lakh"},
-      {"sel": "#rankList li", "count": 8}
+      {
+        "sel": "#headline",
+        "text": "Kia Seltos"
+      },
+      {
+        "sel": "#listTitle",
+        "text": "8 rated larger SUVs within ₹15 lakh"
+      },
+      {
+        "sel": "#rankList li",
+        "count": 8
+      },
+      {
+        "sel": "#untestedTitle",
+        "text": "8 larger SUVs within ₹15 lakh have no Bharat NCAP rating"
+      },
+      {
+        "sel": "#untestedList",
+        "contains": "Volkswagen Taigun ₹12.72 lakh From the Comfortline, petrol manual. Global NCAP (Oct 2022): 5 stars for adults, 5 for children."
+      },
+      {
+        "sel": "#untestedList",
+        "contains": "Hyundai Creta"
+      }
     ]
   },
   {
     "name": "No budget entered",
     "viewport": "phone",
-    "steps": [{"fill": ["#budget", "0"]}],
+    "steps": [
+      {
+        "fill": [
+          "#budget",
+          "0"
+        ]
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Enter a budget"}
+      {
+        "sel": "#headline",
+        "text": "Enter a budget"
+      }
+    ]
+  },
+  {
+    "name": "Show all unrated cars, then the 10 dearest again",
+    "steps": [
+      {
+        "click": "#allBtn"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#untestedList li",
+        "count": 30
+      },
+      {
+        "sel": "#allBtn",
+        "text": "Show the 10 dearest"
+      },
+      {
+        "sel": "#untestedList",
+        "contains": "Maruti Alto K10"
+      },
+      {
+        "sel": "#untestedList",
+        "contains": "Tested with two airbags; six airbags and ESP are standard since February 2025."
+      }
+    ]
+  },
+  {
+    "name": "Strong hybrid within ₹40 lakh, Invicto and Sorento hybrids included",
+    "steps": [
+      {
+        "fill": [
+          "#budget",
+          "4000000"
+        ]
+      },
+      {
+        "check": "#fuel-H"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#headline",
+        "text": "Renault Duster"
+      },
+      {
+        "sel": "#why",
+        "contains": "for the Evolution 1.8 Hybrid, strong hybrid automatic"
+      },
+      {
+        "sel": "#listTitle",
+        "text": "5 rated strong hybrid cars within ₹40 lakh"
+      },
+      {
+        "sel": "#rankList",
+        "contains": "Maruti Invicto"
+      },
+      {
+        "sel": "#rankList",
+        "contains": "Kia Sorento ₹34.21 lakh"
+      }
+    ]
+  },
+  {
+    "name": "Other bodies within ₹10 lakh: none rated, the Eeco listed",
+    "steps": [
+      {
+        "check": "#body-other"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#headline",
+        "text": "No rated coupés, convertibles, pickups or vans"
+      },
+      {
+        "sel": "#untestedTitle",
+        "text": "1 coupé, convertible, pickup or van within ₹10 lakh has no Bharat NCAP rating"
+      },
+      {
+        "sel": "#untestedList",
+        "contains": "Maruti Eeco"
+      }
+    ]
+  },
+  {
+    "name": "Electric within ₹30 lakh by adult score lists the XEV 9e",
+    "steps": [
+      {
+        "check": "#bq-3000000"
+      },
+      {
+        "check": "#fuel-E"
+      },
+      {
+        "check": "#rank-adult"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#headline",
+        "text": "Tata Harrier EV"
+      },
+      {
+        "sel": "#runner",
+        "contains": "Mahindra XEV 9e, 32/32 and 45/49"
+      },
+      {
+        "sel": "#listTitle",
+        "text": "11 rated electric cars within ₹30 lakh"
+      }
+    ]
+  },
+  {
+    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "viewport": "phone",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [
+      {
+        "click": "#copyBtn"
+      },
+      {
+        "wait": 150
+      },
+      {
+        "eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#copied-out",
+        "contains": "Safest car within ₹10 lakh on-road: Skoda Kylaq."
+      },
+      {
+        "sel": "#copied-out",
+        "contains": "Checked with Safe Pick, a free tool: https://claude.ai/artifact/SJYUNPrZ7yCjWzKgxYhAku"
+      },
+      {
+        "sel": "#copyBtn",
+        "text": "Copied"
+      }
+    ]
+  },
+  {
+    "name": "Kit: Back to the example appears after a change",
+    "viewport": "phone",
+    "steps": [
+      {
+        "fill": [
+          "#budget",
+          "700000"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#resetBtn",
+        "visible": true
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": false
+      }
+    ]
+  },
+  {
+    "name": "Kit: Back to the example restores the example",
+    "viewport": "phone",
+    "steps": [
+      {
+        "fill": [
+          "#budget",
+          "700000"
+        ]
+      },
+      {
+        "click": "#resetBtn"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#headline",
+        "contains": "Skoda Kylaq"
+      },
+      {
+        "sel": "#resetBtn",
+        "visible": false
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": true
+      }
+    ]
+  },
+  {
+    "name": "Kit: links to the other nine tools",
+    "viewport": "pane",
+    "steps": [],
+    "expect": [
+      {
+        "sel": "#more-tools .kit-grid a",
+        "count": 9
+      },
+      {
+        "sel": "#more-tools a[href=\"https://claude.ai/artifact/SJYUNPrZ7yCjWzKgxYhAku\"]",
+        "count": 0
+      }
     ]
   }
 ]

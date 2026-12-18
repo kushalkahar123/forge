@@ -26,7 +26,13 @@
     "Add a 'Get the on-road quote' button that only counts taps, to test the money hook.",
     "Add the next two models by search interest (same page, new data file).",
     "City on-road prices (Mumbai, Bengaluru, Pune, Hyderabad, Chennai)."
-   ]
+   ],
+   "kit": {
+    "step": "choose",
+    "question": "Which Creta variant should I buy?",
+    "tagline": "The cheapest Creta with everything you want",
+    "example": "Petrol automatic with a sunroof and cruise control: the S(O) iVT at ₹15.71 lakh, ₹2.98 lakh under the top trim."
+   }
   },
   {
    "slug": "fuel-payback",
@@ -54,7 +60,13 @@
     "City presets for fuel and on-road prices (Mumbai, Bengaluru, Pune, Hyderabad).",
     "Optional servicing and resale line per fuel, off by default.",
     "More EV pairs: XUV 3XO EV, Curvv and Curvv EV, Windsor vs Hector."
-   ]
+   ],
+   "kit": {
+    "step": "plan",
+    "question": "Petrol, diesel, CNG or electric: which pays back?",
+    "tagline": "Which fuel version pays back for the km you drive",
+    "example": "A Nexon at 1,000 km a month for 5 years: CNG saves ₹59,100 and pays back in 3 years 4 months."
+   }
   },
   {
    "slug": "claim-or-pay",
@@ -82,7 +94,13 @@
     "Second claim in the same year and the protector's claim limit.",
     "Insurer-specific schedules where they differ (paint share, metal at 4-5 years).",
     "Hindi labels."
-   ]
+   ],
+   "kit": {
+    "step": "own",
+    "question": "Should I claim this repair on insurance?",
+    "tagline": "Claim a repair or keep your no-claim bonus",
+    "example": "A ₹23,000 bumper job with a 45% bonus: pay it yourself and save ₹8,440."
+   }
   },
   {
    "slug": "car-budget",
@@ -110,7 +128,13 @@
     "City switch for on-road and fuel prices.",
     "Used cars and resale value.",
     "More models beyond the 16 shared with Fuel Payback."
-   ]
+   ],
+   "kit": {
+    "step": "plan",
+    "question": "How much car can I afford?",
+    "tagline": "The car your pay supports, all costs counted",
+    "example": "₹75,000 take-home and ₹2 lakh saved: up to ₹5.7 lakh on-road, ₹15,000 a month all in."
+   }
   },
   {
    "slug": "safe-pick",
@@ -138,7 +162,13 @@
     "Show Global NCAP scores (2022+ protocol) for cars without a Bharat NCAP rating.",
     "Safety kit by version (ADAS, 360 camera) for the top picks.",
     "Alert when a car in the user's shortlist gets rated."
-   ]
+   ],
+   "kit": {
+    "step": "choose",
+    "question": "What is the safest car in my budget?",
+    "tagline": "The safest crash-rated car your budget buys",
+    "example": "Up to ₹10 lakh on-road: the Skoda Kylaq, 5 stars for adults and children."
+   }
   },
   {
    "slug": "year-end-deals",
@@ -166,7 +196,13 @@
     "City-wise offers from CarDekho's offer pages.",
     "Count taps on 'Ask the dealer for the build month' as a lead.",
     "Reuse each March for financial-year-end deals."
-   ]
+   ],
+   "kit": {
+    "step": "deal",
+    "question": "Buy in December or wait for January?",
+    "tagline": "Whether a December discount beats January's prices",
+    "example": "A ₹10 lakh car with ₹50,000 off, kept 5 years: December comes out about ₹35,500 ahead."
+   }
   },
   {
    "slug": "ev-fit",
@@ -194,7 +230,13 @@
     "Fast-charging time per car for the long-day stops.",
     "Link to Fuel Payback for EV vs petrol running cost.",
     "Count taps on 'Book a test drive' for the pick."
-   ]
+   ],
+   "kit": {
+    "step": "plan",
+    "question": "Can an electric car handle my driving?",
+    "tagline": "Real-world range for your normal day and your longest",
+    "example": "40 km a day, a 250 km day, ₹20 lakh: the Tata Nexon EV, charged every 6 days, no stop."
+   }
   },
   {
    "slug": "quote-check",
@@ -222,7 +264,13 @@
     "Add more states and district-level road tax where it differs.",
     "Hybrid and BH-series registration rules.",
     "Count copies of the dealer message."
-   ]
+   ],
+   "kit": {
+    "step": "deal",
+    "question": "Is my dealer's on-road quote fair?",
+    "tagline": "Every line of your on-road quote, checked",
+    "example": "A ₹16.45 lakh quote in Maharashtra: push back on ₹33,100, and ₹52,200 more is optional."
+   }
   },
   {
    "slug": "loan-check",
@@ -250,7 +298,13 @@
     "Prepayment: what closing at 2 or 3 years costs with each lender's foreclosure charge.",
     "Insurance or extended warranty bundled into the loan.",
     "Floating-rate, balloon and step-up loans."
-   ]
+   ],
+   "kit": {
+    "step": "deal",
+    "question": "Is this car loan a good deal?",
+    "tagline": "What a car loan really costs a year",
+    "example": "₹8 lakh at \"7% flat\" for 5 years: really 12.8% a year, ₹83,600 more than a bank loan."
+   }
   },
   {
    "slug": "used-price",
@@ -278,7 +332,48 @@
     "Show dealer and individual sellers separately.",
     "Count taps on \"Book an inspection\".",
     "Refresh monthly; show how the typical price moved."
-   ]
+   ],
+   "kit": {
+    "step": "choose",
+    "question": "Is this used car priced fairly?",
+    "tagline": "A used car's asking price against similar listings",
+    "example": "A 2021 Creta SX (O) diesel automatic in Mumbai at ₹16.50 lakh: ₹2.10 lakh above the typical price."
+   }
   }
- ]
+ ],
+ "kit": {
+  "name": "Car Buying Kit",
+  "url": null,
+  "artifact_slug": null,
+  "steps": [
+   [
+    "plan",
+    "Before you shop"
+   ],
+   [
+    "choose",
+    "Choosing the car"
+   ],
+   [
+    "deal",
+    "At the dealer"
+   ],
+   [
+    "own",
+    "After you buy"
+   ]
+  ],
+  "order": [
+   "car-budget",
+   "ev-fit",
+   "fuel-payback",
+   "safe-pick",
+   "right-variant",
+   "used-price",
+   "quote-check",
+   "year-end-deals",
+   "loan-check",
+   "claim-or-pay"
+  ]
+ }
 }

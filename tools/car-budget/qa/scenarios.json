@@ -4,13 +4,15 @@
     "viewport": "phone",
     "steps": [],
     "expect": [
-      {"sel": "#headline", "text": "Up to ₹5.7 lakh on-road"},
-      {"sel": "#why", "contains": "₹15,000 a month, 20% of your take-home"},
-      {"sel": "#tLoan", "text": "₹3.80 lakh"},
-      {"sel": "#tEmi", "text": "₹7,900"},
-      {"sel": "#runLine", "text": "Running costs: ₹7,100 a month"},
-      {"sel": "#fitTitle", "text": "2 petrol models fit"},
-      {"sel": "#fitList li", "count": 2},
+      {"sel": "#headline", "text": "Up to ₹5.9 lakh on-road"},
+      {"sel": "#why", "contains": "(fuel about ₹6.7 a km), that keeps every car cost within ₹15,000 a month, 20% of your take-home"},
+      {"sel": "#tLoan", "text": "₹3.92 lakh"},
+      {"sel": "#tEmi", "text": "₹8,100"},
+      {"sel": "#runLine", "text": "Running costs: ₹6,900 a month"},
+      {"sel": "#fitTitle", "text": "7 of 181 petrol models fit"},
+      {"sel": "#fitList li", "count": 7},
+      {"sel": "#fitList", "notContains": "Tour"},
+      {"sel": "#allBtn", "visible": false},
       {"sel": "#exampleNote", "visible": true}
     ]
   },
@@ -20,7 +22,7 @@
     "steps": [{"check": "#fuel-C"}],
     "expect": [
       {"sel": "#headline", "text": "Up to ₹6.7 lakh on-road"},
-      {"sel": "#fitTitle", "text": "2 CNG models fit"},
+      {"sel": "#fitTitle", "text": "8 of 35 CNG models fit"},
       {"sel": "#fitList", "contains": "Wagon R"},
       {"sel": "#exampleNote", "visible": false}
     ]
@@ -31,9 +33,11 @@
     "steps": [{"check": "#level-30"}],
     "expect": [
       {"sel": "#headline", "text": "Up to ₹9.1 lakh on-road"},
-      {"sel": "#tEmi", "text": "₹14,700"},
-      {"sel": "#fitTitle", "text": "10 petrol models fit"},
-      {"sel": "#fitList li", "count": 10}
+      {"sel": "#tEmi", "text": "₹14,800"},
+      {"sel": "#fitTitle", "text": "32 of 181 petrol models fit"},
+      {"sel": "#fitList li", "count": 10},
+      {"sel": "#fitNote", "contains": "The 10 dearest are shown."},
+      {"sel": "#allBtn", "text": "Show all 32"}
     ]
   },
   {
@@ -42,18 +46,18 @@
     "steps": [{"check": "#level-10"}],
     "expect": [
       {"sel": "#headline", "text": "No new petrol car fits yet"},
-      {"sel": "#why", "contains": "Wagon R LXI at ₹5.66 lakh, would cost ₹6,000 a month more"},
+      {"sel": "#why", "contains": "The cheapest, the Maruti S-Presso STD (O) at ₹4.02 lakh, would cost ₹2,300 a month more"},
       {"sel": "#fitTitle", "text": "No petrol model fits yet"},
       {"sel": "#fitList", "contains": "a month over"}
     ]
   },
   {
-    "name": "₹40,000 take-home driving 1,200 km: running costs alone break the budget",
+    "name": "₹40,000 take-home driving 2,000 km: running costs alone break the budget",
     "viewport": "phone",
-    "steps": [{"fill": ["#pay", "40000"]}, {"check": "#kmq-1200"}],
+    "steps": [{"fill": ["#pay", "40000"]}, {"check": "#kmq-2000"}],
     "expect": [
       {"sel": "#headline", "text": "No car fits yet"},
-      {"sel": "#why", "contains": "₹8,800 a month before any EMI"},
+      {"sel": "#why", "contains": "Even the cheapest petrol car costs about ₹12,000 a month to run for 2,000 km before any EMI"},
       {"sel": "#why", "contains": "more than ₹8,000, your 20% budget"}
     ]
   },
@@ -63,8 +67,8 @@
     "steps": [{"fill": ["#emis", "30000"]}],
     "expect": [
       {"sel": "#headline", "text": "Up to ₹5.6 lakh on-road"},
-      {"sel": "#bankLine", "contains": "Capped by what a bank would lend"},
-      {"sel": "#fitTitle", "text": "1 petrol model fits"}
+      {"sel": "#bankLine", "contains": "Capped by what a bank would lend: all your EMIs, including the ₹30,000 you already pay,"},
+      {"sel": "#fitTitle", "text": "5 of 181 petrol models fit"}
     ]
   },
   {
@@ -72,8 +76,8 @@
     "viewport": "desktop",
     "steps": [{"check": "#fuel-E"}, {"check": "#kmq-2000"}],
     "expect": [
-      {"sel": "#headline", "text": "Up to ₹7.4 lakh on-road"},
-      {"sel": "#fitTitle", "text": "1 electric model fits"},
+      {"sel": "#headline", "text": "Up to ₹7.5 lakh on-road"},
+      {"sel": "#fitTitle", "text": "5 of 71 electric models fit"},
       {"sel": "#fitList", "contains": "Tiago EV"}
     ]
   },
@@ -83,6 +87,86 @@
     "steps": [{"fill": ["#pay", "0"]}],
     "expect": [
       {"sel": "#headline", "text": "Enter your pay"}
+    ]
+  },
+  {
+    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "viewport": "phone",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [{"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
+    "expect": [
+      {"sel": "#copied-out", "contains": "Up to ₹5.9 lakh on-road, with ₹2 lakh down and a 5-year loan at 9%"},
+      {"sel": "#copied-out", "contains": "Checked with Car Budget, a free tool: https://claude.ai/artifact/31fDs2mKMdkynUwJWX2CTr"},
+      {"sel": "#copyBtn", "text": "Copied"}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example appears after a change",
+    "viewport": "phone",
+    "steps": [{"fill": ["#pay", "40000"]}],
+    "expect": [
+      {"sel": "#resetBtn", "visible": true},
+      {"sel": "#exampleNote", "visible": false}
+    ]
+  },
+  {
+    "name": "Kit: Back to the example restores the example",
+    "viewport": "phone",
+    "steps": [{"fill": ["#pay", "40000"]}, {"click": "#resetBtn"}],
+    "expect": [
+      {"sel": "#headline", "contains": "Up to ₹5.9 lakh on-road"},
+      {"sel": "#resetBtn", "visible": false},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Kit: links to the other nine tools",
+    "viewport": "pane",
+    "steps": [],
+    "expect": [
+      {"sel": "#more-tools .kit-grid a", "count": 9},
+      {"sel": "#more-tools a[href=\"https://claude.ai/artifact/31fDs2mKMdkynUwJWX2CTr\"]", "count": 0}
+    ]
+  },
+  {
+    "name": "Other EMIs above half the pay: no loan, and the tool says why",
+    "viewport": "phone",
+    "steps": [{"fill": ["#emis", "40000"]}, {"fill": ["#down", "0"]}],
+    "expect": [
+      {"sel": "#headline", "text": "No car fits yet"},
+      {"sel": "#why", "contains": "the EMIs you already pay, ₹40,000, use all of that. A new car loan is unlikely until one of them ends."},
+      {"sel": "#why", "notContains": "to run"}
+    ]
+  },
+  {
+    "name": "Strong hybrid on ₹2.5 lakh take-home",
+    "viewport": "desktop",
+    "steps": [{"fill": ["#pay", "250000"]}, {"check": "#fuel-H"}, {"check": "#level-30"}],
+    "expect": [
+      {"sel": "#headline", "text": "Up to ₹32.5 lakh on-road"},
+      {"sel": "#fitTitle", "text": "8 of 23 strong hybrid models fit"},
+      {"sel": "#fitList li", "count": 8},
+      {"sel": "#allBtn", "visible": false}
+    ]
+  },
+  {
+    "name": "Stretched: Show all lists every model that fits",
+    "viewport": "phone",
+    "steps": [{"check": "#level-30"}, {"click": "#allBtn"}],
+    "expect": [
+      {"sel": "#fitList li", "count": 32},
+      {"sel": "#allBtn", "text": "Show the 10 dearest"},
+      {"sel": "#fitNote", "notContains": "dearest are shown"}
+    ]
+  },
+  {
+    "name": "A saved 0% rate stays 0% after a reload",
+    "viewport": "phone",
+    "init": "localStorage.setItem('car-budget:inputs', JSON.stringify({rate: 0}));",
+    "steps": [{"eval": "const p = document.createElement('pre'); p.id = 'rate-out'; p.textContent = document.querySelector('#rate').value; document.body.append(p);"}],
+    "expect": [
+      {"sel": "#rate-out", "text": "0"},
+      {"sel": "#answer .over", "contains": "a 5-year loan at 0%"}
     ]
   }
 ]

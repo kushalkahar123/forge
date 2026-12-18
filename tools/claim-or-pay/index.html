@@ -122,13 +122,31 @@ tfoot td{font-weight:700;border-bottom:0}
 footer{color:var(--muted);font-size:15px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--muted)}.stack td:empty{display:none}.stack tfoot td:empty{display:none}}
+/* kit:css (scripts/kit.py writes this block; edit it there) */
+claude-header .hd{flex:1 1 260px;display:grid;gap:2px;min-width:0}
+claude-header .hd .promise{flex:none}
+.kit-acts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
+.kit-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:600 15px/1.2 var(--f-body);cursor:pointer}
+.kit-btn.alt{background:transparent;color:var(--ink);border-color:var(--line)}
+.kit-btn[hidden],.kit-fallback[hidden]{display:none}
+.kit-fallback{flex:1 1 100%;width:100%;min-height:7em;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.kit-more{border-top:1px solid var(--line)}
+.kit-more .kit-sub{color:var(--muted);margin-top:8px;max-width:70ch}
+.kit-grid{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr))}
+.kit-grid a{display:grid;align-content:start;gap:3px;height:100%;min-height:44px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:var(--bg)}
+.kit-grid a:hover{border-color:var(--ink)}
+.kit-grid b{font:700 18px/1.2 var(--f-display)}
+.kit-grid span{color:var(--muted);font-size:15px;line-height:1.4}
+.kit-all{margin-top:16px;font-weight:600}
+.kit-all a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:899px){body>footer{padding-bottom:max(88px,calc(64px + env(safe-area-inset-bottom,0px)))}}
+/* /kit:css */
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <claude-header>
-  <a class="name" href="#tool">Claim or Pay</a>
-  <span class="promise">Claim the repair on insurance, or pay the garage and keep your no-claim bonus?</span>
+  <div class="hd"><a class="name" href="#tool">Claim or Pay</a><span class="promise">Claim the repair on insurance, or pay the garage and keep your no-claim bonus?</span></div>
 </claude-header>
 
 <main>
@@ -191,6 +209,7 @@ footer{color:var(--muted);font-size:15px}
         <div class="side">
           <p class="example" id="exampleNote">Example: a ₹23,000 bumper job on a 4-year-old car with a 45% bonus. Change anything.</p>
           <div id="answer" aria-live="polite"></div>
+          <div class="kit-acts"><button type="button" class="kit-btn" id="copyBtn">Copy summary</button><button type="button" class="kit-btn alt" id="resetBtn" hidden>Back to the example</button></div>
         </div>
       </div>
 
@@ -229,6 +248,25 @@ footer{color:var(--muted);font-size:15px}
   </section>
 </main>
 
+<!-- kit:more (scripts/kit.py writes this block) -->
+<section class="band kit-more" id="more-tools" aria-labelledby="kitTitle">
+  <div class="wrap">
+    <h2 id="kitTitle">More tools for buying a car</h2>
+    <p class="kit-sub">Part of the Car Buying Kit: ten free tools for buying a car in India, each answering one question with dated data.</p>
+    <ul class="kit-grid">
+      <li><a href="https://claude.ai/artifact/31fDs2mKMdkynUwJWX2CTr" rel="noopener"><b>Car Budget</b><span>How much car can I afford?</span></a></li>
+      <li><a href="https://claude.ai/artifact/G9eBAaZHxxiBxAzFAyug4m" rel="noopener"><b>EV Fit</b><span>Can an electric car handle my driving?</span></a></li>
+      <li><a href="https://claude.ai/artifact/QDjhtZAXj1hKgJ1XuJGyBN" rel="noopener"><b>Fuel Payback</b><span>Petrol, diesel, CNG or electric: which pays back?</span></a></li>
+      <li><a href="https://claude.ai/artifact/SJYUNPrZ7yCjWzKgxYhAku" rel="noopener"><b>Safe Pick</b><span>What is the safest car in my budget?</span></a></li>
+      <li><a href="https://claude.ai/artifact/AFzSJb5PMWTnFxnGuCKw97" rel="noopener"><b>Right Variant</b><span>Which Creta variant should I buy?</span></a></li>
+      <li><a href="https://claude.ai/artifact/Qnm5oJ1uJmjKMJw8CYiMzr" rel="noopener"><b>Used Price</b><span>Is this used car priced fairly?</span></a></li>
+      <li><a href="https://claude.ai/artifact/7nPTyWoKp4o9omrStDGLLL" rel="noopener"><b>Quote Check</b><span>Is my dealer&#x27;s on-road quote fair?</span></a></li>
+      <li><a href="https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6" rel="noopener"><b>Year-End Deals</b><span>Buy in December or wait for January?</span></a></li>
+      <li><a href="https://claude.ai/artifact/Fb9bYSANhZEa9MWGD2VPLT" rel="noopener"><b>Loan Check</b><span>Is this car loan a good deal?</span></a></li>
+    </ul>
+  </div>
+</section>
+<!-- /kit:more -->
 <footer class="band">
   <div class="wrap">
     <p>Independent tool, not affiliated with any insurer, garage or site named here. It is an estimate, not advice; your policy wording and the surveyor's assessment decide the real payout.</p>
@@ -239,6 +277,32 @@ footer{color:var(--muted);font-size:15px}
 <script type="application/json" id="data">{"meta":{"as_of":"2026-12-15","basis":"Standard Indian private-car policy rules, as insurers publish them. Your policy wording decides; ask the surveyor to show the working","ncb":[0,20,25,35,45,50],"deductible":{"small":1000,"big":2000},"dep_flat":{"plastic":50,"fibre":30,"glass":0},"dep_metal":[[0.5,0],[1,5],[2,10],[3,15],[4,25],[5,35],[10,40],[999,50]],"paint":{"material_share":25,"dep":50},"idv":[[0.5,5],[1,15],[2,20],[3,30],[4,40],[5,50]],"idv_after5_yearly":10,"gst":18,"sources":[{"name":"Tata AIG, no claim bonus","url":"https://www.tataaig.com/motor-insurance/car-insurance/no-claim-bonus-in-car-insurance","used_for":"bonus ladder 20, 25, 35, 45, 50%; reset to zero after a claim; protector add-on"},{"name":"ACKO, how NCB is calculated","url":"https://www.acko.com/articles/car-insurance/why-is-ncb-so-important-in-car-insurance","used_for":"second source for the bonus ladder; it applies to the own-damage premium only"},{"name":"Tata AIG, deductibles","url":"https://www.tataaig.com/motor-insurance/car-insurance/deductibles-in-car-insurance","used_for":"compulsory deductible ₹1,000 up to 1,500 cc, ₹2,000 above"},{"name":"HDFC ERGO, car insurance deductible","url":"https://www.hdfcergo.com/blogs/car-insurance/car-insurance-deductible-what-is-it-how-does-it-work","used_for":"second source for the deductible"},{"name":"Shriram General, depreciation in claims","url":"https://www.shriramgi.com/article/impact-of-depreciation-in-car-insurance","used_for":"rubber and plastic 50%, fibreglass 30%, glass nil"},{"name":"Zurich Kotak, depreciation rates","url":"https://www.zurichkotak.com/knowledge-center/car-insurance/vehicle-depreciation-rates","used_for":"metal parts by age up to 2 years; glass nil"},{"name":"Tata AIG, depreciation by age","url":"https://www.tataaig.com/knowledge-center/car-insurance/what-is-car-depreciation-rate-in-india","used_for":"metal parts 35% at 4 to 5 years, 40% to 10 years, 50% after"},{"name":"Digit, insurance depreciation","url":"https://www.godigit.com/insurance-guides/insurance-depreciation","used_for":"second source for the metal-parts ladder"},{"name":"PayBima, depreciation on paint","url":"https://www.paybima.com/blog/car-insurance/how-depreciation-is-calculated-for-the-purpose-of-claims","used_for":"paint: 50% off the material, taken as a quarter of the paint bill"},{"name":"CarWale, claiming for paint","url":"https://www.carwale.com/news/claiming-insurance-for-painting-might-become-more-expensive","used_for":"a stricter reading some insurers use (material up to 35%)"},{"name":"Royal Sundaram, IDV depreciation","url":"https://www.royalsundaram.in/knowledge-centre/car/vehicle-depreciation-rates","used_for":"IDV schedule used to project your own-damage premium"},{"name":"HDFC ERGO, GST on car insurance in 2026","url":"https://hdfcergo.com/blogs/car-insurance/how-does-gst-affect-your-car-insurance-premium-in-2026","used_for":"18% GST on motor premiums"}]}}</script>
 <script>
 {
+/* kit:js (scripts/kit.py writes this block; edit it there) */
+  const KIT = {name: "Claim or Pay", url: "https://claude.ai/artifact/KKScTX5kHvPCq5F1dii7nj"};
+  const kitText = sel => { const el = document.querySelector(sel); return el ? el.textContent.replace(/\s+/g, ' ').trim() : ''; };
+  const kitShare = lines => lines.filter(Boolean).join('\n') + '\n\nChecked with ' + KIT.name + ', a free tool: ' + KIT.url;
+  async function kitCopy(text, btn) {
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; } catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.cssText = 'position:fixed;top:0;left:0;opacity:0'; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) { ok = false; }
+      t.remove();
+    }
+    const box = btn && btn.closest('.kit-acts');
+    let fb = box && box.querySelector('.kit-fallback');
+    if (!ok && box) {
+      if (!fb) { fb = document.createElement('textarea'); fb.className = 'kit-fallback'; fb.readOnly = true; fb.setAttribute('aria-label', 'Summary to copy'); box.appendChild(fb); }
+      fb.value = text; fb.hidden = false; fb.focus(); fb.select();
+    } else if (fb) fb.hidden = true;
+    if (btn) {
+      btn.dataset.label = btn.dataset.label || btn.textContent;
+      btn.textContent = ok ? 'Copied' : 'Copy the text below';
+      clearTimeout(kitCopy.t); kitCopy.t = setTimeout(() => { btn.textContent = btn.dataset.label; }, 2200);
+    }
+    return ok;
+  }
+/* /kit:js */
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
@@ -395,9 +459,22 @@ footer{color:var(--muted);font-size:15px}
       `</tbody><tfoot><tr><td>Total</td><td></td><td></td><td></td><td id="lossTotal">${esc(inr(L.total))}</td></tr></tfoot>`;
   }
 
+  function summary(X) {
+    const age = (AGES.find(a => a[0] === S.age) || AGES[5])[1].toLowerCase();
+    const be = X.breakEven === null ? '' : `Claiming is worth it above about ${inr(Math.ceil(X.breakEven / 500) * 500)}.`;
+    return kitShare([
+      kitText('#headline'),
+      kitText('#why'),
+      `Repair estimate ${inr(X.P.bill)} (${KIND[S.kind]} parts), car ${age} old, ${S.ncb}% no-claim bonus${S.zerodep ? ', zero-dep cover' : ''}${S.ncbp ? ', bonus protector' : ''}.`,
+      X.verdict === 'empty' || X.verdict === 'pay-ded' ? '' : be
+    ]);
+  }
+
+  let last = null;
   function render() {
     syncControls();
     const X = decide(S);
+    last = X;
     $('#answer').innerHTML = answerHTML(X);
     $('#payList').innerHTML = payListHTML(X.P);
     $('#lossTable').innerHTML = lossHTML(X.L);
@@ -406,6 +483,8 @@ footer{color:var(--muted);font-size:15px}
       : `Your own-damage premium before the bonus is about ${inr(X.L.base0)} a year now; it falls as the car's insured value does. The bonus belongs to you, not the car.`;
     $('#stickyText').textContent = $('#headline').textContent + (X.verdict === 'pay' ? ' · saves ' + r10(-X.gain) : X.verdict === 'claim' ? ' · ' + r10(X.gain) + ' better off' : '');
     $('#exampleNote').hidden = !isExample();
+    $('#resetBtn').hidden = isExample();
+    $('#copyBtn').hidden = X.verdict === 'empty';
     store.set(KEY, S);
   }
 
@@ -423,6 +502,8 @@ footer{color:var(--muted);font-size:15px}
     render();
   });
   $('#od').addEventListener('change', () => { $('#od').value = S.od; });
+  $('#copyBtn').addEventListener('click', e => kitCopy(summary(last), e.currentTarget));
+  $('#resetBtn').addEventListener('click', () => { Object.assign(S, DEF); render(); });
 
   // Phones: the verdict sits above the form; a bar keeps it in sight while you edit lower down.
   if ('IntersectionObserver' in window) {
