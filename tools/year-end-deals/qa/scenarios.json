@@ -4,131 +4,655 @@
     "viewport": "phone",
     "steps": [],
     "expect": [
-      {"sel": "#headline", "text": "Buy in December"},
-      {"sel": "#tNow", "text": "₹65,000"},
-      {"sel": "#tHit", "text": "₹29,500"},
-      {"sel": "#tNet", "text": "₹35,500"},
-      {"sel": "#needLine", "text": "December pays off with a discount of ₹14,500 or more."},
-      {"sel": "#brandNote", "text": "Up to 3.5% from 1 Jan, 1.5% on average."},
-      {"sel": "#cmpTable", "contains": "₹3,89,500"},
-      {"sel": "#yearsTable tbody tr", "count": 6},
-      {"sel": "#offerList li", "count": 13},
-      {"sel": "#riseList li", "count": 13},
-      {"sel": "#exampleNote", "visible": true}
+      {
+        "sel": "#headline",
+        "text": "Buy in December"
+      },
+      {
+        "sel": "#tNow",
+        "text": "₹65,000"
+      },
+      {
+        "sel": "#tHit",
+        "text": "₹29,500"
+      },
+      {
+        "sel": "#tNet",
+        "text": "₹35,500"
+      },
+      {
+        "sel": "#needLine",
+        "text": "December pays off with a discount of ₹14,500 or more."
+      },
+      {
+        "sel": "#brandNote",
+        "text": "Up to 3.5% from 1 Jan, 1.5% on average. The BE 6 Sporteq and XEV 9S go up by ₹40,000 to ₹90,000."
+      },
+      {
+        "sel": "#cmpTable",
+        "contains": "₹3,89,500"
+      },
+      {
+        "sel": "#yearsTable tbody tr",
+        "count": 6
+      },
+      {
+        "sel": "#offerList li",
+        "count": 3
+      },
+      {
+        "sel": "#riseList li",
+        "count": 25
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": true
+      },
+      {
+        "sel": "#offerTitle",
+        "text": "December offers on Mahindra cars"
+      },
+      {
+        "sel": "#offerAllSum",
+        "text": "Offers on other brands (73)"
+      },
+      {
+        "sel": "#offerNone",
+        "visible": false
+      }
     ]
   },
   {
-    "name": "Tata, ₹20,000 off, kept 3 years: wait",
-    "viewport": "pane",
-    "steps": [{"select": ["#brand", "Tata"]}, {"fill": ["#disc", "20000"]}, {"check": "#keep-3"}],
+    "name": "Toyota (no rise), ₹20,000 off, kept 3 years: wait",
+    "steps": [
+      {
+        "select": [
+          "#brand",
+          "Toyota"
+        ]
+      },
+      {
+        "fill": [
+          "#disc",
+          "20000"
+        ]
+      },
+      {
+        "check": "#keep-3"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Wait for January"},
-      {"sel": "#tNet", "text": "₹13,500"},
-      {"sel": "#brandNote", "contains": "Raised prices on 1 Dec"},
-      {"sel": "#needLine", "text": "December pays off with a discount of ₹33,500 or more. You're getting ₹20,000."},
-      {"sel": "#yearsTable tr.cur", "text": "3 years ₹33,500 January ₹13,500"},
-      {"sel": "#exampleNote", "visible": false}
+      {
+        "sel": "#headline",
+        "text": "Wait for January"
+      },
+      {
+        "sel": "#tNet",
+        "text": "₹13,500"
+      },
+      {
+        "sel": "#brandNote",
+        "text": "No January rise announced in the reports checked, up to 18 Dec."
+      },
+      {
+        "sel": "#needLine",
+        "text": "December pays off with a discount of ₹33,500 or more. You're getting ₹20,000."
+      },
+      {
+        "sel": "#yearsTable tr.cur",
+        "text": "3 years ₹33,500 January ₹13,500"
+      },
+      {
+        "sel": "#offerList li",
+        "count": 2
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": false
+      }
     ]
   },
   {
-    "name": "Tata, ₹30,000 off, kept 5 years: close call",
-    "viewport": "phone",
-    "steps": [{"select": ["#brand", "Tata"]}, {"fill": ["#disc", "30000"]}],
+    "name": "Toyota, ₹30,000 off, kept 5 years: close call",
+    "steps": [
+      {
+        "select": [
+          "#brand",
+          "Toyota"
+        ]
+      },
+      {
+        "fill": [
+          "#disc",
+          "30000"
+        ]
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "It's a close call"},
-      {"sel": "#tNet", "text": "₹500"},
-      {"sel": "#needLine", "contains": "breaks even at a discount of ₹29,500"}
+      {
+        "sel": "#headline",
+        "text": "It's a close call"
+      },
+      {
+        "sel": "#tNet",
+        "text": "₹500"
+      },
+      {
+        "sel": "#needLine",
+        "contains": "breaks even at a discount of ₹29,500"
+      }
+    ]
+  },
+  {
+    "name": "Tata's ₹35,000 rupee ceiling",
+    "steps": [
+      {
+        "select": [
+          "#brand",
+          "Tata"
+        ]
+      },
+      {
+        "eval": "const p = document.createElement('pre'); p.id = 'vals'; p.textContent = document.querySelector('#rise').value + ' ' + document.querySelector('#riseUnit').value + ' ' + document.querySelector('#riseBox').className; document.body.append(p);"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#vals",
+        "text": "35000 inr money"
+      },
+      {
+        "sel": "#headline",
+        "text": "Buy in December"
+      },
+      {
+        "sel": "#tNow",
+        "text": "₹85,000"
+      },
+      {
+        "sel": "#tNet",
+        "text": "₹55,500"
+      },
+      {
+        "sel": "#verdict .t .s",
+        "contains": "₹50,000 off + ₹35,000 January rise"
+      },
+      {
+        "sel": "#brandNote",
+        "contains": "Up to ₹35,000 on petrol, diesel and electric models"
+      },
+      {
+        "sel": "#riseList",
+        "contains": "Tata up to ₹35,000"
+      },
+      {
+        "sel": "#offerList li",
+        "count": 14
+      },
+      {
+        "sel": "#offerTitle",
+        "text": "December offers on Tata cars"
+      }
+    ]
+  },
+  {
+    "name": "Switching % to ₹ keeps the same rise",
+    "steps": [
+      {
+        "select": [
+          "#riseUnit",
+          "inr"
+        ]
+      },
+      {
+        "eval": "const p = document.createElement('pre'); p.id = 'v1'; p.textContent = document.querySelector('#rise').value; document.body.append(p);"
+      },
+      {
+        "select": [
+          "#riseUnit",
+          "pct"
+        ]
+      },
+      {
+        "eval": "const p = document.createElement('pre'); p.id = 'v2'; p.textContent = document.querySelector('#rise').value; document.body.append(p);"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#v1",
+        "text": "15000"
+      },
+      {
+        "sel": "#v2",
+        "text": "1.5"
+      },
+      {
+        "sel": "#tNow",
+        "text": "₹65,000"
+      },
+      {
+        "sel": "#headline",
+        "text": "Buy in December"
+      }
+    ]
+  },
+  {
+    "name": "A rupee rise typed in by hand",
+    "steps": [
+      {
+        "select": [
+          "#brand",
+          "Another brand"
+        ]
+      },
+      {
+        "select": [
+          "#riseUnit",
+          "inr"
+        ]
+      },
+      {
+        "fill": [
+          "#rise",
+          "25000"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#tNow",
+        "text": "₹75,000"
+      },
+      {
+        "sel": "#tNet",
+        "text": "₹45,500"
+      },
+      {
+        "sel": "#offerTitle",
+        "text": "December offers, as the outlets report them"
+      },
+      {
+        "sel": "#offerList li",
+        "count": 76
+      },
+      {
+        "sel": "#offerAllBox",
+        "visible": false
+      }
     ]
   },
   {
     "name": "Kept till it's scrapped: the build year stops mattering",
     "viewport": "phone",
-    "steps": [{"select": ["#brand", "Tata"]}, {"fill": ["#disc", "20000"]}, {"check": "#keep-end"}],
+    "steps": [
+      {
+        "select": [
+          "#brand",
+          "Tata"
+        ]
+      },
+      {
+        "fill": [
+          "#disc",
+          "20000"
+        ]
+      },
+      {
+        "check": "#keep-end"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Buy in December"},
-      {"sel": "#tHit", "text": "None"},
-      {"sel": "#why", "contains": "the build year hardly matters"},
-      {"sel": "#cmpTable", "contains": "the price you pay is the difference: ₹20,000"}
+      {
+        "sel": "#headline",
+        "text": "Buy in December"
+      },
+      {
+        "sel": "#tHit",
+        "text": "None"
+      },
+      {
+        "sel": "#why",
+        "contains": "the build year hardly matters"
+      },
+      {
+        "sel": "#cmpTable",
+        "contains": "the price you pay is the difference: ₹55,000"
+      }
+    ]
+  },
+  {
+    "name": "Honda: offers from three outlets, including no offer",
+    "steps": [
+      {
+        "select": [
+          "#brand",
+          "Honda"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#offerList li",
+        "count": 3
+      },
+      {
+        "sel": "#offerList",
+        "contains": "CarWale up to ₹1.86 lakh, cash part not given"
+      },
+      {
+        "sel": "#offerList",
+        "contains": "Autocar India no offer this month"
+      },
+      {
+        "sel": "#brandNote",
+        "contains": "No January rise announced"
+      }
+    ]
+  },
+  {
+    "name": "Volvo: no offers reported",
+    "steps": [
+      {
+        "select": [
+          "#brand",
+          "Volvo"
+        ]
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#offerNone",
+        "visible": true
+      },
+      {
+        "sel": "#offerNone",
+        "contains": "no model-wise December offers for Volvo up to 18 Dec 2026"
+      },
+      {
+        "sel": "#offerList li",
+        "count": 0
+      },
+      {
+        "sel": "#offerAllSum",
+        "text": "Offers on other brands (76)"
+      }
+    ]
+  },
+  {
+    "name": "Inputs saved before rupee rises take the brand's current rise",
+    "init": "localStorage.setItem('year-end-deals:inputs', JSON.stringify({price: 1000000, disc: 20000, brand: 'Tata', rise: 0, jdisc: 0, keep: '3', built: 2026, gap: 5}));",
+    "expect": [
+      {
+        "sel": "#brandNote",
+        "contains": "Up to ₹35,000"
+      },
+      {
+        "sel": "#tNow",
+        "text": "₹55,000"
+      },
+      {
+        "sel": "#headline",
+        "text": "Buy in December"
+      }
+    ]
+  },
+  {
+    "name": "An old brand choice that no longer exists",
+    "init": "localStorage.setItem('year-end-deals:inputs', JSON.stringify({price: 1000000, disc: 20000, brand: 'Skoda or Volkswagen', rise: 0, jdisc: 0, keep: '5', built: 2026, gap: 5}));",
+    "expect": [
+      {
+        "sel": "#brandNote",
+        "contains": "Check whether your brand has announced a January rise"
+      },
+      {
+        "sel": "#tNow",
+        "text": "₹20,000"
+      }
     ]
   },
   {
     "name": "2024-built stock: three model years behind",
     "viewport": "desktop",
-    "steps": [{"check": "#built-2024"}],
+    "steps": [
+      {
+        "check": "#built-2024"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Wait for January"},
-      {"sel": "#tHit", "text": "₹84,100"},
-      {"sel": "#tNet", "text": "₹19,100"},
-      {"sel": "#oldFlag", "contains": "3 model years behind a 2027 car"}
+      {
+        "sel": "#headline",
+        "text": "Wait for January"
+      },
+      {
+        "sel": "#tHit",
+        "text": "₹84,100"
+      },
+      {
+        "sel": "#tNet",
+        "text": "₹19,100"
+      },
+      {
+        "sel": "#oldFlag",
+        "contains": "3 model years behind a 2027 car"
+      }
     ]
   },
   {
     "name": "MG's 5% rise with no discount",
     "viewport": "phone",
-    "steps": [{"select": ["#brand", "MG"]}, {"fill": ["#disc", "0"]}],
+    "steps": [
+      {
+        "select": [
+          "#brand",
+          "MG"
+        ]
+      },
+      {
+        "fill": [
+          "#disc",
+          "0"
+        ]
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Buy in December"},
-      {"sel": "#tNow", "text": "₹50,000"},
-      {"sel": "#needLine", "contains": "Even with no discount, December would win"}
+      {
+        "sel": "#headline",
+        "text": "Buy in December"
+      },
+      {
+        "sel": "#tNow",
+        "text": "₹50,000"
+      },
+      {
+        "sel": "#needLine",
+        "contains": "Even with no discount, December would win"
+      }
     ]
   },
   {
     "name": "A ₹50,000 January offer tips it",
     "viewport": "pane",
-    "steps": [{"fill": ["#jdisc", "50000"]}],
+    "steps": [
+      {
+        "fill": [
+          "#jdisc",
+          "50000"
+        ]
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Wait for January"},
-      {"sel": "#tNow", "text": "₹15,000"},
-      {"sel": "#tNet", "text": "₹14,500"}
+      {
+        "sel": "#headline",
+        "text": "Wait for January"
+      },
+      {
+        "sel": "#tNow",
+        "text": "₹15,000"
+      },
+      {
+        "sel": "#tNet",
+        "text": "₹14,500"
+      }
     ]
   },
   {
     "name": "Smaller resale gap of 3%",
     "viewport": "phone",
-    "steps": [{"click": "#gapBox summary"}, {"check": "#gap-3"}],
+    "steps": [
+      {
+        "click": "#gapBox summary"
+      },
+      {
+        "check": "#gap-3"
+      }
+    ],
     "expect": [
-      {"sel": "#tHit", "text": "₹17,700"},
-      {"sel": "#tNet", "text": "₹47,300"},
-      {"sel": "#needLine", "text": "December pays off with a discount of ₹2,700 or more."}
+      {
+        "sel": "#tHit",
+        "text": "₹17,700"
+      },
+      {
+        "sel": "#tNet",
+        "text": "₹47,300"
+      },
+      {
+        "sel": "#needLine",
+        "text": "December pays off with a discount of ₹2,700 or more."
+      }
     ]
   },
   {
     "name": "No price yet",
     "viewport": "phone",
-    "steps": [{"fill": ["#price", "0"]}],
+    "steps": [
+      {
+        "fill": [
+          "#price",
+          "0"
+        ]
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "text": "Enter the price"},
-      {"sel": "#cmpBox", "visible": false}
+      {
+        "sel": "#headline",
+        "text": "Enter the price"
+      },
+      {
+        "sel": "#cmpBox",
+        "visible": false
+      }
     ]
   },
   {
     "name": "Kit: Copy summary holds the answer and the tool's link",
     "viewport": "phone",
     "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
-    "steps": [{"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
+    "steps": [
+      {
+        "click": "#copyBtn"
+      },
+      {
+        "wait": 150
+      },
+      {
+        "eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"
+      }
+    ],
     "expect": [
-      {"sel": "#copied-out", "contains": "Buying now or in January, kept 5 years: buy in December."},
-      {"sel": "#copied-out", "contains": "Checked with Year-End Deals, a free tool: https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6"},
-      {"sel": "#copyBtn", "text": "Copied"}
+      {
+        "sel": "#copied-out",
+        "contains": "Buying now or in January, kept 5 years: buy in December."
+      },
+      {
+        "sel": "#copied-out",
+        "contains": "Checked with Year-End Deals, a free tool: https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6"
+      },
+      {
+        "sel": "#copyBtn",
+        "text": "Copied"
+      },
+      {
+        "sel": "#copied-out",
+        "contains": "a 1.5% January price rise"
+      }
+    ]
+  },
+  {
+    "name": "Kit: the summary gives a rupee rise in rupees",
+    "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
+    "steps": [
+      {
+        "select": [
+          "#brand",
+          "Hyundai"
+        ]
+      },
+      {
+        "click": "#copyBtn"
+      },
+      {
+        "wait": 150
+      },
+      {
+        "eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"
+      }
+    ],
+    "expect": [
+      {
+        "sel": "#copied-out",
+        "contains": "A ₹10 lakh Hyundai car, ₹50,000 off in December, a ₹30,000 January price rise, 2026-built stock."
+      }
     ]
   },
   {
     "name": "Kit: Back to the example appears after a change",
     "viewport": "phone",
-    "steps": [{"fill": ["#disc", "20000"]}],
+    "steps": [
+      {
+        "fill": [
+          "#disc",
+          "20000"
+        ]
+      }
+    ],
     "expect": [
-      {"sel": "#resetBtn", "visible": true},
-      {"sel": "#exampleNote", "visible": false}
+      {
+        "sel": "#resetBtn",
+        "visible": true
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": false
+      }
     ]
   },
   {
     "name": "Kit: Back to the example restores the example",
     "viewport": "phone",
-    "steps": [{"fill": ["#disc", "20000"]}, {"click": "#resetBtn"}],
+    "steps": [
+      {
+        "fill": [
+          "#disc",
+          "20000"
+        ]
+      },
+      {
+        "click": "#resetBtn"
+      }
+    ],
     "expect": [
-      {"sel": "#headline", "contains": "Buy in December"},
-      {"sel": "#resetBtn", "visible": false},
-      {"sel": "#exampleNote", "visible": true}
+      {
+        "sel": "#headline",
+        "contains": "Buy in December"
+      },
+      {
+        "sel": "#resetBtn",
+        "visible": false
+      },
+      {
+        "sel": "#exampleNote",
+        "visible": true
+      }
     ]
   },
   {
@@ -136,8 +660,14 @@
     "viewport": "pane",
     "steps": [],
     "expect": [
-      {"sel": "#more-tools .kit-grid a", "count": 9},
-      {"sel": "#more-tools a[href=\"https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6\"]", "count": 0}
+      {
+        "sel": "#more-tools .kit-grid a",
+        "count": 9
+      },
+      {
+        "sel": "#more-tools a[href=\"https://claude.ai/artifact/4WcUsXQzqnSo2PR163SUT6\"]",
+        "count": 0
+      }
     ]
   }
 ]

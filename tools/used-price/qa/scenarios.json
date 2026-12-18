@@ -1,127 +1,183 @@
 [
   {
-    "name": "Example: 2021 Creta SX (O) diesel automatic asking ₹16.5 lakh in Mumbai",
+    "name": "Example: 2021 Creta SX (O) diesel automatic asking ₹15.25 lakh in Mumbai",
     "viewport": "phone",
-    "steps": [],
+    "steps": [{"wait": 300}],
     "expect": [
-      {"sel": "#headline", "text": "₹2.10 lakh above the typical price"},
+      {"sel": "#headline", "text": "₹1.59 lakh above the typical price"},
       {"sel": "#verdict .tag", "contains": "Above the usual range"},
-      {"sel": "#why", "contains": "listed for about ₹14.40 lakh; the middle half ask ₹13.55 lakh to ₹15.31 lakh"},
-      {"sel": "#tTyp", "text": "₹14.40 lakh"},
-      {"sel": "#tRel", "text": "+15%"},
-      {"sel": "#askLine", "contains": "Offer about ₹13.55 lakh"},
+      {"sel": "#carLine", "text": "2021 Hyundai Creta SX (O), diesel automatic, 45,000 km, 1st owner, sold by a dealer, in Mumbai"},
+      {"sel": "#why", "contains": "listed for about ₹13.66 lakh; the middle half ask ₹12.99 lakh to ₹14.36 lakh"},
+      {"sel": "#tTyp", "text": "₹13.66 lakh"},
+      {"sel": "#tRel", "text": "+12%"},
+      {"sel": "#askLine", "contains": "Offer about ₹12.99 lakh"},
       {"sel": "#simTable tbody tr", "count": 8},
-      {"sel": "#moveTable", "contains": "Delhi against Mumbai"},
-      {"sel": "#srcList li", "count": 3},
-      {"sel": "#exampleNote", "visible": true}
+      {"sel": "#moveTable", "contains": "Mumbai against the all-India average"},
+      {"sel": "#srcList li", "count": 2},
+      {"sel": "#exampleNote", "visible": true},
+      {"sel": "#resetBtn", "visible": false}
     ]
   },
   {
     "name": "A fair asking price",
     "viewport": "pane",
-    "steps": [{"fill": ["#ask", "1400000"]}],
+    "steps": [{"wait": 300}, {"fill": ["#ask", "1400000"]}],
     "expect": [
       {"sel": "#headline", "text": "A fair asking price"},
       {"sel": "#verdict .tag", "contains": "In the usual range"},
-      {"sel": "#tRel", "text": "−3%"},
-      {"sel": "#askLine", "contains": "Open at about ₹13.55 lakh"}
+      {"sel": "#tRel", "text": "+3%"},
+      {"sel": "#askLine", "contains": "Open at about ₹12.99 lakh"}
     ]
   },
   {
     "name": "Too cheap: check why",
     "viewport": "desktop",
-    "steps": [{"fill": ["#ask", "1100000"]}],
+    "steps": [{"wait": 300}, {"fill": ["#ask", "1100000"]}],
     "expect": [
-      {"sel": "#headline", "text": "₹3.40 lakh below the typical price"},
+      {"sel": "#headline", "text": "₹2.66 lakh below the typical price"},
       {"sel": "#verdict .tag", "contains": "Below the usual range"},
+      {"sel": "#tRel", "text": "−19%"},
       {"sel": "#askLine", "contains": "Have it inspected"}
     ]
   },
   {
     "name": "No asking price yet",
     "viewport": "phone",
-    "steps": [{"fill": ["#ask", ""]}],
+    "steps": [{"wait": 300}, {"fill": ["#ask", ""]}],
     "expect": [
-      {"sel": "#headline", "text": "Typical asking price ₹14.40 lakh"},
+      {"sel": "#headline", "text": "Typical asking price ₹13.66 lakh"},
       {"sel": "#tRel", "text": "–"},
       {"sel": "#askLine", "text": "Enter the asking price to see where it sits."}
     ]
   },
   {
-    "name": "Switching car resets fuel, gearbox and price",
+    "name": "Switching make loads its models and resets the car",
     "viewport": "pane",
-    "steps": [{"select": ["#car", "swift"]}],
+    "steps": [{"wait": 300}, {"select": ["#make", "Maruti Suzuki"]}, {"wait": 400}],
     "expect": [
-      {"sel": "#carLine", "contains": "Maruti Suzuki Swift, petrol manual"},
-      {"sel": "#headline", "contains": "Typical asking price"},
-      {"sel": "#trim option", "count": 5},
-      {"sel": "#simTable tbody tr", "count": 8}
+      {"sel": "#model", "contains": "Swift"},
+      {"sel": "#carLine", "text": "2021 Maruti Suzuki Swift, petrol manual, 60,000 km, 1st owner, sold by a dealer, in Mumbai"},
+      {"sel": "#headline", "text": "Typical asking price ₹5.28 lakh"},
+      {"sel": "#ver option", "count": 9},
+      {"sel": "#fuelSeg input", "count": 3},
+      {"sel": "#simTable tbody tr", "count": 8},
+      {"sel": "#resetBtn", "visible": true}
     ]
   },
   {
     "name": "Delhi prices sit lower",
     "viewport": "desktop",
-    "steps": [{"select": ["#city", "Delhi"]}, {"fill": ["#ask", ""]}],
+    "steps": [{"wait": 300}, {"select": ["#city", "Delhi"]}, {"fill": ["#ask", ""]}],
     "expect": [
       {"sel": "#carLine", "contains": "in Delhi"},
-      {"sel": "#headline", "contains": "Typical asking price ₹12."}
+      {"sel": "#headline", "text": "Typical asking price ₹12.06 lakh"},
+      {"sel": "#moveTable", "contains": "Delhi against the all-India average, for a diesel car this old −12%"}
     ]
   },
   {
-    "name": "Another city uses the six-city average",
+    "name": "Another city uses the all-India average, wider",
     "viewport": "phone",
-    "steps": [{"select": ["#city", "Other"]}],
+    "steps": [{"wait": 300}, {"select": ["#city", ""]}],
     "expect": [
-      {"sel": "#answer", "contains": "for other cities this uses their average"},
+      {"sel": "#answer", "contains": "Cities with fewer than 50 listings use the all-India average, so the range is wider."},
       {"sel": "#carLine", "notContains": " in "}
     ]
   },
   {
-    "name": "Third owner with high km",
-    "viewport": "pane",
-    "steps": [{"check": "#own-3"}, {"fill": ["#km", "120000"]}],
-    "expect": [
-      {"sel": "#carLine", "contains": "1,20,000 km, 3rd owner or more"},
-      {"sel": "#verdict .tag", "contains": "Above the usual range"}
-    ]
-  },
-  {
-    "name": "Not sure of the trim",
+    "name": "Third owner, high km, sold by the owner",
     "viewport": "desktop",
-    "steps": [{"select": ["#trim", ""]}],
+    "steps": [{"wait": 300}, {"check": "#own-3"}, {"fill": ["#km", "150000"]}, {"check": "#sel-owner"}],
     "expect": [
-      {"sel": "#carLine", "contains": "2021 Hyundai Creta, diesel automatic"},
-      {"sel": "#tTyp", "contains": "lakh"}
+      {"sel": "#carLine", "contains": "1,50,000 km, 3rd owner or more, sold by the owner"},
+      {"sel": "#tTyp", "text": "₹10.61 lakh"},
+      {"sel": "#tRange", "text": "₹9.63–11.68"},
+      {"sel": "#tRel", "text": "+44%"}
     ]
   },
   {
-    "name": "Kit: Copy summary holds the answer and the tool's link",
+    "name": "A version brings its fuel and gearbox",
+    "viewport": "pane",
+    "steps": [{"wait": 300}, {"select": ["#ver", "E|2020–2023"]}],
+    "expect": [
+      {"sel": "#carLine", "contains": "2021 Hyundai Creta E, diesel manual"},
+      {"sel": "#tTyp", "text": "₹10.21 lakh"},
+      {"sel": "#moveTable", "contains": "E against the average 2021 version"}
+    ]
+  },
+  {
+    "name": "Changing the year keeps the version when that year had it",
+    "viewport": "phone",
+    "steps": [{"wait": 300}, {"select": ["#year", "2022"]}],
+    "expect": [
+      {"sel": "#carLine", "contains": "2022 Hyundai Creta SX (O), diesel automatic"},
+      {"sel": "#headline", "text": "₹83,000 above the typical price"},
+      {"sel": "#tTyp", "text": "₹14.42 lakh"}
+    ]
+  },
+  {
+    "name": "A car over ₹1 crore reads in crore",
+    "viewport": "desktop",
+    "steps": [{"wait": 300}, {"select": ["#make", "Mercedes-Benz"]}, {"wait": 400}, {"select": ["#model", "g-class"]}],
+    "expect": [
+      {"sel": "#headline", "text": "Typical asking price ₹2.51 crore"},
+      {"sel": "#tRange", "text": "₹2.28–2.76"},
+      {"sel": "#simTable thead", "contains": "Asking, ₹ crore"}
+    ]
+  },
+  {
+    "name": "Too few listings: shows the listings, no price",
+    "viewport": "pane",
+    "steps": [{"wait": 300}, {"select": ["#make", "Ferrari"]}, {"wait": 400}],
+    "expect": [
+      {"sel": "#headline", "text": "Too few listings to price this car"},
+      {"sel": "#why", "contains": "One more listing is left out"},
+      {"sel": "#simTable tbody tr", "count": 3},
+      {"sel": "#detailBox", "visible": false},
+      {"sel": "#moveBox", "visible": false}
+    ]
+  },
+  {
+    "name": "A make whose prices fail to load offers a retry",
+    "viewport": "phone",
+    "init": "const of = window.fetch.bind(window); window.fetch = (u, ...a) => String(u).includes('kia') ? Promise.reject(new Error('offline')) : of(u, ...a);",
+    "steps": [{"wait": 300}, {"select": ["#make", "Kia"]}, {"wait": 400}],
+    "expect": [
+      {"sel": "#headline", "text": "Kia prices didn't load"},
+      {"sel": "#retry", "visible": true},
+      {"sel": "#detailBox", "visible": false},
+      {"sel": "#copyBtn", "visible": false}
+    ]
+  },
+  {
+    "name": "Inputs saved by the earlier version carry over",
+    "viewport": "desktop",
+    "init": "localStorage.setItem('used-price:inputs', JSON.stringify({car: 'i20', year: 2017, trim: 'Asta', fuel: 'Diesel', auto: false, km: 70000, own: 2, city: 'Bengaluru', ask: 600000}));",
+    "steps": [{"wait": 300}],
+    "expect": [
+      {"sel": "#carLine", "text": "2017 Hyundai Elite i20, diesel manual, 70,000 km, 2nd owner, sold by a dealer, in Bengaluru"},
+      {"sel": "#headline", "text": "A fair asking price"},
+      {"sel": "#tTyp", "text": "₹5.88 lakh"}
+    ]
+  },
+  {
+    "name": "Back to the example",
+    "viewport": "pane",
+    "steps": [{"wait": 300}, {"select": ["#make", "Tata"]}, {"wait": 400}, {"click": "#resetBtn"}, {"wait": 200}],
+    "expect": [
+      {"sel": "#headline", "text": "₹1.59 lakh above the typical price"},
+      {"sel": "#exampleNote", "visible": true}
+    ]
+  },
+  {
+    "name": "Copy summary",
     "viewport": "phone",
     "init": "Object.defineProperty(navigator, 'clipboard', {configurable: true, value: {writeText: async t => { window.__copied = t; }}});",
-    "steps": [{"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
+    "steps": [{"wait": 300}, {"click": "#copyBtn"}, {"wait": 150}, {"eval": "const p = document.createElement('pre'); p.id = 'copied-out'; p.textContent = window.__copied || ''; document.body.append(p);"}],
     "expect": [
-      {"sel": "#copied-out", "contains": "2021 Hyundai Creta SX (O), diesel automatic, 45,000 km, 1st owner, in Mumbai, asking ₹16.50 lakh."},
+      {"sel": "#copied-out", "contains": "2021 Hyundai Creta SX (O), diesel automatic, 45,000 km, 1st owner, sold by a dealer, in Mumbai, asking ₹15.25 lakh."},
+      {"sel": "#copied-out", "contains": "₹1.59 lakh above the typical price."},
       {"sel": "#copied-out", "contains": "Checked with Used Price, a free tool: https://claude.ai/artifact/Qnm5oJ1uJmjKMJw8CYiMzr"},
       {"sel": "#copyBtn", "text": "Copied"}
-    ]
-  },
-  {
-    "name": "Kit: Back to the example appears after a change",
-    "viewport": "phone",
-    "steps": [{"fill": ["#ask", "1400000"]}],
-    "expect": [
-      {"sel": "#resetBtn", "visible": true},
-      {"sel": "#exampleNote", "visible": false}
-    ]
-  },
-  {
-    "name": "Kit: Back to the example restores the example",
-    "viewport": "phone",
-    "steps": [{"fill": ["#ask", "1400000"]}, {"click": "#resetBtn"}],
-    "expect": [
-      {"sel": "#headline", "contains": "₹2.10 lakh above the typical price"},
-      {"sel": "#resetBtn", "visible": false},
-      {"sel": "#exampleNote", "visible": true}
     ]
   },
   {

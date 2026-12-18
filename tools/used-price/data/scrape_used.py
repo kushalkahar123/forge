@@ -1,158 +1,199 @@
-"""Fetch used-car listings from CarWale (3 pages per model and city) and CarDekho (first page),
-plus CarWale's own valuation for a sample of CarWale listings.
+"""Fetch used-car listings for Used Price.
 
-Usage: python3 scrape_used.py <outdir>
-Writes <outdir>/cw.json, <outdir>/cd.json, <outdir>/val.json. Needs node (for CarDekho's state).
+CarWale: every listing in India, make by make, through the JSON API its listing pages use for "load more"
+(/api/stocks/?car=<makeId>&pn=<page>); each listing carries CarWale's own valuation of that car.
+CarDekho: a second source, sampled: the first page (about 20 listings) for each model with 10 or more listings
+in each of 12 big cities, read from the page's embedded state.
+
+Usage: python3 -I scrape_used.py <outdir>
+Writes <outdir>/cw.json, <outdir>/cd.json and <outdir>/log.json. Pages are cached in <outdir>/cache, so a rerun
+only fetches what is missing.
 """
-import json, os, re, subprocess, sys, time, random, urllib.request
+import hashlib, json, os, random, re, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-OUT = sys.argv[1]
-os.makedirs(OUT, exist_ok=True)
 UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36'
-HERE = os.path.dirname(os.path.abspath(__file__))
-
-# key: (CarWale slug, CarDekho slug)
-MODELS = {
-    'swift': ('maruti-suzuki-swift', 'maruti-swift'),
-    'baleno': ('maruti-suzuki-baleno', 'maruti-baleno'),
-    'dzire': ('maruti-suzuki-dzire', 'maruti-dzire'),
-    'wagon-r': ('maruti-suzuki-wagon-r', 'maruti-wagon-r'),
-    'brezza': ('maruti-suzuki-vitara-brezza', 'maruti-vitara-brezza'),
-    'ertiga': ('maruti-suzuki-ertiga', 'maruti-ertiga'),
-    'i20': ('hyundai-i20', 'hyundai-i20'),
-    'creta': ('hyundai-creta', 'hyundai-creta'),
-    'venue': ('hyundai-venue', 'hyundai-venue'),
-    'city': ('honda-city', 'honda-city'),
-    'nexon': ('tata-nexon', 'tata-nexon'),
-    'seltos': ('kia-seltos', 'kia-seltos'),
-    'innova-crysta': ('toyota-innova-crysta', 'toyota-innova-crysta'),
-    'xuv700': ('mahindra-xuv700', 'mahindra-xuv700'),
-    'fortuner': ('toyota-fortuner', 'toyota-fortuner'),
-}
-# key: (CarWale city, CarDekho city)
-CITIES = {'Mumbai': ('mumbai', 'mumbai'), 'Delhi': ('delhi', 'new-delhi'), 'Bengaluru': ('bangalore', 'bangalore'),
-          'Hyderabad': ('hyderabad', 'hyderabad'), 'Pune': ('pune', 'pune'), 'Chennai': ('chennai', 'chennai')}
-PAGES = 3
+CW = 'https://www.carwale.com'
+CD = 'https://www.cardekho.com'
+MAX_PAGES = 1400  # the API returns nothing past about 1,450 pages of 24
+CD_CITIES = ['new-delhi', 'mumbai', 'bangalore', 'hyderabad', 'pune', 'chennai', 'ahmedabad', 'kolkata', 'jaipur',
+             'chandigarh', 'lucknow', 'kochi']
+KEEP_CW = ['profileId', 'carName', 'makeName', 'makeId', 'rootName', 'rootId', 'modelName', 'modelId', 'trimName',
+           'trimMasterId', 'makeYear', 'priceNumeric', 'kmNumeric', 'fuel', 'transmission', 'ownersId', 'cityId',
+           'cityName', 'sellerType', 'isNearbyCityListing', 'isSimilarStockListing', 'valuationPrice', 'url']
+KEEP_CD = ['usedCarId', 'price', 'myear', 'model', 'modelName', 'variantName', 'km', 'ft', 'tt', 'owner', 'oem', 'city',
+           'cityId', 'utype', 'vlink']
 
 
-def get(url, accept='text/html'):
-    for attempt in range(3):
+def get(url, cache_dir, accept='text/html'):
+    """GET with retries; bodies are cached by URL so reruns are cheap."""
+    f = os.path.join(cache_dir, hashlib.sha1(url.encode()).hexdigest())
+    if os.path.exists(f):
+        return 200, open(f, encoding='utf-8').read()
+    err = ''
+    for attempt in range(4):
         try:
             req = urllib.request.Request(url, headers={'User-Agent': UA, 'Accept': accept, 'Accept-Language': 'en-IN,en;q=0.9'})
-            with urllib.request.urlopen(req, timeout=45) as r:
-                return r.status, r.read().decode('utf-8', 'replace'), r.geturl()
+            with urllib.request.urlopen(req, timeout=60) as r:
+                body = r.read().decode('utf-8', 'replace')
+            open(f, 'w', encoding='utf-8').write(body)
+            time.sleep(random.uniform(0.15, 0.4))
+            return 200, body
         except Exception as e:
-            err = e
-            time.sleep(1.5 * (attempt + 1))
-    return 0, str(err), url
+            err = str(e)
+            time.sleep(2 * (attempt + 1))
+    return 0, err
 
 
-def cw_stocks(html):
-    """CarWale embeds listings in the Next.js stream: self.__next_f.push([1,"..."])."""
+def next_text(html):
+    """CarWale's pages stream their data as self.__next_f.push([1,"..."]) chunks."""
     parts = []
     for m in re.finditer(r'self\.__next_f\.push\(\[1,("(?:[^"\\]|\\.)*")\]\)', html):
         try:
             parts.append(json.loads(m.group(1)))
-        except Exception:
+        except ValueError:
             pass
-    s = ''.join(parts)
-    out = []
-    dec = json.JSONDecoder()
-    for m in re.finditer(r'"stocks":\[', s):
+    return ''.join(parts)
+
+
+def js_string(src, i):
+    """Decode a single-quoted JavaScript string literal whose body starts at src[i] (no eval)."""
+    out, j = [], i
+    simple = {'n': '\n', 'r': '\r', 't': '\t', 'b': '\b', 'f': '\f', 'v': '\v', '0': '\0'}
+    while j < len(src):
+        ch = src[j]
+        if ch == "'":
+            break
+        if ch != '\\':
+            out.append(ch); j += 1; continue
+        nx = src[j + 1]
+        if nx in simple:
+            out.append(simple[nx]); j += 2
+        elif nx == 'x':
+            out.append(chr(int(src[j + 2:j + 4], 16))); j += 4
+        elif nx == 'u' and src[j + 2] == '{':
+            e = src.index('}', j); out.append(chr(int(src[j + 3:e], 16))); j = e + 1
+        elif nx == 'u':
+            out.append(chr(int(src[j + 2:j + 6], 16))); j += 6
+        elif nx in '\r\n':
+            j += 2
+        else:
+            out.append(nx); j += 2
+    return ''.join(out).encode('utf-16', 'surrogatepass').decode('utf-16', 'replace')
+
+
+def cd_state(html):
+    mark = "window.__INITIAL_STATE__ = JSON.parse('"
+    k = html.find(mark)
+    if k < 0:
+        return None
+    try:
+        return json.loads(js_string(html, k + len(mark)))
+    except ValueError:
+        return None
+
+
+def cw_makes(cache):
+    """Every make on CarWale's used-car home page, with its id from its own page."""
+    _, html = get(CW + '/used/', cache)
+    masks = []
+    for m in re.finditer(r'\{"makeName":"([^"]+)","makeMaskingName":"([a-z0-9-]+)"', next_text(html)):
+        if m.group(2) not in [x[1] for x in masks]:
+            masks.append((m.group(1), m.group(2)))
+    makes = []
+    for name, mask in masks:
+        _, page = get(f'{CW}/used/{mask}/', cache)
+        t = next_text(page)
+        ids = re.findall(r'primaryMakeId=(\d+)', t)
+        total = re.search(r'"totalCount":(\d+)', t)
+        if ids:
+            makes.append({'name': name, 'mask': mask, 'id': int(max(set(ids), key=ids.count)), 'total': int(total.group(1)) if total else None})
+    return makes
+
+
+def cw_make_listings(make, cache):
+    rows, seen, url, pages = [], set(), f'{CW}/api/stocks/?pn=1&car={make["id"]}&ps=24&sc=-1&so=-1&shouldfetchnearbycars=False', 0
+    total = None
+    while url and pages < MAX_PAGES:
+        code, body = get(url, cache, 'application/json')
+        pages += 1
         try:
-            arr, _ = dec.raw_decode(s[m.end() - 1:])
-            out.extend(a for a in arr if isinstance(a, dict) and 'profileId' in a)
-        except Exception:
-            pass
-    seen, uniq = set(), []
-    for a in out:
-        if a['profileId'] not in seen:
-            seen.add(a['profileId']); uniq.append(a)
-    return uniq
+            d = json.loads(body) if code == 200 else {}
+        except ValueError:
+            d = {}
+        st = d.get('stocks') or []
+        if total is None:
+            total = d.get('totalCount')
+        if not st:
+            break
+        for a in st:
+            if a.get('profileId') in seen:
+                continue
+            seen.add(a.get('profileId'))
+            rows.append({k: a.get(k) for k in KEEP_CW})
+        nxt = d.get('nextPageUrl')
+        url = CW + nxt if nxt else None
+        if total and len(seen) >= total:
+            break
+    return make, rows, pages, total
 
 
-KEEP_CW = ['profileId', 'carName', 'makeName', 'rootName', 'modelName', 'versionName', 'versionId', 'trimName', 'makeYear',
-           'priceNumeric', 'kmNumeric', 'fuel', 'transmission', 'ownersId', 'cityId', 'cityName', 'sellerType', 'isNearbyCityListing',
-           'isSimilarStockListing', 'valuationUrl']
+def cd_city_models(city, cache):
+    _, html = get(f'{CD}/used-cars+in+{city}', cache)
+    st = cd_state(html) or {}
+    out = []
+    brand = ((st.get('filters') or {}).get('brand') or {}).get('data') or {}
+    for grp in ('popular', 'luxury', 'others'):
+        for br in brand.get(grp) or []:
+            for ch in br.get('childs') or []:
+                out.append((ch.get('v'), ch.get('l'), ch.get('c') or 0))
+    return city, out, st.get('totalCount')
 
 
-def fetch_cw(task):
-    key, city, page = task
-    slug = MODELS[key][0]
-    url = f'https://www.carwale.com/used/{CITIES[city][0]}/{slug}/' + (f'page-{page}/' if page > 1 else '')
-    code, html, final = get(url)
+def cd_page(task, cache):
+    slug, city = task
+    url = f'{CD}/used-{slug}+cars+in+{city}'
+    _, html = get(url, cache)
+    st = cd_state(html) or {}
     rows = []
-    if code == 200:
-        for a in cw_stocks(html):
-            r = {k: a.get(k) for k in KEEP_CW}
-            r['key'] = key; r['city'] = city; r['page'] = page
-            rows.append(r)
-    time.sleep(random.uniform(0.3, 0.8))
-    return key, city, page, code, final, rows
-
-
-def fetch_cd(task):
-    key, city = task
-    url = f'https://www.cardekho.com/used-{MODELS[key][1]}+cars+in+{CITIES[city][1]}'
-    code, html, final = get(url)
-    rows = []
-    if code == 200:
-        tmp = os.path.join(OUT, f'cd_{key}_{city}.html')
-        open(tmp, 'w', encoding='utf-8').write(html)
-        js = tmp[:-5] + '.json'
-        p = subprocess.run(['node', os.path.join(HERE, 'cd_state.cjs'), tmp, js], capture_output=True, text=True)
-        if p.returncode == 0:
-            st = json.load(open(js))
-            for c in st.get('cars') or []:
-                rows.append({'usedCarId': c.get('usedCarId'), 'price': c.get('price'), 'myear': c.get('myear'), 'model': c.get('model'),
-                             'modelName': c.get('modelName'), 'variantName': c.get('variantName'), 'km': c.get('km'), 'ft': c.get('ft'),
-                             'tt': c.get('tt'), 'owner': c.get('owner'), 'oem': c.get('oem'), 'city': c.get('city'), 'utype': c.get('utype'),
-                             'aiPriceBadge': c.get('aiPriceBadge'), 'key': key, 'qcity': city, 'total': st.get('totalCount')})
-            os.remove(js)
-        os.remove(tmp)
-    time.sleep(random.uniform(0.3, 0.8))
-    return key, city, code, final, rows
+    for c in st.get('cars') or []:
+        r = {k: c.get(k) for k in KEEP_CD}
+        r['qslug'] = slug; r['qcity'] = city
+        rows.append(r)
+    return slug, city, url, rows, st.get('totalCount')
 
 
 def main():
-    cw_tasks = [(k, c, p) for k in MODELS for c in CITIES for p in range(1, PAGES + 1)]
-    cd_tasks = [(k, c) for k in MODELS for c in CITIES]
-    cw, cd, log = [], [], []
-    with ThreadPoolExecutor(4) as ex:
-        for key, city, page, code, final, rows in ex.map(fetch_cw, cw_tasks):
-            cw.extend(rows); log.append(['cw', key, city, page, code, final, len(rows)])
-        for key, city, code, final, rows in ex.map(fetch_cd, cd_tasks):
-            cd.extend(rows); log.append(['cd', key, city, 1, code, final, len(rows)])
-    # de-duplicate CarWale (nearby-city and similar-stock fillers can repeat)
-    seen, cw_u = set(), []
-    for r in cw:
-        if r['profileId'] in seen:
-            continue
-        seen.add(r['profileId']); cw_u.append(r)
-    json.dump(cw_u, open(os.path.join(OUT, 'cw.json'), 'w'))
-    json.dump(cd, open(os.path.join(OUT, 'cd.json'), 'w'))
-    json.dump(log, open(os.path.join(OUT, 'log.json'), 'w'))
-    print('cw', len(cw), 'unique', len(cw_u), 'cd', len(cd))
-    # CarWale's own valuation for a sample of its listings (same model, real city listings only)
-    rnd = random.Random(15)
-    sample = []
-    for k in MODELS:
-        pool = [r for r in cw_u if r['key'] == k and r.get('valuationUrl') and not r.get('isNearbyCityListing') and not r.get('isSimilarStockListing')]
-        sample += rnd.sample(pool, min(14, len(pool)))
+    out = sys.argv[1]
+    cache = os.path.join(out, 'cache')
+    os.makedirs(cache, exist_ok=True)
+    log = {'date': time.strftime('%Y-%m-%d'), 'cw': [], 'cd': []}
 
-    def val(r):
-        code, body, _ = get('https://www.carwale.com' + r['valuationUrl'], accept='application/json')
-        time.sleep(random.uniform(0.2, 0.5))
-        try:
-            v = json.loads(body).get('valuation') or {}
-        except Exception:
-            v = {}
-        return {'profileId': r['profileId'], 'key': r['key'], 'ask': r['priceNumeric'], 'fair': v.get('fairPrice'), 'good': v.get('goodPrice'), 'code': code}
-    with ThreadPoolExecutor(3) as ex:
-        vals = list(ex.map(val, sample))
-    json.dump(vals, open(os.path.join(OUT, 'val.json'), 'w'))
-    print('valuations', len(vals), sum(1 for v in vals if v['fair']))
+    makes = cw_makes(cache)
+    print('makes', len(makes), sum(m['total'] or 0 for m in makes))
+    cw = []
+    with ThreadPoolExecutor(4) as ex:
+        for make, rows, pages, total in ex.map(lambda m: cw_make_listings(m, cache), sorted(makes, key=lambda m: -(m['total'] or 0))):
+            cw.extend(rows)
+            log['cw'].append({'make': make['name'], 'id': make['id'], 'total': total, 'pages': pages, 'got': len(rows)})
+            print('cw', make['name'], total, len(rows), pages, flush=True)
+    json.dump(cw, open(os.path.join(out, 'cw.json'), 'w'))
+
+    with ThreadPoolExecutor(4) as ex:
+        cities = list(ex.map(lambda c: cd_city_models(c, cache), CD_CITIES))
+    tasks = []
+    for city, models, total in cities:
+        log['cd'].append({'city': city, 'total': total, 'models': len(models)})
+        tasks += [(slug, city) for slug, _, n in sorted(models, key=lambda x: -x[2]) if slug and n >= 10]
+    print('cd pages', len(tasks), flush=True)
+    cd = []
+    with ThreadPoolExecutor(4) as ex:
+        for slug, city, url, rows, total in ex.map(lambda t: cd_page(t, cache), tasks):
+            cd.extend(rows)
+            log['cd'].append({'slug': slug, 'city': city, 'total': total, 'got': len(rows)})
+    json.dump(cd, open(os.path.join(out, 'cd.json'), 'w'))
+    json.dump(log, open(os.path.join(out, 'log.json'), 'w'), indent=0)
+    print('cw', len(cw), 'cd', len(cd))
 
 
 if __name__ == '__main__':

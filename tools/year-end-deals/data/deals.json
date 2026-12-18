@@ -1,72 +1,1350 @@
 {
  "meta": {
-  "as_of": "2026-12-15",
+  "as_of": "2026-12-18",
   "curve": {
-   "pts": [[0, 0], [1, 21], [3, 33], [5, 41]],
+   "pts": [
+    [
+     0,
+     0
+    ],
+    [
+     1,
+     21
+    ],
+    [
+     3,
+     33
+    ],
+    [
+     5,
+     41
+    ]
+   ],
    "max_lost": 90,
    "note": "Autocar India and Spinny's 2026 used-car study: cars lose 21% of their value in the first year, 33% by three years and 41% by five. Past five years the tool keeps losing 4% a year, the study's year-3-to-5 pace."
   },
   "gap": {
-   "options": [3, 5, 7],
+   "options": [
+    3,
+    5,
+    7
+   ],
    "default": 5,
    "note": "CarToq reports industry estimates that a December-registered car resells for 3 to 7% less than a comparable January one (2 to 4% for SUVs)."
   },
   "next_year": 2027,
   "sources": [
-   {"name": "Autocar India and Spinny, used-car study 2026", "url": "https://www.autocarindia.com/industry/autocar-india-and-spinny-reveal-used-car-study-2026-440057", "used_for": "value lost after 1, 3 and 5 years"},
-   {"name": "Axis Bank, how depreciation affects your car's value", "url": "https://www.axis.bank.in/blogs/car-loan/how-does-depreciation-of-your-car-value-impact-your-finances", "used_for": "cross-check: 15-20% lost after a year, 50-60% after five"},
-   {"name": "CarToq, December 2026 or January 2027: how much resale value you lose", "url": "https://www.cartoq.com/car-news/december-vs-january-car-purchase-resale-value/", "used_for": "the 3-7% resale gap for a December car"},
-   {"name": "Autocar India, Mahindra prices rise from January 2027", "url": "https://www.autocarindia.com/car-news/mahindra-cars-to-become-pricier-from-january-2027-441498", "used_for": "Mahindra: up to 3.5%, 1.5% on average"},
-   {"name": "CarWale, Kia prices rise from January 2027", "url": "https://www.carwale.com/news/kia-cars-to-get-expensive-from-january-2027/", "used_for": "Kia up to 2%; Mahindra's average; Tata and Hyundai rose on 1 December"},
-   {"name": "Business Today, Kia and Mahindra January rises", "url": "https://www.businesstoday.in/auto/story/planning-to-buy-a-kia-or-mahindra-suv-waiting-until-january-could-cost-you-more-571294-2026-12-04", "used_for": "second source for Kia"},
-   {"name": "Autocar India, MG prices rise up to 5%", "url": "https://www.autocarindia.com/car-news/mg-announces-up-to-5-percent-price-hike-from-january-2027-441559", "used_for": "MG up to 5%; which brands had announced January rises"},
-   {"name": "CarWale, JSW MG to raise prices up to 5%", "url": "https://www.carwale.com/news/jsw-mg-motor-to-raise-prices-by-up-to-5-per-cent/", "used_for": "second source for MG"},
-   {"name": "Business Today, Renault prices rise up to 3.5%", "url": "https://www.businesstoday.in/auto/story/want-to-buy-a-renault-car-prices-to-rise-by-up-to-3-5-from-january-2027-heres-what-customers-need-to-know-571852-2026-12-08", "used_for": "Renault: up to 3.5%, 1.5% on average"},
-   {"name": "Times Drive, Renault cars costlier by up to 3.5%", "url": "https://www.timesdrive.in/news/renault-cars-to-get-costlier-in-india-by-up-to-3-5-percent-from-january-2027-article-156646547", "used_for": "second source for Renault"},
-   {"name": "Autocar India, Citroen and Jeep prices rise from January 2027", "url": "https://www.autocarindia.com/car-news/citroen-jeep-cars-to-get-pricier-from-january-2027-441532", "used_for": "Citroen up to 3%, Jeep up to 2%"},
-   {"name": "Autocar Pro, Stellantis India raises Citroen and Jeep prices", "url": "https://www.autocarpro.in/news/stellantis-india-to-increase-citroen-prices-by-up-to-3-percent-jeep-by-2-percent-from-january-2027-136439", "used_for": "second source for Citroen and Jeep"},
-   {"name": "Maxabout, Nissan signals a 1-3% rise in January 2027", "url": "https://autos.maxabout.com/news/nissan-india-signals-possible-1-3-percent-price-rise-in-january-2027", "used_for": "Nissan 1-3%"},
-   {"name": "Spinny, Nissan price rise from January 2027", "url": "https://www.spinny.com/blog/nissan-price-hike-from-january-2027-model-wise-impact/", "used_for": "second source for Nissan"},
-   {"name": "Autocar India, Hyundai raises prices by up to Rs 8,000 in December", "url": "https://www.autocarindia.com/car-news/hyundai-to-hike-prices-by-up-to-rs-8000-in-december-441404", "used_for": "Hyundai's 1 December rise"},
-   {"name": "Spinny, Hyundai price rise from January 2027", "url": "https://www.spinny.com/blog/hyundai-price-hike-from-january-2027-model-wise-impact/", "used_for": "Hyundai plans a January rise, no figure given"},
-   {"name": "AutoPunditz, January 2027 price rises by carmaker (9 Dec)", "url": "https://www.autopunditz.com/post/january-2027-car-price-hikes-complete-manufacturer-wise-list", "used_for": "no January rise announced by Toyota, Honda or Skoda"},
-   {"name": "Autocar India, Tata December 2026 offers", "url": "https://www.autocarindia.com/car-news/tata-sierra-offers-in-december-2026-go-up-to-rs-17-lakh-441513", "used_for": "Tata offers and their consumer-offer part"},
-   {"name": "CarDekho, Tata December 2026 offers", "url": "https://www.cardekho.com/news/general/tata-cars-offers-in-december-2026-get-up-to-rs-335-lakh-in-benefits-on-this-model-37089.htm", "used_for": "Tata offers and their cash part"},
-   {"name": "Autocar India, Renault Duster December 2026 offers", "url": "https://www.autocarindia.com/car-news/renault-duster-discounts-go-up-to-rs-210-lakh-in-december-2026-441529", "used_for": "Duster offer and cash part"},
-   {"name": "CarDekho, Renault December 2026 offers", "url": "https://www.cardekho.com/news/general/renault-offers-and-discounts-for-december-2026-duster-gets-discounts-of-up-to-rs-17-lakh-37091.htm", "used_for": "Duster offer and cash part"},
-   {"name": "Autocar India, Hyundai December 2026 offers", "url": "https://www.autocarindia.com/car-news/hyundai-bayon-offers-go-up-to-rs-80000-in-december-2026-441492", "used_for": "Hyundai offers"},
-   {"name": "CarDekho, Hyundai offers in New Delhi (15 Dec)", "url": "https://www.cardekho.com/hyundai/car-deals-discount-offers-in-new-delhi.htm", "used_for": "Hyundai offers"}
+   {
+    "name": "Autocar India and Spinny, used-car study 2026",
+    "url": "https://www.autocarindia.com/industry/autocar-india-and-spinny-reveal-used-car-study-2026-440057",
+    "used_for": "value lost after 1, 3 and 5 years"
+   },
+   {
+    "name": "Axis Bank, how depreciation affects your car's value",
+    "url": "https://www.axis.bank.in/blogs/car-loan/how-does-depreciation-of-your-car-value-impact-your-finances",
+    "used_for": "cross-check: 15-20% lost after a year, 50-60% after five"
+   },
+   {
+    "name": "CarToq, December 2026 or January 2027: how much resale value you lose",
+    "url": "https://www.cartoq.com/car-news/december-vs-january-car-purchase-resale-value/",
+    "used_for": "the 3-7% resale gap for a December car"
+   },
+   {
+    "name": "Business Today, Maruti Suzuki to raise prices by up to Rs 30,000 (15 Dec)",
+    "url": "https://www.businesstoday.in/auto/story/maruti-suzuki-to-hike-prices-of-select-models-by-up-to-rs30000-from-january-573534-2026-12-15",
+    "used_for": "Maruti Suzuki: up to ₹30,000"
+   },
+   {
+    "name": "Autocar Pro, Maruti Suzuki to raise prices by up to Rs 30,000",
+    "url": "https://www.autocarpro.in/news/maruti-suzuki-to-hike-prices-by-up-to-rs-30000-from-january-2027-136588",
+    "used_for": "second source for Maruti Suzuki"
+   },
+   {
+    "name": "CarWale, Maruti's 22 November rise",
+    "url": "https://www.carwale.com/news/maruti-announces-yet-another-price-hike/",
+    "used_for": "Maruti Suzuki: 0.31% on average from 22 Nov"
+   },
+   {
+    "name": "Autocar India, Hyundai to raise prices by up to Rs 30,000 in January 2027",
+    "url": "https://www.autocarindia.com/car-news/hyundai-to-hike-prices-by-up-to-rs-30000-in-january-2027-441568",
+    "used_for": "Hyundai: up to ₹30,000"
+   },
+   {
+    "name": "CarWale, Hyundai announces a rise of up to Rs 30,000 (15 Dec)",
+    "url": "https://www.carwale.com/news/hyundai-announces-price-hike-of-up-to-rs-30000/",
+    "used_for": "second source for Hyundai"
+   },
+   {
+    "name": "Autocar India, Hyundai raises prices by up to Rs 8,000 in December",
+    "url": "https://www.autocarindia.com/car-news/hyundai-to-hike-prices-by-up-to-rs-8000-in-december-441404",
+    "used_for": "Hyundai's 1 December rise"
+   },
+   {
+    "name": "Autocar India, Tata prices to rise by up to Rs 35,000 (17 Dec)",
+    "url": "https://www.autocarindia.com/car-news/tata-car-prices-to-rise-by-up-to-rs-35000-from-january-2027-441615",
+    "used_for": "Tata: up to ₹35,000; Maruti Suzuki, Hyundai and Skoda ceilings"
+   },
+   {
+    "name": "Top Car News, Tata and Skoda January 2027 rises",
+    "url": "https://topcarnews.net/en/tata/tata-motors-skoda-to-hike-car-prices-by-up-to-rs-35-000-and-3-from-january-s102084.html",
+    "used_for": "second source for Tata and Skoda"
+   },
+   {
+    "name": "CarWale, Tata's 1 December rise",
+    "url": "https://www.carwale.com/news/tata-motors-to-increase-prices-of-its-cars-from-next-month/",
+    "used_for": "Tata: 0.5% on average from 1 Dec"
+   },
+   {
+    "name": "Autocar India, Mahindra prices rise from January 2027",
+    "url": "https://www.autocarindia.com/car-news/mahindra-cars-to-become-pricier-from-january-2027-441498",
+    "used_for": "Mahindra: up to 3.5%, 1.5% on average"
+   },
+   {
+    "name": "Autocar India, BE 6 Sporteq and XEV 9S prices from January",
+    "url": "https://www.autocarindia.com/car-news/mahindra-be-6-sporteq-xev-9s-battery-options-revised-prices-up-from-january-441524",
+    "used_for": "BE 6 Sporteq and XEV 9S up ₹40,000 to ₹90,000"
+   },
+   {
+    "name": "CarWale, Kia prices rise from January 2027",
+    "url": "https://www.carwale.com/news/kia-cars-to-get-expensive-from-january-2027/",
+    "used_for": "Kia up to 2%; Mahindra's average"
+   },
+   {
+    "name": "Business Today, Kia and Mahindra January rises",
+    "url": "https://www.businesstoday.in/auto/story/planning-to-buy-a-kia-or-mahindra-suv-waiting-until-january-could-cost-you-more-571294-2026-12-04",
+    "used_for": "second source for Kia"
+   },
+   {
+    "name": "Autocar India, Skoda to raise prices by up to Rs 30,000 (17 Dec)",
+    "url": "https://www.autocarindia.com/car-news/skoda-to-hike-prices-by-up-to-rs-30000-from-january-2027-441610",
+    "used_for": "Skoda: up to ₹30,000 or 3%, 1% on average"
+   },
+   {
+    "name": "Nation Press, Skoda prices to rise by up to Rs 30,000",
+    "url": "https://www.nationpress.com/business/skoda-prices-to-rise-by-up-to-indian-rupee30000",
+    "used_for": "second source for Skoda"
+   },
+   {
+    "name": "Autocar India, MG prices rise up to 5%",
+    "url": "https://www.autocarindia.com/car-news/mg-announces-up-to-5-percent-price-hike-from-january-2027-441559",
+    "used_for": "MG up to 5%"
+   },
+   {
+    "name": "CarWale, JSW MG to raise prices up to 5%",
+    "url": "https://www.carwale.com/news/jsw-mg-motor-to-raise-prices-by-up-to-5-per-cent/",
+    "used_for": "second source for MG"
+   },
+   {
+    "name": "Business Today, Renault prices rise up to 3.5%",
+    "url": "https://www.businesstoday.in/auto/story/want-to-buy-a-renault-car-prices-to-rise-by-up-to-3-5-from-january-2027-heres-what-customers-need-to-know-571852-2026-12-08",
+    "used_for": "Renault: up to 3.5%, 1.5% on average"
+   },
+   {
+    "name": "Times Drive, Renault cars costlier by up to 3.5%",
+    "url": "https://www.timesdrive.in/news/renault-cars-to-get-costlier-in-india-by-up-to-3-5-percent-from-january-2027-article-156646547",
+    "used_for": "second source for Renault"
+   },
+   {
+    "name": "Autocar India, Citroen and Jeep prices rise from January 2027",
+    "url": "https://www.autocarindia.com/car-news/citroen-jeep-cars-to-get-pricier-from-january-2027-441532",
+    "used_for": "Citroen up to 3%, Jeep up to 2%"
+   },
+   {
+    "name": "Autocar Pro, Stellantis India raises Citroen and Jeep prices",
+    "url": "https://www.autocarpro.in/news/stellantis-india-to-increase-citroen-prices-by-up-to-3-percent-jeep-by-2-percent-from-january-2027-136439",
+    "used_for": "second source for Citroen and Jeep"
+   },
+   {
+    "name": "Maxabout, Nissan signals a 1-3% rise in January 2027",
+    "url": "https://autos.maxabout.com/news/nissan-india-signals-possible-1-3-percent-price-rise-in-january-2027",
+    "used_for": "Nissan 1-3%"
+   },
+   {
+    "name": "Spinny, Nissan price rise from January 2027",
+    "url": "https://www.spinny.com/blog/nissan-price-hike-from-january-2027-model-wise-impact/",
+    "used_for": "second source for Nissan"
+   },
+   {
+    "name": "Autocar India, BMW and MINI prices rise up to 3% (10 Dec)",
+    "url": "https://www.autocarindia.com/car-news/bmw-announces-3-percent-price-hike-from-january-2027-441553",
+    "used_for": "BMW and MINI up to 3%"
+   },
+   {
+    "name": "Autocar Pro, BMW Group India to raise prices up to 3%",
+    "url": "https://www.autocarpro.in/news/bmw-group-india-to-raise-prices-up-to-3-percent-from-january-2027-136494",
+    "used_for": "second source for BMW and MINI"
+   },
+   {
+    "name": "Autocar India, Audi prices rise up to 2%",
+    "url": "https://www.autocarindia.com/car-news/audi-announces-up-to-2-percent-price-hike-from-january-2027-441401",
+    "used_for": "Audi up to 2%"
+   },
+   {
+    "name": "CarWale, Audi India price rise from January 2027",
+    "url": "https://www.carwale.com/news/audi-india-announces-price-hike-effective-january-2027/",
+    "used_for": "second source for Audi"
+   },
+   {
+    "name": "CarWale, BYD Sealion 7 to cost up to 5% more (1 Dec)",
+    "url": "https://www.carwale.com/news/byd-sealion-7-to-get-costlier-by-up-to-5-per-cent/",
+    "used_for": "BYD: Sealion 7 Dynamic only"
+   },
+   {
+    "name": "Autocar Pro, BYD to raise Sealion 7 Dynamic prices by up to 5%",
+    "url": "https://www.autocarpro.in/news/byd-india-to-hike-sealion-7-dynamic-prices-by-up-to-5-percent-from-january-2027-136265",
+    "used_for": "second source for BYD"
+   },
+   {
+    "name": "Spinny, Mercedes-Benz price rise from January 2027",
+    "url": "https://www.spinny.com/blog/mercedes-benz-price-hike-from-january-2027-model-wise-impact/",
+    "used_for": "Mercedes-Benz: a rise announced without a figure"
+   },
+   {
+    "name": "AutoPunditz, January 2027 price rises by carmaker (9 Dec)",
+    "url": "https://www.autopunditz.com/post/january-2027-car-price-hikes-complete-manufacturer-wise-list",
+    "used_for": "no January rise announced by Toyota, Honda, Volkswagen, Volvo, Lexus, Jaguar Land Rover, Force Motors, Isuzu or VinFast"
+   },
+   {
+    "name": "Autocar India, Maruti Arena December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/benefits-of-up-to-rs-190-lakh-on-maruti-victoris-in-december-2026-441518",
+    "used_for": "Maruti Arena offers"
+   },
+   {
+    "name": "Autocar India, Maruti Nexa December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/maruti-grand-vitara-discounts-go-up-to-rs-136-lakh-in-december-2026-441517",
+    "used_for": "Maruti Nexa offers"
+   },
+   {
+    "name": "Autocar India, Hyundai December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/hyundai-bayon-offers-go-up-to-rs-80000-in-december-2026-441492",
+    "used_for": "Hyundai offers"
+   },
+   {
+    "name": "Autocar India, Tata December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/tata-sierra-offers-in-december-2026-go-up-to-rs-17-lakh-441513",
+    "used_for": "Tata offers"
+   },
+   {
+    "name": "Autocar India, Kia December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/kia-seltos-gets-discounts-of-up-to-rs-40000-in-december-2026-441495",
+    "used_for": "Kia offers"
+   },
+   {
+    "name": "Autocar India, Honda December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/honda-city-discounts-go-up-to-rs-186-lakh-in-december-2026-441551",
+    "used_for": "Honda offers"
+   },
+   {
+    "name": "Autocar India, Skoda December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/benefits-of-up-to-rs-150-lakh-on-skoda-kushaq-in-december-2026-441549",
+    "used_for": "Skoda offers"
+   },
+   {
+    "name": "Autocar India, Volkswagen December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/volkswagen-taigun-discounts-in-december-2026-go-up-to-rs-14-lakh-441550",
+    "used_for": "Volkswagen offers"
+   },
+   {
+    "name": "Autocar India, Renault December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/renault-duster-discounts-go-up-to-rs-210-lakh-in-december-2026-441529",
+    "used_for": "Renault offers"
+   },
+   {
+    "name": "Autocar India, Nissan December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/nissan-tekton-gets-benefits-of-up-to-rs-225-lakh-in-december-2026-441541",
+    "used_for": "Nissan offers"
+   },
+   {
+    "name": "Autocar India, Jeep December 2026 offers",
+    "url": "https://www.autocarindia.com/car-news/jeep-compass-discounts-go-up-to-rs-155-lakh-in-december-2026-441490",
+    "used_for": "Jeep offers"
+   },
+   {
+    "name": "Autocar India, year-end discounts on compact SUVs (18 Dec)",
+    "url": "https://www.autocarindia.com/car-news/best-year-end-discounts-on-compact-suvs-441585",
+    "used_for": "compact SUV offers"
+   },
+   {
+    "name": "Autocar India, year-end discounts on midsize SUVs (17 Dec)",
+    "url": "https://www.autocarindia.com/car-news/best-year-end-discounts-on-ice-midsize-suvs-441598",
+    "used_for": "midsize SUV offers"
+   },
+   {
+    "name": "Autocar India, year-end discounts on electric midsize SUVs (18 Dec)",
+    "url": "https://www.autocarindia.com/car-news/best-year-end-discounts-on-electric-midsize-suvs-441607",
+    "used_for": "electric SUV offers"
+   },
+   {
+    "name": "CarDekho, Tata December 2026 offers",
+    "url": "https://www.cardekho.com/news/general/tata-cars-offers-in-december-2026-get-up-to-rs-335-lakh-in-benefits-on-this-model-37089.htm",
+    "used_for": "Tata offers and their cash part"
+   },
+   {
+    "name": "CarDekho, Renault December 2026 offers",
+    "url": "https://www.cardekho.com/news/general/renault-offers-and-discounts-for-december-2026-duster-gets-discounts-of-up-to-rs-17-lakh-37091.htm",
+    "used_for": "Renault offers and their cash part"
+   },
+   {
+    "name": "CarDekho, December 2026 discounts on compact SUVs",
+    "url": "https://www.cardekho.com/news/general/december-2026-discounts-get-up-to-rs-316-lakh-off-on-these-popular-compact-suvs-37122.htm",
+    "used_for": "compact SUV offers"
+   },
+   {
+    "name": "CarDekho, December 2026 discounts on 11 sub-4m SUVs (17 Dec)",
+    "url": "https://www.cardekho.com/news/general/up-to-rs-15-lakh-off-these-11-sub4m-suvs-are-being-offered-with-discounts-in-december-2026-37135.htm",
+    "used_for": "small SUV offers"
+   },
+   {
+    "name": "CarDekho, Hyundai offers in New Delhi (18 Dec)",
+    "url": "https://www.cardekho.com/hyundai/car-deals-discount-offers-in-new-delhi.htm",
+    "used_for": "Hyundai offers"
+   },
+   {
+    "name": "CarDekho, Honda offers in New Delhi (18 Dec)",
+    "url": "https://www.cardekho.com/honda/car-deals-discount-offers-in-new-delhi.htm",
+    "used_for": "Honda offers"
+   },
+   {
+    "name": "CarWale, Mahindra year-end discounts (13 Dec)",
+    "url": "https://www.carwale.com/news/mahindra-suvs-now-available-with-massive-year-end-discounts/",
+    "used_for": "Mahindra offers"
+   },
+   {
+    "name": "CarWale, Honda year-end benefits (14 Dec)",
+    "url": "https://www.carwale.com/news/honda-cars-get-year-end-benefits-of-up-to-rs-186-lakh/",
+    "used_for": "Honda offers"
+   },
+   {
+    "name": "CarWale, Nissan year-end offer (8 Dec)",
+    "url": "https://www.carwale.com/news/nissan-year-end-offer-up-to-rs-295-lakh-in-benefits/",
+    "used_for": "Nissan offers; Nissan's 1-3% rise"
+   }
   ]
  },
  "brands": [
-  {"n": "Maruti Suzuki", "h": 0, "note": "No January rise announced in the reports checked, up to 15 Dec."},
-  {"n": "Hyundai", "h": 0, "note": "Raised prices by up to ₹8,000 on 1 Dec. Has said it plans a January rise but gave no figure by 15 Dec."},
-  {"n": "Tata", "h": 0, "note": "Raised prices on 1 Dec. No January rise announced in the reports checked, up to 15 Dec."},
-  {"n": "Mahindra", "h": 1.5, "note": "Up to 3.5% from 1 Jan, 1.5% on average."},
-  {"n": "Kia", "h": 2, "note": "Up to 2% from 1 Jan. No average given, so the ceiling is used."},
-  {"n": "MG", "h": 5, "note": "Up to 5% from 1 Jan. No average given, so the ceiling is used."},
-  {"n": "Renault", "h": 1.5, "note": "Up to 3.5% from 1 Jan, 1.5% on average."},
-  {"n": "Citroen", "h": 3, "note": "Up to 3% from 1 Jan. No average given, so the ceiling is used."},
-  {"n": "Jeep", "h": 2, "note": "Up to 2% from 1 Jan. No average given, so the ceiling is used."},
-  {"n": "Nissan", "h": 3, "note": "Signalled a 1 to 3% rise in January; the ceiling is used."},
-  {"n": "Toyota", "h": 0, "note": "No January rise announced in the reports checked, up to 15 Dec."},
-  {"n": "Honda", "h": 0, "note": "No January rise announced in the reports checked, up to 15 Dec."},
-  {"n": "Skoda or Volkswagen", "h": 0, "note": "No January rise announced in the reports checked, up to 15 Dec."},
-  {"n": "Another brand", "h": 0, "note": "Check whether your brand has announced a January rise and enter it."}
+  {
+   "n": "Maruti Suzuki",
+   "h": 30000,
+   "u": "inr",
+   "note": "Up to ₹30,000 on select models from 1 Jan, varying by model. No model-wise figures yet, so the ceiling is used; your model may rise less. Prices also rose 0.31% on average on 22 Nov."
+  },
+  {
+   "n": "Hyundai",
+   "h": 30000,
+   "u": "inr",
+   "note": "Up to ₹30,000 from 1 Jan, varying by model. No model-wise figures yet, so the ceiling is used; your model may rise less. Prices already rose by up to ₹8,000 on 1 Dec."
+  },
+  {
+   "n": "Tata",
+   "h": 35000,
+   "u": "inr",
+   "note": "Up to ₹35,000 on petrol, diesel and electric models from 1 Jan. No model-wise figures yet, so the ceiling is used; your model may rise less. Prices already rose 0.5% on average on 1 Dec."
+  },
+  {
+   "n": "Mahindra",
+   "h": 1.5,
+   "u": "pct",
+   "note": "Up to 3.5% from 1 Jan, 1.5% on average. The BE 6 Sporteq and XEV 9S go up by ₹40,000 to ₹90,000."
+  },
+  {
+   "n": "Toyota",
+   "h": 0,
+   "u": "pct",
+   "note": "No January rise announced in the reports checked, up to 18 Dec."
+  },
+  {
+   "n": "Kia",
+   "h": 2,
+   "u": "pct",
+   "note": "Up to 2% from 1 Jan. No average given, so the ceiling is used."
+  },
+  {
+   "n": "Honda",
+   "h": 0,
+   "u": "pct",
+   "note": "No January rise announced in the reports checked, up to 18 Dec."
+  },
+  {
+   "n": "Skoda",
+   "h": 1,
+   "u": "pct",
+   "note": "Up to ₹30,000, or up to 3% on some models, from 1 Jan; 1% on average, which the tool uses."
+  },
+  {
+   "n": "Volkswagen",
+   "h": 0,
+   "u": "pct",
+   "note": "No January rise announced in the reports checked, up to 18 Dec."
+  },
+  {
+   "n": "MG",
+   "h": 5,
+   "u": "pct",
+   "note": "Up to 5% from 1 Jan. No average given, so the ceiling is used."
+  },
+  {
+   "n": "Renault",
+   "h": 1.5,
+   "u": "pct",
+   "note": "Up to 3.5% from 1 Jan, 1.5% on average."
+  },
+  {
+   "n": "Nissan",
+   "h": 3,
+   "u": "pct",
+   "note": "Signalled a 1 to 3% rise in January; the ceiling is used."
+  },
+  {
+   "n": "Citroen",
+   "h": 3,
+   "u": "pct",
+   "note": "Up to 3% from 1 Jan. No average given, so the ceiling is used."
+  },
+  {
+   "n": "Jeep",
+   "h": 2,
+   "u": "pct",
+   "note": "Up to 2% from 1 Jan. No average given, so the ceiling is used."
+  },
+  {
+   "n": "BYD",
+   "h": 0,
+   "u": "pct",
+   "note": "Only the Sealion 7 Dynamic rises, by up to 5%, from 1 Jan; other BYD models keep their prices. For a Sealion 7 Dynamic, enter 5%.",
+   "lbl": "Sealion 7 Dynamic only"
+  },
+  {
+   "n": "Mercedes-Benz",
+   "h": 0,
+   "u": "pct",
+   "note": "Has said prices will rise in January but gave no figure by 18 Dec, so the tool assumes none. Enter one if you want to allow for it.",
+   "lbl": "No figure yet"
+  },
+  {
+   "n": "BMW",
+   "h": 3,
+   "u": "pct",
+   "note": "Up to 3% on BMW and MINI models from 1 Jan, varying by model; the ceiling is used."
+  },
+  {
+   "n": "MINI",
+   "h": 3,
+   "u": "pct",
+   "note": "Up to 3% on BMW and MINI models from 1 Jan, varying by model; the ceiling is used."
+  },
+  {
+   "n": "Audi",
+   "h": 2,
+   "u": "pct",
+   "note": "Up to 2% from 1 Jan, varying by model; the ceiling is used."
+  },
+  {
+   "n": "Volvo",
+   "h": 0,
+   "u": "pct",
+   "note": "No January rise announced in the reports checked, up to 18 Dec."
+  },
+  {
+   "n": "Land Rover",
+   "h": 0,
+   "u": "pct",
+   "note": "No January rise announced in the reports checked, up to 18 Dec."
+  },
+  {
+   "n": "Lexus",
+   "h": 0,
+   "u": "pct",
+   "note": "No January rise announced in the reports checked, up to 18 Dec."
+  },
+  {
+   "n": "Force Motors",
+   "h": 0,
+   "u": "pct",
+   "note": "No January rise announced in the reports checked, up to 18 Dec."
+  },
+  {
+   "n": "Isuzu",
+   "h": 0,
+   "u": "pct",
+   "note": "No January rise announced in the reports checked, up to 18 Dec."
+  },
+  {
+   "n": "VinFast",
+   "h": 0,
+   "u": "pct",
+   "note": "No January rise announced in the reports checked, up to 18 Dec."
+  },
+  {
+   "n": "Another brand",
+   "h": 0,
+   "u": "pct",
+   "note": "Check whether your brand has announced a January rise and enter it, in % or ₹."
+  }
  ],
  "offers": [
-  {"n": "Renault Duster", "ac": [210000, 50000], "cd": [170000, 50000], "note": "CarDekho: the cash discount is only on the Techno Plus and Iconic versions."},
-  {"n": "Tata Sierra", "ac": [170000, null], "cd": [155000, 70000], "note": "Autocar India's figure is for diesel versions; petrol gets up to ₹1.25 lakh."},
-  {"n": "Tata Curvv", "ac": [130000, 30000], "cd": [125000, 30000], "note": "The older Curvv, before the Series X update."},
-  {"n": "Hyundai Creta", "ac": [105000, null], "cd": [125000, null], "note": "Not the Creta N Line or Creta Electric."},
-  {"n": "Tata Harrier diesel", "ac": [98000, 10000], "cd": [65000, 30000], "note": "Petrol versions get up to ₹25,000 (Autocar India)."},
-  {"n": "Tata Safari diesel", "ac": [98000, null], "cd": [65000, 30000], "note": "Petrol versions get up to ₹25,000 (Autocar India)."},
-  {"n": "Tata Nexon", "ac": [95000, 10000], "cd": [45000, 25000], "note": "Autocar India's figure is for petrol versions."},
-  {"n": "Hyundai Grand i10 Nios", "ac": [83000, null], "cd": [85000, null], "note": "The base Era petrol gets ₹23,000 (Autocar India)."},
-  {"n": "Tata Altroz", "ac": [78000, 15000], "cd": [50000, 30000], "note": "Autocar India's figure is for the CNG. CarDekho: not on the Smart and Pure versions."},
-  {"n": "Hyundai Aura", "ac": [50000, null], "cd": [55000, null], "note": "Autocar India: petrol up to ₹35,000, CNG up to ₹50,000."},
-  {"n": "Tata Tiago, outgoing model", "ac": [38000, 15000], "cd": [35000, 20000], "note": "Stock of the model before the facelift."},
-  {"n": "Tata Tigor, leftover stock", "ac": [33000, 15000], "cd": [30000, 15000], "note": "Replaced by the Aeris; dealers are clearing old stock."},
-  {"n": "Hyundai Venue", "ac": [20000, null], "cd": [20000, null], "note": "The new model. Autocar India: HX5 and HX5+ versions only."}
+  {
+   "n": "Maruti Victoris",
+   "b": "Maruti Suzuki",
+   "ac": [
+    190000,
+    20000
+   ],
+   "cd": [
+    316000,
+    null
+   ],
+   "note": "Strong-hybrid versions. Autocar India's total includes a ₹15,000 booking discount that ended on 17 Dec, and its 17 Dec roundup gives ₹1.15 lakh. CarDekho's figure is for select cities."
+  },
+  {
+   "n": "Maruti Grand Vitara",
+   "b": "Maruti Suzuki",
+   "ac": [
+    136000,
+    46000
+   ],
+   "cd": [
+    250000,
+    null
+   ],
+   "note": "Autocar India's figure is for the base Sigma petrol manual; Zeta and Alpha get up to ₹1.2 lakh with ₹30,000 cash, the CNG up to ₹1 lakh."
+  },
+  {
+   "n": "Maruti Invicto",
+   "b": "Maruti Suzuki",
+   "ac": [
+    95000,
+    null
+   ],
+   "note": "All versions."
+  },
+  {
+   "n": "Maruti e Vitara",
+   "b": "Maruti Suzuki",
+   "ac": [
+    75000,
+    25000
+   ],
+   "note": ""
+  },
+  {
+   "n": "Maruti XL6",
+   "b": "Maruti Suzuki",
+   "ac": [
+    71000,
+    31000
+   ],
+   "note": "Petrol versions."
+  },
+  {
+   "n": "Maruti Wagon R",
+   "b": "Maruti Suzuki",
+   "ac": [
+    64500,
+    30000
+   ],
+   "note": "Petrol versions; the CNG gets up to ₹25,000 and the flex-fuel version nothing."
+  },
+  {
+   "n": "Maruti Alto K10",
+   "b": "Maruti Suzuki",
+   "ac": [
+    59500,
+    30000
+   ],
+   "note": "Petrol versions; the CNG gets up to ₹57,500."
+  },
+  {
+   "n": "Maruti Celerio",
+   "b": "Maruti Suzuki",
+   "ac": [
+    54500,
+    25000
+   ],
+   "note": "Petrol versions; the CNG gets up to ₹52,500."
+  },
+  {
+   "n": "Maruti Swift",
+   "b": "Maruti Suzuki",
+   "ac": [
+    50000,
+    15000
+   ],
+   "note": "Petrol versions; the CNG gets up to ₹40,000."
+  },
+  {
+   "n": "Maruti Eeco",
+   "b": "Maruti Suzuki",
+   "ac": [
+    49500,
+    15000
+   ],
+   "note": "Petrol versions; the CNG gets up to ₹32,500."
+  },
+  {
+   "n": "Maruti S-Presso",
+   "b": "Maruti Suzuki",
+   "ac": [
+    42500,
+    10000
+   ],
+   "note": "Petrol versions."
+  },
+  {
+   "n": "Maruti Jimny",
+   "b": "Maruti Suzuki",
+   "ac": [
+    35000,
+    35000
+   ],
+   "note": "All versions, cash only."
+  },
+  {
+   "n": "Maruti Baleno",
+   "b": "Maruti Suzuki",
+   "ac": [
+    25000,
+    10000
+   ],
+   "note": "Petrol manual and CNG versions."
+  },
+  {
+   "n": "Maruti Fronx",
+   "b": "Maruti Suzuki",
+   "ac": [
+    22000,
+    7000
+   ],
+   "cd": [
+    22000,
+    null
+   ],
+   "note": "1.2 petrol manual and turbo-petrol versions."
+  },
+  {
+   "n": "Maruti Dzire",
+   "b": "Maruti Suzuki",
+   "ac": [
+    7000,
+    null
+   ],
+   "note": "A December booking offer only."
+  },
+  {
+   "n": "Maruti Ertiga",
+   "b": "Maruti Suzuki",
+   "ac": [
+    7000,
+    null
+   ],
+   "note": "A December booking offer only."
+  },
+  {
+   "n": "Maruti Brezza",
+   "b": "Maruti Suzuki",
+   "ac": [
+    5000,
+    0
+   ],
+   "cd": [
+    5000,
+    null
+   ],
+   "note": "A corporate offer only."
+  },
+  {
+   "n": "Hyundai Creta",
+   "b": "Hyundai",
+   "ac": [
+    105000,
+    null
+   ],
+   "cd": [
+    125000,
+    null
+   ],
+   "note": "Petrol versions; the diesel gets up to ₹5,000 (Autocar India). Not the N Line or Creta Electric. CarDekho's 16 Dec roundup says up to ₹2 lakh."
+  },
+  {
+   "n": "Hyundai Creta N Line",
+   "b": "Hyundai",
+   "ac": [
+    120000,
+    45000
+   ],
+   "cd": [
+    125000,
+    null
+   ],
+   "note": ""
+  },
+  {
+   "n": "Hyundai Creta Electric",
+   "b": "Hyundai",
+   "ac": [
+    85000,
+    50000
+   ],
+   "cd": [
+    200000,
+    null
+   ],
+   "note": "Autocar India: Excellence Long Range only; other versions get up to ₹5,000."
+  },
+  {
+   "n": "Hyundai Verna",
+   "b": "Hyundai",
+   "ac": [
+    95000,
+    60000
+   ],
+   "note": "The HX8 DCT; other versions get up to ₹75,000, the older Verna up to ₹90,000."
+  },
+  {
+   "n": "Hyundai Grand i10 Nios",
+   "b": "Hyundai",
+   "ac": [
+    83000,
+    null
+   ],
+   "cd": [
+    85000,
+    null
+   ],
+   "note": "The base Era petrol gets ₹23,000 (Autocar India)."
+  },
+  {
+   "n": "Hyundai Bayon",
+   "b": "Hyundai",
+   "ac": [
+    80000,
+    75000
+   ],
+   "cd": [
+    150000,
+    null
+   ],
+   "note": "Autocar India: HX6 and above; HX5 gets ₹55,000, HX3 ₹5,000."
+  },
+  {
+   "n": "Hyundai Alcazar",
+   "b": "Hyundai",
+   "ac": [
+    80000,
+    45000
+   ],
+   "note": "Petrol versions; the diesel gets up to ₹30,000."
+  },
+  {
+   "n": "Hyundai i20",
+   "b": "Hyundai",
+   "ac": [
+    63000,
+    null
+   ],
+   "note": "The base Era gets ₹28,000; the i20 N Line up to ₹58,000."
+  },
+  {
+   "n": "Hyundai Aura",
+   "b": "Hyundai",
+   "ac": [
+    50000,
+    null
+   ],
+   "cd": [
+    55000,
+    null
+   ],
+   "note": "Autocar India: the CNG; petrol versions get up to ₹35,000."
+  },
+  {
+   "n": "Hyundai Exter",
+   "b": "Hyundai",
+   "ac": [
+    40000,
+    null
+   ],
+   "cd": [
+    45000,
+    null
+   ],
+   "note": "The new Exter; the base HX2 gets ₹5,000. The older Exter gets up to ₹43,000."
+  },
+  {
+   "n": "Hyundai Venue",
+   "b": "Hyundai",
+   "ac": [
+    20000,
+    null
+   ],
+   "cd": [
+    20000,
+    null
+   ],
+   "note": "HX5 and HX5+ versions (Autocar India). CarDekho's 17 Dec roundup says up to ₹1 lakh in select cities."
+  },
+  {
+   "n": "Tata Curvv EV",
+   "b": "Tata",
+   "ac": [
+    335000,
+    null
+   ],
+   "cd": [
+    335000,
+    300000
+   ],
+   "note": "Versions before the Series X update; the Series X gets up to ₹1 lakh (Autocar India)."
+  },
+  {
+   "n": "Tata Harrier EV",
+   "b": "Tata",
+   "cd": [
+    275000,
+    100000
+   ],
+   "note": "2024 and 2025 stock. CarDekho's table says ₹2.75 lakh; its text says ₹3.35 lakh."
+  },
+  {
+   "n": "Tata Sierra",
+   "b": "Tata",
+   "ac": [
+    170000,
+    null
+   ],
+   "cd": [
+    155000,
+    70000
+   ],
+   "note": "Autocar India's figure is for diesel versions; petrol gets up to ₹1.25 lakh. CarDekho's 16 Dec roundup says ₹1.15 lakh."
+  },
+  {
+   "n": "Tata Curvv",
+   "b": "Tata",
+   "ac": [
+    130000,
+    30000
+   ],
+   "cd": [
+    125000,
+    30000
+   ],
+   "note": "Versions before the Series X update; the Series X gets up to ₹30,000 (CarDekho)."
+  },
+  {
+   "n": "Tata Punch EV",
+   "b": "Tata",
+   "cd": [
+    125000,
+    110000
+   ],
+   "note": "The model before the facelift; Long Range versions. Medium Range gets ₹90,000 cash."
+  },
+  {
+   "n": "Tata Tiago EV",
+   "b": "Tata",
+   "cd": [
+    125000,
+    100000
+   ],
+   "note": "The model before the facelift; Long Range versions. Medium Range gets ₹40,000 cash."
+  },
+  {
+   "n": "Tata Harrier",
+   "b": "Tata",
+   "ac": [
+    98000,
+    10000
+   ],
+   "cd": [
+    65000,
+    30000
+   ],
+   "note": "Diesel versions. Petrol versions get up to ₹25,000 (Autocar India)."
+  },
+  {
+   "n": "Tata Safari",
+   "b": "Tata",
+   "ac": [
+    98000,
+    null
+   ],
+   "cd": [
+    65000,
+    30000
+   ],
+   "note": "Diesel versions. Petrol versions get up to ₹25,000 (Autocar India)."
+  },
+  {
+   "n": "Tata Nexon",
+   "b": "Tata",
+   "ac": [
+    95000,
+    10000
+   ],
+   "cd": [
+    45000,
+    25000
+   ],
+   "note": "Autocar India's figure is for petrol versions (CNG ₹70,000, diesel ₹55,000). CarDekho's 17 Dec roundup says up to ₹1.35 lakh in select cities."
+  },
+  {
+   "n": "Tata Altroz",
+   "b": "Tata",
+   "ac": [
+    78000,
+    15000
+   ],
+   "cd": [
+    50000,
+    30000
+   ],
+   "note": "Autocar India's figure is for the CNG; petrol and diesel get up to ₹58,000. CarDekho: not on the Smart and Pure versions."
+  },
+  {
+   "n": "Tata Sierra EV",
+   "b": "Tata",
+   "ac": [
+    70000,
+    null
+   ],
+   "cd": [
+    50000,
+    null
+   ],
+   "note": "Autocar India: 75 kWh versions only."
+  },
+  {
+   "n": "Tata Nexon EV",
+   "b": "Tata",
+   "ac": [
+    60000,
+    null
+   ],
+   "cd": [
+    50000,
+    15000
+   ],
+   "note": "CarDekho: 2024 and 2025 stock; its 17 Dec roundup says up to ₹1.8 lakh."
+  },
+  {
+   "n": "Tata Tiago",
+   "b": "Tata",
+   "ac": [
+    38000,
+    15000
+   ],
+   "cd": [
+    35000,
+    20000
+   ],
+   "note": "Stock of the model before the facelift."
+  },
+  {
+   "n": "Tata Tigor",
+   "b": "Tata",
+   "ac": [
+    33000,
+    15000
+   ],
+   "cd": [
+    30000,
+    15000
+   ],
+   "note": "Replaced by the Aeris; dealers are clearing old stock."
+  },
+  {
+   "n": "Mahindra electric SUVs",
+   "b": "Mahindra",
+   "cw": [
+    250000,
+    null
+   ],
+   "note": "XUV 3XO EV, XUV400, BE 6, XEV 9e and XEV 9S; varies by model. CarWale gives no model-wise figures."
+  },
+  {
+   "n": "Mahindra XUV 3XO",
+   "b": "Mahindra",
+   "cd": [
+    150000,
+    null
+   ],
+   "note": "In select cities."
+  },
+  {
+   "n": "Mahindra SUVs, petrol and diesel",
+   "b": "Mahindra",
+   "cw": [
+    145000,
+    null
+   ],
+   "note": "Thar, Thar Roxx, Scorpio N, Scorpio Classic, XUV 7XO, Bolero and Bolero Neo; varies by model. CarWale gives no model-wise figures."
+  },
+  {
+   "n": "Toyota Urban Cruiser Hyryder",
+   "b": "Toyota",
+   "cd": [
+    300000,
+    null
+   ],
+   "note": ""
+  },
+  {
+   "n": "Toyota Taisor",
+   "b": "Toyota",
+   "cd": [
+    123000,
+    null
+   ],
+   "note": "In select cities."
+  },
+  {
+   "n": "Kia Carnival",
+   "b": "Kia",
+   "ac": [
+    150000,
+    null
+   ],
+   "note": "Autocar India's text says ₹1.7 lakh; its heading and the listed parts give ₹1.5 lakh."
+  },
+  {
+   "n": "Kia Sorento",
+   "b": "Kia",
+   "ac": [
+    100000,
+    null
+   ],
+   "note": ""
+  },
+  {
+   "n": "Kia Seltos",
+   "b": "Kia",
+   "ac": [
+    40000,
+    0
+   ],
+   "cd": [
+    99000,
+    null
+   ],
+   "note": "A loyalty offer and a scrappage bonus (Autocar India)."
+  },
+  {
+   "n": "Kia Carens Clavis",
+   "b": "Kia",
+   "ac": [
+    65000,
+    0
+   ],
+   "note": "Not the CNG. Autocar India's text says ₹85,000; its heading and the listed parts give ₹65,000."
+  },
+  {
+   "n": "Kia Carens Clavis EV",
+   "b": "Kia",
+   "ac": [
+    65000,
+    0
+   ],
+   "note": ""
+  },
+  {
+   "n": "Kia Syros",
+   "b": "Kia",
+   "ac": [
+    35000,
+    0
+   ],
+   "cd": [
+    128000,
+    null
+   ],
+   "note": "Petrol and diesel versions."
+  },
+  {
+   "n": "Kia Sonet",
+   "b": "Kia",
+   "ac": [
+    35000,
+    0
+   ],
+   "cd": [
+    90000,
+    null
+   ],
+   "note": ""
+  },
+  {
+   "n": "Kia Carens",
+   "b": "Kia",
+   "ac": [
+    35000,
+    0
+   ],
+   "note": "The older Carens, Premium (O) only; not the CNG."
+  },
+  {
+   "n": "Kia Syros EV",
+   "b": "Kia",
+   "ac": [
+    20000,
+    0
+   ],
+   "cd": [
+    20000,
+    null
+   ],
+   "note": "A scrappage bonus only."
+  },
+  {
+   "n": "Honda City",
+   "b": "Honda",
+   "ac": [
+    186000,
+    null
+   ],
+   "cd": [
+    186000,
+    null
+   ],
+   "cw": [
+    186000,
+    null
+   ],
+   "note": ""
+  },
+  {
+   "n": "Honda Elevate",
+   "b": "Honda",
+   "ac": [
+    0,
+    0
+   ],
+   "cd": [
+    104000,
+    null
+   ],
+   "cw": [
+    0,
+    0
+   ],
+   "note": "Autocar India and CarWale report no offer on the facelifted Elevate."
+  },
+  {
+   "n": "Honda Amaze",
+   "b": "Honda",
+   "ac": [
+    66800,
+    null
+   ],
+   "cd": [
+    66800,
+    null
+   ],
+   "cw": [
+    66800,
+    null
+   ],
+   "note": "The third-generation Amaze; the older one on sale alongside gets ₹57,600."
+  },
+  {
+   "n": "Skoda Kushaq",
+   "b": "Skoda",
+   "ac": [
+    150000,
+    null
+   ],
+   "cd": [
+    150000,
+    null
+   ],
+   "note": "Select versions."
+  },
+  {
+   "n": "Skoda Kylaq",
+   "b": "Skoda",
+   "ac": [
+    70000,
+    null
+   ],
+   "cd": [
+    90000,
+    null
+   ],
+   "note": "CarDekho's figure is for select cities."
+  },
+  {
+   "n": "Skoda Kodiaq",
+   "b": "Skoda",
+   "ac": [
+    50000,
+    0
+   ],
+   "note": "An exchange bonus only."
+  },
+  {
+   "n": "Volkswagen Taigun",
+   "b": "Volkswagen",
+   "ac": [
+    140000,
+    null
+   ],
+   "cd": [
+    250000,
+    null
+   ],
+   "note": ""
+  },
+  {
+   "n": "Volkswagen Virtus",
+   "b": "Volkswagen",
+   "ac": [
+    140000,
+    null
+   ],
+   "note": ""
+  },
+  {
+   "n": "Volkswagen Tayron",
+   "b": "Volkswagen",
+   "ac": [
+    100000,
+    null
+   ],
+   "note": "Exchange and scrappage benefits."
+  },
+  {
+   "n": "Renault Duster",
+   "b": "Renault",
+   "ac": [
+    210000,
+    50000
+   ],
+   "cd": [
+    170000,
+    50000
+   ],
+   "note": "CarDekho: the cash discount is only on the Techno Plus and Iconic versions."
+  },
+  {
+   "n": "Renault Triber",
+   "b": "Renault",
+   "ac": [
+    70000,
+    25000
+   ],
+   "cd": [
+    85000,
+    25000
+   ],
+   "note": ""
+  },
+  {
+   "n": "Renault Kiger",
+   "b": "Renault",
+   "ac": [
+    75000,
+    35000
+   ],
+   "cd": [
+    60000,
+    35000
+   ],
+   "note": "Select turbo-petrol manual versions. CarDekho's 9 Dec table says ₹1 lakh."
+  },
+  {
+   "n": "Renault Kwid",
+   "b": "Renault",
+   "ac": [
+    40000,
+    15000
+   ],
+   "cd": [
+    40000,
+    15000
+   ],
+   "note": "Not in Kerala, Assam, Karnataka, Odisha, Uttarakhand, Telangana, Chhattisgarh, Arunachal Pradesh or Andhra Pradesh."
+  },
+  {
+   "n": "Nissan Tekton",
+   "b": "Nissan",
+   "ac": [
+    225000,
+    null
+   ],
+   "cd": [
+    295000,
+    null
+   ],
+   "cw": [
+    295000,
+    null
+   ],
+   "note": "Autocar India: the 1.3 turbo DCT Acenta and Tekna; includes ₹57,000 of accessories."
+  },
+  {
+   "n": "Nissan Gravite",
+   "b": "Nissan",
+   "ac": [
+    160000,
+    null
+   ],
+   "cw": [
+    100000,
+    null
+   ],
+   "note": "Autocar India: EZ-Shift versions in eastern India, ₹1.55 lakh elsewhere. CarWale counts a free CNG kit."
+  },
+  {
+   "n": "Nissan Magnite",
+   "b": "Nissan",
+   "ac": [
+    140000,
+    20000
+   ],
+   "cd": [
+    140000,
+    null
+   ],
+   "cw": [
+    135000,
+    null
+   ],
+   "note": "Select versions. CarWale counts a free CNG kit."
+  },
+  {
+   "n": "Citroen Aircross X",
+   "b": "Citroen",
+   "cd": [
+    185000,
+    null
+   ],
+   "note": ""
+  },
+  {
+   "n": "Jeep Grand Cherokee",
+   "b": "Jeep",
+   "ac": [
+    400000,
+    null
+   ],
+   "note": ""
+  },
+  {
+   "n": "Jeep Meridian",
+   "b": "Jeep",
+   "ac": [
+    165000,
+    null
+   ],
+   "note": "Select versions."
+  },
+  {
+   "n": "Jeep Compass",
+   "b": "Jeep",
+   "ac": [
+    155000,
+    null
+   ],
+   "note": "Select versions."
+  }
  ]
 }
