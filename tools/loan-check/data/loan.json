@@ -1,26 +1,172 @@
 {
   "meta": {
-    "date": "2026-12-15",
-    "repo": {"rate": 6.0, "date": "2026-12-04"},
-    "bank_options": [8, 8.5, 9, 9.5, 10],
+    "date": "2026-12-18",
+    "repo": {
+      "rate": 6.0,
+      "date": "2026-12-04"
+    },
     "bank_default": 9,
     "bank_fee_default": 5000,
-    "bank_note": "After the RBI raised the repo rate to 6% on 4 December 2026, published starting rates for new-car loans run from about 7.7% at some public-sector banks to about 8.4–8.9% at the big private banks (Upstox; Daily Financial). CarWale's loan page says 8% onwards. Your credit score and the tenure decide where you land.",
-    "fee_note": "Bank processing fees run from about ₹750–₹1,500 (SBI, as reported) to 0.5% of the loan, ₹3,500–₹8,000 (HDFC Bank's own page), or up to ₹8,500 (ICICI Bank's own page), plus GST.",
+    "bank_note": "Published starting rates for new-car loans after the RBI raised the repo rate on 4 December 2026: public-sector banks from 8.00% (IDBI Bank) to 8.35% (Bank of Baroda), HDFC Bank and ICICI Bank 8.40%, SBI 8.45–8.55%, Axis Bank 8.85% (Paisabazaar's table of 9 December, reported by Goodreturns and Zee Business; Upstox's table of 4 December has the same private-bank rates, and public-sector rates 0.50 points lower, before they rose). Starting rates go to the best credit scores, so yours may be higher. NBFCs and carmakers' finance arms rarely publish rates: their offers are what this checks.",
+    "fee_note": "Processing fees, plus GST: none at Bank of Maharashtra and Indian Bank, and none at Central Bank of India until 31 December; ₹2,500 at IDBI Bank; 0.5% up to ₹5,000 at UCO Bank; 0.5% (₹3,500 to ₹8,000) at HDFC Bank; up to ₹8,500 at ICICI Bank; up to 2% at Axis Bank.",
     "kfs": "Since 1 October 2024, every lender must give you a Key Facts Statement before you sign a car loan, with the annual percentage rate (APR: interest plus all charges, as a yearly rate) and the full repayment schedule (RBI circular of 15 April 2024).",
     "foreclosure": "Fixed-rate car loans can charge for paying off early. ICICI Bank, for example, charges 2% plus GST if you close the loan between 13 and 24 months, and nothing after 24 months.",
     "sources": [
-      {"name": "RBI, Key Facts Statement for loans and advances (circular of 15 Apr 2024)", "url": "https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663", "used_for": "APR and repayment schedule must be disclosed for retail loans from 1 Oct 2024"},
-      {"name": "Vinod Kothari Consultants, RBI mandates KFS for retail and MSME loans (Apr 2024)", "url": "https://vinodkothari.com/wp-content/uploads/2024/04/Transparency-in-lending_-RBI-Mandates-KFS-for-Retail-and-MSME-Loans.pdf", "used_for": "second source: KFS covers car loans; APR includes all charges"},
-      {"name": "RBI, monetary policy statement (4 Dec 2026)", "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116", "used_for": "repo rate raised to 6.00%"},
-      {"name": "Moneylife, RBI raises repo rate by 50 bps to 6% (4 Dec 2026)", "url": "https://www.moneylife.in/article/rbi-raises-repo-rate-by-50bps-to-6-percentage-retains-calibrated-tightening-stance/82355.html", "used_for": "second source for the repo rate"},
-      {"name": "Upstox, lowest car loan rates in December 2026 after the rate hike", "url": "https://upstox.com/news/personal-finance/loans-and-credit/lowest-car-loan-rates-in-december-2026-what-major-banks-are-offering-after-50-bps-rate-hike/article-204497/", "used_for": "bank starting rates, December 2026"},
-      {"name": "Daily Financial, lowest car loan rates in December 2026", "url": "https://dailyfinancial.in/lowest-car-loan-rates-in-december-2026-public-banks-start-at-7-70-but-floating-rates-are-set-to-rise-after-the-rbi-hike/", "used_for": "second source: public banks from 7.70%"},
-      {"name": "CarWale, car loans", "url": "https://www.carwale.com/car-loan/", "used_for": "new-car loans 8% onwards, on monthly reducing balance"},
-      {"name": "HDFC Bank, car loan fees and charges (Sep 2026)", "url": "https://www.hdfc.bank.in/telugu/car-loan/interest-rates-and-charges", "used_for": "processing fee 0.5%, ₹3,500 to ₹8,000"},
-      {"name": "ICICI Bank, car loan service charges", "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges", "used_for": "processing fee up to ₹8,500; foreclosure 2% between 13 and 24 months"},
-      {"name": "Business Standard, two rates for loan against same car?", "url": "https://www.business-standard.com/article/pf/two-rates-for-loan-against-same-car-114063000032_1.html", "used_for": "flat rates quoted by dealers vs reducing rates"},
-      {"name": "Kotak Mahindra Bank, flat rate vs reducing balance", "url": "https://www.kotak.com/en/stories-in-focus/flat-rate-vs-reducing-balance-method-learn-how-bank-loans-work.html", "used_for": "second source: how flat-rate interest is charged"}
+      {
+        "name": "RBI, Key Facts Statement for loans and advances (circular of 15 Apr 2024)",
+        "url": "https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663",
+        "used_for": "APR and repayment schedule must be disclosed for retail loans from 1 Oct 2024"
+      },
+      {
+        "name": "Vinod Kothari Consultants, RBI mandates KFS for retail and MSME loans (Apr 2024)",
+        "url": "https://vinodkothari.com/wp-content/uploads/2024/04/Transparency-in-lending_-RBI-Mandates-KFS-for-Retail-and-MSME-Loans.pdf",
+        "used_for": "second source: KFS covers car loans; APR includes all charges"
+      },
+      {
+        "name": "RBI, monetary policy statement (4 Dec 2026)",
+        "url": "https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116",
+        "used_for": "repo rate raised to 6.00%"
+      },
+      {
+        "name": "Moneylife, RBI raises repo rate by 50 bps to 6% (4 Dec 2026)",
+        "url": "https://www.moneylife.in/article/rbi-raises-repo-rate-by-50bps-to-6-percentage-retains-calibrated-tightening-stance/82355.html",
+        "used_for": "second source for the repo rate"
+      },
+      {
+        "name": "Upstox, lowest car loan rates in December 2026 after the rate hike",
+        "url": "https://upstox.com/news/personal-finance/loans-and-credit/lowest-car-loan-rates-in-december-2026-what-major-banks-are-offering-after-50-bps-rate-hike/article-204497/",
+        "used_for": "bank starting rates on 4 December 2026, before banks passed on the repo rise"
+      },
+      {
+        "name": "Goodreturns, car loan interest rates Dec 2026 (Paisabazaar's table as of 9 Dec)",
+        "url": "https://www.goodreturns.in/personal-finance/car-loan-interest-rates-dec-2026-get-rs-5-lac-car-loan-at-8-interest-check-latest-emi-processi-1553917.html",
+        "used_for": "lender starting rates and processing fees after the repo rise"
+      },
+      {
+        "name": "Zee Business, car loan interest rates December 2026, bank-wise EMIs (9 Dec)",
+        "url": "https://www.zeebiz.com/personal-finance/news-car-loan-interest-rates-december-2026-bank-wise-emi-406939",
+        "used_for": "second source: public-sector starting rates and fees"
+      },
+      {
+        "name": "CarWale, car loans",
+        "url": "https://www.carwale.com/car-loan/",
+        "used_for": "new-car loans 8% onwards, on monthly reducing balance"
+      },
+      {
+        "name": "HDFC Bank, car loan fees and charges (Sep 2026)",
+        "url": "https://www.hdfc.bank.in/telugu/car-loan/interest-rates-and-charges",
+        "used_for": "processing fee 0.5%, ₹3,500 to ₹8,000"
+      },
+      {
+        "name": "ICICI Bank, car loan service charges",
+        "url": "https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges",
+        "used_for": "processing fee up to ₹8,500; foreclosure 2% between 13 and 24 months"
+      },
+      {
+        "name": "Business Standard, two rates for loan against same car?",
+        "url": "https://www.business-standard.com/article/pf/two-rates-for-loan-against-same-car-114063000032_1.html",
+        "used_for": "flat rates quoted by dealers vs reducing rates"
+      },
+      {
+        "name": "Kotak Mahindra Bank, flat rate vs reducing balance",
+        "url": "https://www.kotak.com/en/stories-in-focus/flat-rate-vs-reducing-balance-method-learn-how-bank-loans-work.html",
+        "used_for": "second source: how flat-rate interest is charged"
+      }
+    ],
+    "lenders_as_of": "2026-12-09",
+    "lenders": [
+      {
+        "key": "idbi",
+        "name": "IDBI Bank",
+        "from": 8.0,
+        "to": 9.15,
+        "use": 8.0,
+        "fee": "₹2,500",
+        "src": "Goodreturns; Zee Business (Paisabazaar's table, 9 Dec)"
+      },
+      {
+        "key": "bom",
+        "name": "Bank of Maharashtra",
+        "from": 8.2,
+        "to": 12.5,
+        "use": 8.2,
+        "fee": "none",
+        "src": "Goodreturns; Zee Business; Upstox had 7.70% on 4 Dec, before the rise"
+      },
+      {
+        "key": "uco",
+        "name": "UCO Bank",
+        "from": 8.2,
+        "to": 10.75,
+        "use": 8.2,
+        "fee": "0.5%, up to ₹5,000",
+        "src": "Goodreturns; Zee Business; Upstox had 7.70% on 4 Dec, before the rise"
+      },
+      {
+        "key": "central",
+        "name": "Central Bank of India",
+        "from": 8.25,
+        "to": null,
+        "use": 8.25,
+        "fee": "none until 31 Dec",
+        "src": "Goodreturns; Zee Business"
+      },
+      {
+        "key": "indian",
+        "name": "Indian Bank",
+        "from": 8.25,
+        "to": null,
+        "use": 8.25,
+        "fee": "none",
+        "src": "Goodreturns; Zee Business; Upstox had 7.75% on 4 Dec, before the rise"
+      },
+      {
+        "key": "bob",
+        "name": "Bank of Baroda",
+        "from": 8.35,
+        "to": 12.05,
+        "use": 8.35,
+        "fee": null,
+        "src": "Goodreturns; Zee Business; Upstox had 7.85% on 4 Dec, before the rise"
+      },
+      {
+        "key": "hdfc",
+        "name": "HDFC Bank",
+        "from": 8.4,
+        "to": null,
+        "use": 8.4,
+        "fee": "0.5%, ₹3,500 to ₹8,000",
+        "src": "Upstox (4 Dec); Goodreturns (8 Dec); fee from HDFC Bank's page"
+      },
+      {
+        "key": "icici",
+        "name": "ICICI Bank",
+        "from": 8.4,
+        "to": null,
+        "use": 8.4,
+        "fee": "up to ₹8,500",
+        "note": "for tenures over 3 years",
+        "src": "Upstox (4 Dec); Goodreturns (8 Dec); fee from ICICI Bank's page"
+      },
+      {
+        "key": "sbi",
+        "name": "State Bank of India",
+        "from": 8.45,
+        "to": 9.5,
+        "use": 8.55,
+        "fee": null,
+        "note": "sources differ: 8.45% (Paisabazaar, 9 Dec) or 8.55% (Upstox, 4 Dec); this uses 8.55%",
+        "src": "Goodreturns; Upstox"
+      },
+      {
+        "key": "axis",
+        "name": "Axis Bank",
+        "from": 8.85,
+        "to": 11.7,
+        "use": 8.85,
+        "fee": "up to 2%",
+        "src": "Upstox (4 Dec); Goodreturns (9 Dec)"
+      }
     ]
   }
 }

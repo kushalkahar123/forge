@@ -1,7 +1,7 @@
 # Loan Check: Forge brief
 
 Status: Live · Link: https://claude.ai/artifact/Fb9bYSANhZEa9MWGD2VPLT · Artifact: 762486d0-5533-4579-9a9c-5655bb2c90b0
-Built: 2026-12-15 · Updated: 2026-12-15 · Data as of: 2026-12-15
+Built: 2026-12-15 · Updated: 2026-12-18 · Data as of: 2026-12-09 (lender rates), checked 2026-12-18
 
 ## Raw idea
 > Is this car loan a good deal? (flat-rate quotes, fees, true yearly rate, against bank rates) (queued in hq/loop.md)
@@ -34,12 +34,12 @@ Flat-rate quotes and "0% finance" are still how dealers sell car loans, and a "7
   6. Bank at 8% over 7 years.
   7. 9% reducing with the bank's fee: about the same as the bank.
   8. No loan amount; fees bigger than the loan.
-- Inputs: loan amount, tenure (3 to 7 years), rate quoted, flat or reducing, EMI on the quote (optional), fees, advance EMIs (0 to 3), discount given up; bank rate (8 to 10%) and bank fees.
-- Logic: flat EMI = (loan + loan × rate × years) / months; reducing EMI by the standard formula; a quoted EMI replaces the computed one. True yearly rate = 12 × the monthly rate at which the EMIs still to pay are worth what you actually get (loan − fees − discount given up − advance EMIs), found by bisection, the way a Key Facts Statement's APR is worked out. Verdict on total paid against the bank, "about the same" within the larger of ₹1,000 or 0.2% of the loan. EMI to ask for = (bank total − fees − discount given up) / months. A quoted EMI is flagged when its rate is more than 0.25 points off the quoted rate.
+- Inputs: loan amount, tenure (1 to 8 years), rate quoted, flat or reducing, EMI on the quote (optional), fees, advance EMIs (0 to 3), discount given up; the bank loan to compare with: a lender's published starting rate (10 lenders) or any rate from 5 to 20%, and bank fees.
+- Logic: flat EMI = (loan + loan × rate × years) / months; reducing EMI by the standard formula; a quoted EMI replaces the computed one. True yearly rate = 12 × the monthly rate at which the EMIs still to pay are worth what you actually get (loan − fees − discount given up − advance EMIs), found by bisection, the way a Key Facts Statement's APR is worked out. Verdict by the true yearly rates: what this offer costs in today's money at the bank loan's true rate, less the loan; within the larger of ₹1,000 or 0.2% of the loan it is "about the same". The rupee gap shown is the gap in total paid when it agrees with the verdict; when timing turns it round (more paid upfront, less later), the page says so and gives the gap in today's money. EMI to ask for = the EMI at which this offer's true yearly rate equals the bank loan's: (loan − fees − discount given up) / (annuity at the bank's true monthly rate over the EMIs still to pay + advance EMIs). A quoted EMI is flagged when its rate is more than 0.25 points off the quoted rate; one whose EMIs add up to less than the money you get is refused.
 - Output: the true yearly rate, why, EMI / interest and fees / against-the-bank tiles, the EMI to ask for, a side-by-side table with the bank, a flat-to-true table for the tenure, and tips (Key Facts Statement, prepayment charges, bank fees).
 - Aha: "7% flat" is about 12.5% a year; "0% finance" that costs the cash discount is a loan at about 6%.
-- MVP: Not now: floating rates, balloon and step-up loans, insurance bundled into the loan, prepayment scenarios, lender-by-lender rate lists.
-- Trust: the method is shown; the bank rate is the user's pick, with sourced ranges beside it; totals labelled as ignoring timing.
+- MVP: Not now: floating rates, balloon and step-up loans, insurance bundled into the loan, prepayment scenarios, NBFC and used-car loan rates (rarely published).
+- Trust: the method is shown; the bank rate is the user's pick or a lender's sourced starting rate, with the source beside it; totals labelled as ignoring timing, the verdict accounts for it.
 - Share: "The dealer's 7% is really 12.8% a year" is a sentence people forward.
 - Money hook: bank loan leads when the offer costs more.
 
@@ -50,8 +50,9 @@ Flat-rate quotes and "0% finance" are still how dealers sell car loans, and a "7
 | Vinod Kothari Consultants, RBI mandates KFS for retail and MSME loans | second source: KFS covers car loans; APR includes all charges | 2024-04 |
 | RBI, monetary policy statement | repo rate raised to 6.00% | 2026-12-04 |
 | Moneylife, RBI raises repo rate by 50 bps to 6% | second source for the repo rate | 2026-12-04 |
-| Upstox, lowest car loan rates in December 2026 | bank starting rates after the hike | 2026-12 |
-| Daily Financial, lowest car loan rates in December 2026 | second source: public banks from 7.70% | 2026-12 |
+| Upstox, lowest car loan rates in December 2026 | ten banks' starting rates on 4 Dec, before they passed on the repo rise | 2026-12-04 |
+| Goodreturns, car loan interest rates Dec 2026 (Paisabazaar's table) | starting rates and processing fees after the rise | 2026-12-09 |
+| Zee Business, car loan interest rates December 2026 | second source: public-sector starting rates and fees | 2026-12-09 |
 | CarWale, car loans | new-car loans from 8%, on monthly reducing balance | 2026-12-15 |
 | HDFC Bank, car loan fees and charges | processing fee 0.5%, ₹3,500 to ₹8,000 | 2026-09 |
 | ICICI Bank, car loan service charges | processing fee up to ₹8,500; foreclosure 2% between 13 and 24 months | 2026-12-15 |
@@ -59,15 +60,15 @@ Flat-rate quotes and "0% finance" are still how dealers sell car loans, and a "7
 | Kotak Mahindra Bank, flat rate vs reducing balance | second source: how flat-rate interest is charged | undated |
 
 Conflicts and how they were resolved:
-- Bank starting rates: Upstox and Daily Financial put public-sector banks at about 7.7% and the big private banks at 8.4–8.9% after the 4 December hike; CarWale says 8% onwards. Starting rates go to the best credit scores, so the tool doesn't pick one: the user picks 8 to 10%, default 9%, with the sourced range beside it.
-- Bank processing fees run from about ₹750 (SBI, as reported) to 0.5% of the loan (₹3,500 to ₹8,500 at HDFC Bank and ICICI Bank). The default ₹5,000 sits in the middle and is editable.
+- Bank starting rates moved after the 4 December repo rise. Upstox's table (4 Dec) and Paisabazaar's (9 Dec, reported by Goodreturns and Zee Business) agree on HDFC Bank and ICICI Bank (8.40%, fixed) and Axis Bank (8.85%); the public-sector banks' floating rates are exactly 0.50 points higher on 9 Dec (UCO and Bank of Maharashtra 7.70% to 8.20%, Indian Bank 7.75% to 8.25%, Bank of Baroda 7.85% to 8.35%), which is the rise passed on. The lender list uses the 9 Dec rates. SBI conflicts: 8.45% (Paisabazaar, 9 Dec) or 8.55% (Upstox, 4 Dec, fixed); the tool uses 8.55% and shows both. Canara Bank, Union Bank of India, Punjab National Bank and Bank of India raised their repo-linked rates by 0.50 points on 4 and 5 December, but no new car-loan rate was published by 9 Dec, so they are left out rather than guessed. Starting rates go to the best credit scores, so the default stays a rate the user picks (9%).
+- Processing fees, plus GST: none at Bank of Maharashtra and Indian Bank (and Central Bank of India until 31 Dec), ₹2,500 at IDBI Bank, 0.5% up to ₹5,000 at UCO Bank (Paisabazaar via Goodreturns and Zee Business); 0.5%, ₹3,500 to ₹8,000 at HDFC Bank and up to ₹8,500 at ICICI Bank (their own pages); up to 2% at Axis Bank. The default ₹5,000 stays editable. The earlier SBI fee figure had no source on file and is dropped.
 - CarDekho's loan pages carry no rates in the page and its loan site was blocked here, so no CarDekho figure is used.
 
-Refresh: edit `data/loan.json` (bank note, repo rate, fees, sources) and inline it with `inline_data.py`. Nothing is scraped; the maths needs no data.
+Refresh: edit `data/loan.json` (lenders with their starting rate, the rate used and sources; bank and fee notes; repo rate; sources) and inline it with `inline_data.py`. Nothing is scraped; the maths needs no data.
 
 ## QA
-2026-12-15 · phone, pane and desktop, light and dark · console errors: 0 · scenarios 9/9 passed
-Notes: on phones the rate and flat/reducing sit on one row (label shortened to "Rate quoted"); the ask reads "with the same fees and terms"; advance EMIs and a lost discount on a flat loan add "pushes it higher still".
+2026-12-18 · phone, pane and desktop, light and dark · console errors: 0 · scenarios 19/19 passed
+Notes: the verdict now goes by the true yearly rates (a 0% offer that costs a ₹65,000 discount was "₹10,400 less: a good offer" by totals; it is 9.6% against the bank's 9.7%, about the same); "An 8% flat rate" (was "A 8%"); an EMI that repays less than the loan is refused; v1's saved inputs still load.
 
 ## Launch kit
 - Name and tagline: Loan Check: what your car loan really costs.
@@ -91,3 +92,4 @@ Notes: on phones the rate and flat/reducing sit on one row (label shortened to "
 
 ## Changelog
 - 2026-12-15: v1 shipped.
+- 2026-12-18: verdict and "EMI to ask for" by true yearly rate; any bank rate (5 to 20%) or one of 10 lenders' published December starting rates; tenure 1 to 8 years; EMI guard; rates updated for the 4 Dec repo rise. QA 19/19.

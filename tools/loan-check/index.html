@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loan Check</title>
-<meta name="claude:search" content="Loan Check shows what a car loan offer in India really costs as a yearly rate, fees and all. Enter the loan, tenure, the rate and whether it is flat or reducing, the EMI on the quote, upfront fees, advance EMIs and any discount you give up. It converts dealer flat rates to a true yearly rate (APR), compares the total with a bank loan at a rate you choose, and tells you the EMI to ask for. Also called: flat vs reducing interest, car loan APR calculator.">
+<meta name="claude:search" content="Loan Check shows what a car loan offer in India really costs as a yearly rate, fees and all. Enter the loan, tenure (1 to 8 years), the flat or reducing rate, the quoted EMI, fees, advance EMIs and any discount given up. It turns dealer flat rates into a true yearly rate (APR), compares it with a bank loan at any rate or at the December 2026 starting rate of SBI, HDFC, ICICI, Axis, Bank of Baroda, IDBI, Bank of Maharashtra, UCO, Central Bank or Indian Bank, and gives the EMI to ask for. Also called: flat vs reducing interest, car loan APR calculator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Public+Sans:wght@400;600;700&display=swap">
@@ -53,6 +53,7 @@ legend,.label{display:block;font-weight:600;font-size:16px;margin-bottom:6px;pad
 .seg label:has(input:checked){background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .seg label:has(input:focus-visible){outline:3px solid var(--accent);outline-offset:2px}
 input[type=number]{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-height:44px;font-variant-numeric:tabular-nums}
+select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;width:100%;min-height:44px}
 .money,.pct{position:relative;display:block}
 .money input{padding-left:1.7em}
 .money::before{content:"₹";position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
@@ -139,16 +140,8 @@ claude-header .hd .promise{flex:none}
             <h2>The offer</h2>
             <div class="field"><label class="label" for="amt">Loan amount</label>
               <span class="money"><input type="number" id="amt" inputmode="numeric" min="0" step="10000"></span></div>
-            <fieldset>
-              <legend>Tenure</legend>
-              <div class="seg">
-                <label><input type="radio" name="ten" id="ten-3" value="3">3 years</label>
-                <label><input type="radio" name="ten" id="ten-4" value="4">4 years</label>
-                <label><input type="radio" name="ten" id="ten-5" value="5">5 years</label>
-                <label><input type="radio" name="ten" id="ten-6" value="6">6 years</label>
-                <label><input type="radio" name="ten" id="ten-7" value="7">7 years</label>
-              </div>
-            </fieldset>
+            <div class="field"><label class="label" for="ten">Tenure</label>
+              <select id="ten" style="max-width:16rem"></select></div>
             <div class="pair rate">
               <div class="field"><label class="label" for="rate">Rate quoted</label>
                 <span class="pct"><input type="number" id="rate" inputmode="decimal" min="0" max="30" step="0.05"></span></div>
@@ -182,10 +175,11 @@ claude-header .hd .promise{flex:none}
           </div>
           <div class="group">
             <h2>Compare with a bank loan</h2>
-            <fieldset>
-              <legend>Bank's rate, on reducing balance</legend>
-              <div class="seg" id="bankSeg"></div>
-            </fieldset>
+            <div class="field"><label class="label" for="lender">Lender</label>
+              <select id="lender" style="max-width:24rem"></select></div>
+            <div class="field"><label class="label" for="bank">Bank's rate, on reducing balance</label>
+              <span class="pct" style="max-width:10rem"><input type="number" id="bank" inputmode="decimal" min="5" max="20" step="0.05"></span>
+              <p class="note" id="lenderNote"></p></div>
             <p class="note" id="bankNote"></p>
             <div class="field"><label class="label" for="bfee">Bank's fees</label>
               <span class="money" style="max-width:16rem"><input type="number" id="bfee" inputmode="numeric" min="0" step="500"></span>
@@ -226,8 +220,8 @@ claude-header .hd .promise{flex:none}
         <li>A flat rate charges interest on the full loan for every year of the tenure, even as you pay it down. The EMI is the loan plus that interest, divided by the number of months.</li>
         <li>A reducing rate charges interest only on what you still owe each month, which is how banks quote.</li>
         <li>The true yearly rate is the reducing rate that matches what you actually get and pay: the loan, less the fees, any EMIs paid in advance and any discount you give up, against the EMIs you pay each month. It's the APR a Key Facts Statement shows, worked out the same way as a bank's rate.</li>
-        <li>The comparison adds up everything you pay over the tenure, for this offer and for a bank loan of the same amount and tenure.</li>
-        <li>"Ask for an EMI of" is the EMI at which this offer would cost the same in total as the bank loan.</li>
+        <li>The comparison adds up everything you pay over the tenure, for this offer and for a bank loan of the same amount and tenure. The verdict goes by the two true yearly rates, so money paid upfront counts for more than money paid years later; within ₹1,000 (or 0.2% of the loan) in today's money, it calls them the same.</li>
+        <li>"Ask for an EMI of" is the EMI at which this offer's true yearly rate equals the bank loan's, with the same fees, advance EMIs and discount given up.</li>
       </ol>
     </div>
   </section>
@@ -267,7 +261,7 @@ claude-header .hd .promise{flex:none}
 </footer>
 <div id="sticky" aria-hidden="true"><span id="stickyText"></span><a href="#answer">See why</a></div>
 
-<script type="application/json" id="data">{"meta":{"date":"2026-12-15","repo":{"rate":6.0,"date":"2026-12-04"},"bank_options":[8,8.5,9,9.5,10],"bank_default":9,"bank_fee_default":5000,"bank_note":"After the RBI raised the repo rate to 6% on 4 December 2026, published starting rates for new-car loans run from about 7.7% at some public-sector banks to about 8.4–8.9% at the big private banks (Upstox; Daily Financial). CarWale's loan page says 8% onwards. Your credit score and the tenure decide where you land.","fee_note":"Bank processing fees run from about ₹750–₹1,500 (SBI, as reported) to 0.5% of the loan, ₹3,500–₹8,000 (HDFC Bank's own page), or up to ₹8,500 (ICICI Bank's own page), plus GST.","kfs":"Since 1 October 2024, every lender must give you a Key Facts Statement before you sign a car loan, with the annual percentage rate (APR: interest plus all charges, as a yearly rate) and the full repayment schedule (RBI circular of 15 April 2024).","foreclosure":"Fixed-rate car loans can charge for paying off early. ICICI Bank, for example, charges 2% plus GST if you close the loan between 13 and 24 months, and nothing after 24 months.","sources":[{"name":"RBI, Key Facts Statement for loans and advances (circular of 15 Apr 2024)","url":"https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663","used_for":"APR and repayment schedule must be disclosed for retail loans from 1 Oct 2024"},{"name":"Vinod Kothari Consultants, RBI mandates KFS for retail and MSME loans (Apr 2024)","url":"https://vinodkothari.com/wp-content/uploads/2024/04/Transparency-in-lending_-RBI-Mandates-KFS-for-Retail-and-MSME-Loans.pdf","used_for":"second source: KFS covers car loans; APR includes all charges"},{"name":"RBI, monetary policy statement (4 Dec 2026)","url":"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116","used_for":"repo rate raised to 6.00%"},{"name":"Moneylife, RBI raises repo rate by 50 bps to 6% (4 Dec 2026)","url":"https://www.moneylife.in/article/rbi-raises-repo-rate-by-50bps-to-6-percentage-retains-calibrated-tightening-stance/82355.html","used_for":"second source for the repo rate"},{"name":"Upstox, lowest car loan rates in December 2026 after the rate hike","url":"https://upstox.com/news/personal-finance/loans-and-credit/lowest-car-loan-rates-in-december-2026-what-major-banks-are-offering-after-50-bps-rate-hike/article-204497/","used_for":"bank starting rates, December 2026"},{"name":"Daily Financial, lowest car loan rates in December 2026","url":"https://dailyfinancial.in/lowest-car-loan-rates-in-december-2026-public-banks-start-at-7-70-but-floating-rates-are-set-to-rise-after-the-rbi-hike/","used_for":"second source: public banks from 7.70%"},{"name":"CarWale, car loans","url":"https://www.carwale.com/car-loan/","used_for":"new-car loans 8% onwards, on monthly reducing balance"},{"name":"HDFC Bank, car loan fees and charges (Sep 2026)","url":"https://www.hdfc.bank.in/telugu/car-loan/interest-rates-and-charges","used_for":"processing fee 0.5%, ₹3,500 to ₹8,000"},{"name":"ICICI Bank, car loan service charges","url":"https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges","used_for":"processing fee up to ₹8,500; foreclosure 2% between 13 and 24 months"},{"name":"Business Standard, two rates for loan against same car?","url":"https://www.business-standard.com/article/pf/two-rates-for-loan-against-same-car-114063000032_1.html","used_for":"flat rates quoted by dealers vs reducing rates"},{"name":"Kotak Mahindra Bank, flat rate vs reducing balance","url":"https://www.kotak.com/en/stories-in-focus/flat-rate-vs-reducing-balance-method-learn-how-bank-loans-work.html","used_for":"second source: how flat-rate interest is charged"}]}}</script>
+<script type="application/json" id="data">{"meta":{"date":"2026-12-18","repo":{"rate":6.0,"date":"2026-12-04"},"bank_default":9,"bank_fee_default":5000,"bank_note":"Published starting rates for new-car loans after the RBI raised the repo rate on 4 December 2026: public-sector banks from 8.00% (IDBI Bank) to 8.35% (Bank of Baroda), HDFC Bank and ICICI Bank 8.40%, SBI 8.45–8.55%, Axis Bank 8.85% (Paisabazaar's table of 9 December, reported by Goodreturns and Zee Business; Upstox's table of 4 December has the same private-bank rates, and public-sector rates 0.50 points lower, before they rose). Starting rates go to the best credit scores, so yours may be higher. NBFCs and carmakers' finance arms rarely publish rates: their offers are what this checks.","fee_note":"Processing fees, plus GST: none at Bank of Maharashtra and Indian Bank, and none at Central Bank of India until 31 December; ₹2,500 at IDBI Bank; 0.5% up to ₹5,000 at UCO Bank; 0.5% (₹3,500 to ₹8,000) at HDFC Bank; up to ₹8,500 at ICICI Bank; up to 2% at Axis Bank.","kfs":"Since 1 October 2024, every lender must give you a Key Facts Statement before you sign a car loan, with the annual percentage rate (APR: interest plus all charges, as a yearly rate) and the full repayment schedule (RBI circular of 15 April 2024).","foreclosure":"Fixed-rate car loans can charge for paying off early. ICICI Bank, for example, charges 2% plus GST if you close the loan between 13 and 24 months, and nothing after 24 months.","sources":[{"name":"RBI, Key Facts Statement for loans and advances (circular of 15 Apr 2024)","url":"https://rbi.org.in/scripts/NotificationUser.aspx?Id=12663","used_for":"APR and repayment schedule must be disclosed for retail loans from 1 Oct 2024"},{"name":"Vinod Kothari Consultants, RBI mandates KFS for retail and MSME loans (Apr 2024)","url":"https://vinodkothari.com/wp-content/uploads/2024/04/Transparency-in-lending_-RBI-Mandates-KFS-for-Retail-and-MSME-Loans.pdf","used_for":"second source: KFS covers car loans; APR includes all charges"},{"name":"RBI, monetary policy statement (4 Dec 2026)","url":"https://rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116","used_for":"repo rate raised to 6.00%"},{"name":"Moneylife, RBI raises repo rate by 50 bps to 6% (4 Dec 2026)","url":"https://www.moneylife.in/article/rbi-raises-repo-rate-by-50bps-to-6-percentage-retains-calibrated-tightening-stance/82355.html","used_for":"second source for the repo rate"},{"name":"Upstox, lowest car loan rates in December 2026 after the rate hike","url":"https://upstox.com/news/personal-finance/loans-and-credit/lowest-car-loan-rates-in-december-2026-what-major-banks-are-offering-after-50-bps-rate-hike/article-204497/","used_for":"bank starting rates on 4 December 2026, before banks passed on the repo rise"},{"name":"Goodreturns, car loan interest rates Dec 2026 (Paisabazaar's table as of 9 Dec)","url":"https://www.goodreturns.in/personal-finance/car-loan-interest-rates-dec-2026-get-rs-5-lac-car-loan-at-8-interest-check-latest-emi-processi-1553917.html","used_for":"lender starting rates and processing fees after the repo rise"},{"name":"Zee Business, car loan interest rates December 2026, bank-wise EMIs (9 Dec)","url":"https://www.zeebiz.com/personal-finance/news-car-loan-interest-rates-december-2026-bank-wise-emi-406939","used_for":"second source: public-sector starting rates and fees"},{"name":"CarWale, car loans","url":"https://www.carwale.com/car-loan/","used_for":"new-car loans 8% onwards, on monthly reducing balance"},{"name":"HDFC Bank, car loan fees and charges (Sep 2026)","url":"https://www.hdfc.bank.in/telugu/car-loan/interest-rates-and-charges","used_for":"processing fee 0.5%, ₹3,500 to ₹8,000"},{"name":"ICICI Bank, car loan service charges","url":"https://www.icici.bank.in/personal-banking/loans/car-loan/service-charges","used_for":"processing fee up to ₹8,500; foreclosure 2% between 13 and 24 months"},{"name":"Business Standard, two rates for loan against same car?","url":"https://www.business-standard.com/article/pf/two-rates-for-loan-against-same-car-114063000032_1.html","used_for":"flat rates quoted by dealers vs reducing rates"},{"name":"Kotak Mahindra Bank, flat rate vs reducing balance","url":"https://www.kotak.com/en/stories-in-focus/flat-rate-vs-reducing-balance-method-learn-how-bank-loans-work.html","used_for":"second source: how flat-rate interest is charged"}],"lenders_as_of":"2026-12-09","lenders":[{"key":"idbi","name":"IDBI Bank","from":8.0,"to":9.15,"use":8.0,"fee":"₹2,500","src":"Goodreturns; Zee Business (Paisabazaar's table, 9 Dec)"},{"key":"bom","name":"Bank of Maharashtra","from":8.2,"to":12.5,"use":8.2,"fee":"none","src":"Goodreturns; Zee Business; Upstox had 7.70% on 4 Dec, before the rise"},{"key":"uco","name":"UCO Bank","from":8.2,"to":10.75,"use":8.2,"fee":"0.5%, up to ₹5,000","src":"Goodreturns; Zee Business; Upstox had 7.70% on 4 Dec, before the rise"},{"key":"central","name":"Central Bank of India","from":8.25,"to":null,"use":8.25,"fee":"none until 31 Dec","src":"Goodreturns; Zee Business"},{"key":"indian","name":"Indian Bank","from":8.25,"to":null,"use":8.25,"fee":"none","src":"Goodreturns; Zee Business; Upstox had 7.75% on 4 Dec, before the rise"},{"key":"bob","name":"Bank of Baroda","from":8.35,"to":12.05,"use":8.35,"fee":null,"src":"Goodreturns; Zee Business; Upstox had 7.85% on 4 Dec, before the rise"},{"key":"hdfc","name":"HDFC Bank","from":8.4,"to":null,"use":8.4,"fee":"0.5%, ₹3,500 to ₹8,000","src":"Upstox (4 Dec); Goodreturns (8 Dec); fee from HDFC Bank's page"},{"key":"icici","name":"ICICI Bank","from":8.4,"to":null,"use":8.4,"fee":"up to ₹8,500","note":"for tenures over 3 years","src":"Upstox (4 Dec); Goodreturns (8 Dec); fee from ICICI Bank's page"},{"key":"sbi","name":"State Bank of India","from":8.45,"to":9.5,"use":8.55,"fee":null,"note":"sources differ: 8.45% (Paisabazaar, 9 Dec) or 8.55% (Upstox, 4 Dec); this uses 8.55%","src":"Goodreturns; Upstox"},{"key":"axis","name":"Axis Bank","from":8.85,"to":11.7,"use":8.85,"fee":"up to 2%","src":"Upstox (4 Dec); Goodreturns (9 Dec)"}]}}</script>
 <script>
 {
 /* kit:js (scripts/kit.py writes this block; edit it there) */
@@ -312,7 +306,8 @@ claude-header .hd .promise{flex:none}
   const D = JSON.parse($('#data').textContent);
   const M = D.meta;
   const KEY = 'loan-check:inputs';
-  const DEF = {amt: 800000, ten: 5, rate: 7, type: 'flat', emi: 0, fees: 5000, adv: 0, lost: 0, bank: M.bank_default, bfee: M.bank_fee_default};
+  const LEND = Object.fromEntries(M.lenders.map(l => [l.key, l]));
+  const DEF = {amt: 800000, ten: 5, rate: 7, type: 'flat', emi: 0, fees: 5000, adv: 0, lost: 0, lender: '', bank: M.bank_default, bfee: M.bank_fee_default};
 
   /* ---------- pure logic ---------- */
   const emiFlat = (P, r, n) => (P + P * r / 100 * n / 12) / n;
@@ -333,6 +328,8 @@ claude-header .hd .promise{flex:none}
     const E = s.emi > 0 ? s.emi : fromRate;
     const got = P - s.fees - s.lost - s.adv * E;
     if (!(got > 0)) return {err: 'got'};
+    if (E * n < P - s.fees - s.lost - 0.5) return {err: 'emi', E, n};   // the EMIs repay less than you get: not this loan
+    if (!(s.bfee < P)) return {err: 'bfee'};
     const apr = yearly(got, E, n - s.adv);
     const paid = s.fees + s.lost + E * n;
     const Eb = emiRed(P, s.bank, n);
@@ -340,23 +337,32 @@ claude-header .hd .promise{flex:none}
     const bankApr = yearly(P - s.bfee, Eb, n);
     const diff = paid - bankPaid;
     const tol = Math.max(1000, P * 0.002);
-    const matchE = (bankPaid - s.fees - s.lost) / n;
+    // today's value of what this offer costs, at the bank loan's true rate, less the loan: above 0 means dearer than the bank
+    const ib = bankApr / 1200;
+    const pv = s.fees + s.lost + s.adv * E + E * annuity(ib, n - s.adv) - P;
+    // the EMI at which this offer's true yearly rate equals the bank loan's
+    const matchE = (P - s.fees - s.lost) / (annuity(ib, n - s.adv) + s.adv);
     // what the quoted EMI implies, if the user gave one
     const implFlat = (E * n - P) / P / s.ten * 100;
     const implRed = yearly(P, E, n);
     const mismatch = s.emi > 0 && Math.abs((s.type === 'flat' ? implFlat : implRed) - s.rate) > 0.25;
-    return {P, n, E, fromRate, got, apr, paid, cost: paid - P, Eb, bankPaid, bankCost: bankPaid - P, bankApr, diff, tol,
-      verdict: diff > tol ? 'more' : diff < -tol ? 'less' : 'same', matchE, implFlat, implRed, mismatch};
+    const verdict = pv > tol ? 'more' : pv < -tol ? 'less' : 'same';
+    // the rupee gap in total paid agrees with the verdict, or timing turns it round (more paid upfront, less later)
+    const agree = (verdict === 'more' && diff > tol) || (verdict === 'less' && diff < -tol);
+    return {P, n, E, fromRate, got, apr, paid, cost: paid - P, Eb, bankPaid, bankCost: bankPaid - P, bankApr, diff, tol, pv,
+      verdict, agree, matchE, implFlat, implRed, mismatch};
   }
 
   const flatToTrue = (f, n) => yearly(100, emiFlat(100, f, n), n);
 
   /* ---------- rendering ---------- */
   const S = Object.assign({}, DEF, store.get(KEY, {}));
-  if (![3, 4, 5, 6, 7].includes(S.ten)) S.ten = DEF.ten;
+  if (![1, 2, 3, 4, 5, 6, 7, 8].includes(S.ten)) S.ten = DEF.ten;
   if (!['flat', 'red'].includes(S.type)) S.type = DEF.type;
   if (![0, 1, 2, 3].includes(S.adv)) S.adv = DEF.adv;
-  if (!M.bank_options.includes(S.bank)) S.bank = DEF.bank;
+  if (S.lender && !LEND[S.lender]) S.lender = '';
+  if (S.lender) S.bank = LEND[S.lender].use;
+  if (!(S.bank >= 5 && S.bank <= 20)) S.bank = DEF.bank;
   for (const k of ['amt', 'rate', 'emi', 'fees', 'lost', 'bfee']) if (!(S[k] >= 0)) S[k] = DEF[k];
   const isExample = () => Object.keys(DEF).every(k => S[k] === DEF[k]);
   const typeText = () => S.type === 'flat' ? 'flat' : 'on reducing balance';
@@ -365,11 +371,13 @@ claude-header .hd .promise{flex:none}
     const card = (h, w) => `<div class="card"><p class="head" id="headline">${esc(h)}</p><p class="why" id="why">${esc(w)}</p></div>`;
     if (R.err === 'amt') return card('Enter the loan amount', 'Add the amount you will borrow to see what the offer really costs.');
     if (R.err === 'got') return card('Check the fees', 'The fees, advance EMIs and discount given up add up to more than the loan. Enter them in rupees.');
+    if (R.err === 'emi') return card('Check the EMI', `${R.n} EMIs of ${inr(R.E)} come to ${money(R.E * R.n)}, less than the ${money(S.amt - S.fees - S.lost)} you get from this loan. Enter the EMI on the quote, or leave it blank to work it out from the rate.`);
+    if (R.err === 'bfee') return card("Check the bank's fees", "The bank's fees are as much as the loan. Enter them in rupees.");
     const head = R.apr < 0.05 ? 'Really 0% a year' : `Really ${pct(R.apr)} a year`;
-    const bank = `a bank loan at ${rateText(S.bank)}`;
+    const bank = bankText();
     const parts = [];
     const off = S.emi > 0 && R.mismatch;
-    if (S.type === 'flat' && S.rate > 0 && !off) parts.push(`A ${rateText(S.rate)} flat rate charges interest on the full ${money(R.P)} for all ${S.ten} years, even as you pay it down.`);
+    if (S.type === 'flat' && S.rate > 0 && !off) parts.push(`${/^8|^1[18][.%]/.test(rateText(S.rate)) ? 'An' : 'A'} ${rateText(S.rate)} flat rate charges interest on the full ${money(R.P)} for all ${S.ten} years, even as you pay it down.`);
     if (off) parts.push(`The EMI on the quote works out to ${pct(S.type === 'flat' ? R.implFlat : R.implRed)} ${typeText()}, not the ${rateText(S.rate)} quoted.`);
     const extras = [];
     if (S.fees) extras.push('fees');
@@ -378,9 +386,11 @@ claude-header .hd .promise{flex:none}
     const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
     if (extras.length && S.type === 'red' && !off) parts.push(`With ${list(extras)}, the ${rateText(S.rate)} becomes ${pct(R.apr)}.`);
     if (S.type === 'flat' && (S.adv || S.lost) && !off) parts.push(`${S.adv ? `Paying ${S.adv} EMI${S.adv > 1 ? 's' : ''} upfront` : 'Giving up the discount'}${S.adv && S.lost ? ' and giving up the discount' : ''} pushes it higher still.`);
-    if (R.verdict === 'more') parts.push(`In all, it costs ${money(R.diff)} more than ${bank}.`);
-    else if (R.verdict === 'less') parts.push(`In all, it costs ${money(-R.diff)} less than ${bank}: a good offer.`);
-    else parts.push(`In all, it costs about the same as ${bank}.`);
+    const vs = `${pct(R.apr)} a year against ${pct(R.bankApr)}`;
+    if (R.verdict === 'same') parts.push(`In all, it costs about the same as ${bank}.`);
+    else if (R.agree) parts.push(R.verdict === 'more' ? `In all, it costs ${money(R.diff)} more than ${bank}.` : `In all, it costs ${money(-R.diff)} less than ${bank}: a good offer.`);
+    else if (R.verdict === 'more') parts.push(`In total you pay ${R.diff < -R.tol ? money(-R.diff) + ' less than' : 'about the same as'} ${bank}, but more of it upfront, so it costs more: ${vs}.`);
+    else parts.push(`In total you pay ${R.diff > R.tol ? money(R.diff) + ' more than' : 'about the same as'} ${bank}, but less of it upfront, so it costs less: ${vs}, a good offer.`);
     const ask = R.verdict === 'more'
       ? `Ask for an EMI of ${inr100(Math.floor(R.matchE / 100) * 100)} or less with the same fees and terms, or take ${bank}.`
       : R.verdict === 'less' ? `Check the Key Facts Statement shows an APR close to ${pct(R.apr)} before you sign.` : 'Pick on service and prepayment terms; the cost is a wash.';
@@ -391,7 +401,7 @@ claude-header .hd .promise{flex:none}
       <div class="tiles">
         <div class="t"><span class="k">EMI</span><span class="v" id="tEmi">${esc(inr(R.E))}</span><span class="s">${S.ten * 12} months${S.adv ? `, ${S.adv} paid upfront` : ''}</span></div>
         <div class="t"><span class="k">Interest and fees</span><span class="v" id="tCost">${esc(money(R.cost))}</span><span class="s">on ${esc(money(R.P))} borrowed</span></div>
-        <div class="t"><span class="k">Against the bank</span><span class="v" id="tDiff">${R.verdict === 'same' ? 'Same' : esc((R.diff > 0 ? '+' : '−') + money(Math.abs(R.diff)).replace('−', ''))}</span><span class="s">vs ${esc(rateText(S.bank))} reducing</span></div>
+        <div class="t"><span class="k">Against the bank</span><span class="v" id="tDiff">${R.verdict === 'same' ? 'Same' : esc(gapTile(R))}</span><span class="s">${R.verdict === 'same' || R.agree ? '' : "in today's money, "}vs ${esc(rateText(S.bank))} reducing</span></div>
       </div>
       <p class="ask" id="askLine">${esc(ask)}</p>
     </div>`;
@@ -418,6 +428,15 @@ claude-header .hd .promise{flex:none}
     return `<thead><tr><th scope="col">Quoted</th><th scope="col">True yearly rate</th></tr></thead><tbody>${rows}</tbody><caption>Over ${S.ten} years, before fees. The longer the tenure, the bigger the gap.</caption>`;
   }
 
+  function bankText() {
+    const L = S.lender && LEND[S.lender];
+    return `a bank loan at ${rateText(S.bank)}${L ? ` (${L.name}'s starting rate)` : ''}`;
+  }
+  function gapTile(R) {   // the total-paid gap when it agrees with the verdict, else the gap in today's money
+    const g = R.agree ? R.diff : R.pv;
+    return (g > 0 ? '+' : '−') + money(Math.abs(g)).replace('−', '');
+  }
+
   function summary(R) {
     if (R.err) return kitShare([kitText('#headline'), kitText('#why')]);
     return kitShare([
@@ -440,7 +459,7 @@ claude-header .hd .promise{flex:none}
     $('#flatTitle').textContent = `Flat rates in true yearly terms, over ${S.ten} years`;
     $('#flatTable').innerHTML = flatHTML();
     $('#stickyText').textContent = !ok ? $('#headline').textContent
-      : `${$('#headline').textContent}${R.verdict === 'more' ? ` · ${money(R.diff)} more than the bank` : R.verdict === 'less' ? ` · ${money(-R.diff)} less than the bank` : ''}`;
+      : `${$('#headline').textContent}${R.verdict === 'same' ? '' : R.agree ? ` · ${money(Math.abs(R.diff))} ${R.verdict === 'more' ? 'more' : 'less'} than the bank` : ` · ${R.verdict === 'more' ? 'dearer' : 'cheaper'} than the bank`}`;
     $('#exampleNote').hidden = !isExample();
     $('#resetBtn').hidden = isExample();
     $('#copyBtn').hidden = !ok;
@@ -448,14 +467,18 @@ claude-header .hd .promise{flex:none}
   }
 
   function syncControls() {
-    for (const k of ['amt', 'rate', 'fees', 'lost', 'bfee']) { const el = $('#' + k); if (document.activeElement !== el) el.value = S[k]; }
+    for (const k of ['amt', 'rate', 'fees', 'lost', 'bfee', 'bank']) { const el = $('#' + k); if (document.activeElement !== el) el.value = S[k]; }
     if (document.activeElement !== $('#emi')) $('#emi').value = S.emi > 0 ? S.emi : '';
-    for (const [n, v] of [['ten', S.ten], ['type', S.type], ['adv', S.adv]]) { const el = $(`#${n}-${v}`); if (el) el.checked = true; }
-    const b = $(`#bank-${String(S.bank).replace('.', '_')}`); if (b) b.checked = true;
+    for (const [n, v] of [['type', S.type], ['adv', S.adv]]) { const el = $(`#${n}-${v}`); if (el) el.checked = true; }
+    $('#ten').value = String(S.ten);
+    $('#lender').value = S.lender;
+    const L = S.lender && LEND[S.lender];
+    $('#lenderNote').textContent = L ? `${L.name}: ${rateText(L.from)}${L.to ? ' to ' + rateText(L.to) : ' onwards'}${L.note ? ', ' + L.note : ''}${L.fee ? '; processing fee ' + L.fee : ''}. Source: ${L.src}.` : 'Pick a lender to use its published starting rate, or enter the rate a bank offered you.';
   }
 
   /* ---------- inputs ---------- */
-  $('#bankSeg').innerHTML = M.bank_options.map(b => `<label><input type="radio" name="bank" id="bank-${String(b).replace('.', '_')}" value="${b}">${esc(rateText(b))}</label>`).join('');
+  $('#ten').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(y => `<option value="${y}">${y} year${y > 1 ? 's' : ''} (${y * 12} EMIs)</option>`).join('');
+  $('#lender').innerHTML = '<option value="">A rate I enter</option>' + M.lenders.map(l => `<option value="${esc(l.key)}">${esc(l.name)}, from ${esc(rateText(l.use))}</option>`).join('');
   $('#bankNote').textContent = M.bank_note;
   $('#feeNote').textContent = M.fee_note;
   const num = (t, lo, hi) => { const v = +t.value; return t.value === '' || !(v >= lo && v <= hi) ? null : v; };
@@ -465,11 +488,14 @@ claude-header .hd .promise{flex:none}
     if (t.id === 'emi') { if (t.value === '') S.emi = 0; else { const v = num(t, 0, 1e8); if (v === null) return; S.emi = Math.round(v); } }
     else if (['amt', 'fees', 'lost', 'bfee'].includes(t.id)) { const v = num(t, 0, 1e9); if (v === null) return; S[t.id] = Math.round(v); }
     else if (t.id === 'rate') { const v = num(t, 0, 30); if (v === null) return; S.rate = v; }
-    else if (t.name === 'ten' || t.name === 'adv' || t.name === 'bank') S[t.name] = +t.value;
+    else if (t.id === 'bank') { const v = num(t, 5, 20); if (v === null) return; S.bank = v; S.lender = ''; }
+    else if (t.id === 'lender') { S.lender = t.value; if (S.lender) S.bank = LEND[S.lender].use; }
+    else if (t.id === 'ten') S.ten = +t.value;
+    else if (t.name === 'adv') S.adv = +t.value;
     else if (t.name === 'type') S.type = t.value;
     render();
   });
-  for (const id of ['amt', 'rate', 'fees', 'lost', 'bfee', 'emi']) $('#' + id).addEventListener('change', () => { $('#' + id).value = id === 'emi' ? (S.emi || '') : S[id]; });
+  for (const id of ['amt', 'rate', 'fees', 'lost', 'bfee', 'emi', 'bank']) $('#' + id).addEventListener('change', () => { $('#' + id).value = id === 'emi' ? (S.emi || '') : S[id]; });
   $('#copyBtn').addEventListener('click', e => kitCopy(summary(last), e.currentTarget));
   $('#resetBtn').addEventListener('click', () => { Object.assign(S, DEF); render(); });
 
@@ -484,7 +510,8 @@ claude-header .hd .promise{flex:none}
     M.foreclosure + ' If you might repay early, ask before you sign.',
     `The RBI raised the repo rate to ${M.repo.rate.toFixed(2)}% on 4 December 2026. Floating-rate loans can rise with it; a fixed rate stays put but may cost more to close early.`,
   ].map(x => `<li>${esc(x)}</li>`).join('');
-  $('#asof').textContent = 'Bank rates and fees as reported up to ' + new Date(M.date + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'}) + '. The loan maths needs no data.';
+  const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-IN', {day: 'numeric', month: 'short', year: 'numeric'});
+  $('#asof').textContent = `Lenders' rates and fees as published up to ${day(M.lenders_as_of)}, checked on ${day(M.date)}. The loan maths needs no data.`;
   $('#srcList').innerHTML = M.sources.map(s => `<li><a href="${/^https:\/\//.test(s.url) ? esc(s.url) : '#sources'}" rel="noopener">${esc(s.name)}</a> <span class="note">(${esc(s.used_for)})</span></li>`).join('');
   render();
 }
